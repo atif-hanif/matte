@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matte — Color Picker</title>
+    <title>Image Color Picker – Get HEX, RGB & HSL from Photo | Matte</title>
+	<meta name="description" content="Pick colors from any image and extract its palette in HEX, RGB, HSL, HWB and CMYK. Use the eyedropper, copy values or export CSV. Free and private.">
+	<meta name="keywords" content="color picker, image color picker, color picker from image, pick color from image, get color from image, eyedropper online, HEX color picker, RGB color picker, extract colors from image, color palette from image, palette generator from photo, dominant colors, image to HEX, HEX code from image, HSL color, CMYK color from image, color extractor">
+	<meta property="og:title" content="Free Image Color Picker & Palette Extractor | Matte">
+	<meta property="og:description" content="Find every color in your images as HEX, RGB, HSL, HWB and CMYK. Pick exact colors with the eyedropper, copy with one click or export to CSV, right in your browser.">
     <link rel="icon" href="assets/images/favicon.webp">
     <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
@@ -110,7 +114,7 @@
 			</nav>
 
 			<h2>Color Picker</h2>
-			<p>Find every color in your images as HEX, RGB, HSL, HWB and CMYK</p>
+			<p>Pull the main colours from any image and get them as HEX, RGB, HSL, HWB and CMYK. Free, no sign-up, and your images never leave your device.</p>
 
 			<div id="cpStage" class="stage" tabindex="0">
 				<div class="drop-msg">
@@ -213,15 +217,103 @@
 			<input type="file" id="cpFileInput" accept="image/*" multiple>
 
 			<h2 class="mt-5">About</h2>
-			<p>Pull the colors out of any picture. Drop in one or more images and see their main colors together in one table, each with its share of the image, or click an image to see only its colors. Use the eyedropper to pick an exact color from any spot. Every color is shown as HEX, RGB, RGBA, HSL, HSLA, HWB and CMYK; click a value to copy it, or download the whole palette as a CSV file. Everything runs in your browser, so your images never leave your device.</p>
+			<p>Drop in one or more images and instantly see their main colours, each with how much of the image it covers. Choose how many colours to pull from each image, from 5 up to 20. Need a specific shade? Click an image to see only its colours, then use the eyedropper to click anywhere on the picture and add that exact colour. Every colour is listed in one table as HEX, RGB, RGBA, HSL, HSLA, HWB and CMYK, and clicking any value copies it. You can also copy the whole palette as a HEX list or download it as a CSV file. It's handy for designers, developers and anyone matching colours for a brand, website or project. Everything runs in your browser, so your images never leave your device.</p>
 
+			<h2 class="mt-5">How to Use</h2>
+			<ol>
+				<li><strong>Add your images.</strong> Drag and drop images into the box above, or click it to browse. You can add as many as you like, and click <strong>Add more</strong> to bring in others later.</li>
+				<li><strong>Choose how many colours.</strong> Under <strong>Colors per image</strong>, pick 5, 8, 10, 12, 16 or 20. Each image's main colours appear with the share of the image they cover.</li>
+				<li><strong>Pick exact colours.</strong> Click an image to see only its colours, then click anywhere on the picture to add that exact colour.</li>
+				<li><strong>Copy what you need.</strong> Click any value in the <strong>All colors</strong> table (HEX, RGB, RGBA, HSL, HSLA, HWB or CMYK) to copy it.</li>
+				<li><strong>Export the palette.</strong> Click <strong>Copy HEX list</strong> to copy every colour at once, or <strong>CSV</strong> to download the full palette as a spreadsheet file.</li>
+				<li><strong>Start over.</strong> Click <strong>Clear all</strong> to remove everything and start fresh.</li>
+			</ol>
+
+			<h2 class="mt-5">Frequently Asked Questions</h2>
+			<div class="accordion" id="faqAccordion">
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte Color Picker free? </button>
+					</h3>
+					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. The color picker is completely free to use, with no sign-up and no account required. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my images uploaded to a server? </button>
+					</h3>
+					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> No. Everything runs in your browser, so your images never leave your device. Nothing is uploaded, stored or shared. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I get the color code from an image? </button>
+					</h3>
+					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Drop your image onto the page or click to browse. The tool finds the main olors automatically and lists each one with its HEX, RGB, RGBA, HSL, HSLA, HWB and CMYK values. <strong>Click any value to copy it.</strong>
+						</div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> How do I pick an exact color from a specific spot? </button>
+					</h3>
+					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Use the <strong>eyedropper</strong> and click any point in your picture. The exact color at that spot is added to the color table. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> Which color formats are supported? </button>
+					</h3>
+					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Every color is shown in <strong>HEX, RGB, RGBA, HSL, HSLA, HWB and CMYK</strong>, so you can use it in CSS, design apps or print work. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> How many colors can I extract from one image? </button>
+					</h3>
+					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6"
+						data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Use the <strong>Colors per image</strong> setting to extract 5, 8, 10, 12, 16 or 20 dominant colors. Each color shows its share of the image, so you can see which colors stand out most. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading7">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> Can I extract colors from multiple images at once? </button>
+					</h3>
+					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Add several images and their colors are combined into one table. Click an image to show only its colors, use <strong>Add more</strong> to include new images, or <strong>Clear all</strong> to start over. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading8">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> How do I save or export the color palette? </button>
+					</h3>
+					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Click <strong>Copy HEX list</strong> to copy all HEX codes at once, or download the full palette with every format as a <strong>CSV</strong> file that opens in Excel or Google Sheets. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading9">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> What can I use an image color picker for? </button>
+					</h3>
+					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> It is useful for matching brand colors from a logo, building website or app color schemes from a photo, creating design palettes, and finding exact codes for CSS, Canva, Figma or Photoshop. Want to change a photo's background to a matching color? Try our <a href="change-background.html">Change Background</a> tool. </div>
+					</div>
+				</div>
+			</div>
+			
 			<h2 class="mt-5">Related Tools</h2>
 			<div class="grid-container">
 				<div>
 					<a href="image-editor.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/image-editing.png" class="icon">
+								<img src="assets/images/icons/image-editor.png" class="icon">
 								<h6 class="mb-0">Image Editor</h6>
 								<p class="mb-0">Add &amp; remove text and image</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -233,7 +325,7 @@
 					<a href="image-compress.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/compression.png" class="icon">
+								<img src="assets/images/icons/image-compress.png" class="icon">
 								<h6 class="mb-0">Image Compress</h6>
 								<p class="mb-0">Reduce image file size</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -254,13 +346,13 @@
 					</a>
 				</div>
 			</div>
-			<h2 class="mt-5">Tool by Type</h2>
+			<h2 class="mt-5">Tools by Type</h2>
 			<div class="grid-container">
 				<div>
 					<a href="creator-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/create.png" class="icon">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
 								<h6 class="mb-0">Creator Tools</h6>
 								<p class="mb-0">Create images and documents</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -272,7 +364,7 @@
 					<a href="editor-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/edit.png" class="icon">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
 								<h6 class="mb-0">Editor Tools</h6>
 								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -284,7 +376,7 @@
 					<a href="converter-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/convert.png" class="icon">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
 								<h6 class="mb-0">Converter Tools</h6>
 								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -296,7 +388,7 @@
 					<a href="beautifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/generate.png" class="icon">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
 								<h6 class="mb-0">Beautifier Tools</h6>
 								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -308,7 +400,7 @@
 					<a href="minifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/generate.png" class="icon">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
 								<h6 class="mb-0">Minifier Tools</h6>
 								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>

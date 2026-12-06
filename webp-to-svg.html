@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebP to SVG Converter – Free, Online & Private | Matte</title>
+	<meta name="description" content="Convert WebP to SVG online in seconds. Trace images into scalable vector shapes or embed them in an SVG. Free, no sign-up, batch convert and download as ZIP. Files never leave your device.">
+	<meta name="keywords" content="WebP to SVG, WebP to SVG converter, convert WebP to SVG, WebP to SVG online, WebP to SVG free, WebP to vector, image to SVG, trace WebP to SVG, WebP to SVG transparent, batch WebP to SVG, bulk WebP to SVG converter, WebP to SVG offline">
+	<meta property="og:title" content="Free WebP to SVG Converter – Vector Trace & Private | Matte">
+	<meta property="og:description" content="Turn WebP images into SVG files right in your browser. Trace them into scalable vectors or embed the original, download as a ZIP, and your files never leave your device.">
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Image Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">Convertor Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">WebP to SVG</li>
+				</ol>
+			</nav>
+
+			<h2>WebP to SVG</h2>
+			<p>Convert WebP images to scalable SVG in seconds. Free, no sign-up, and your images never leave your device.</p>
+
+			<div id="jpStage" class="stage">
+				<div id="jpDropMsg" class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop WebP images here</div>
+					<div class="small">or <b>click to browse</b> — select as many as you like</div>
+				</div>
+			</div>
+
+			<div id="jpErr" class="err"></div>
+
+			<div id="jpToolbar" class="toolbar">
+				<div class="toolbar-status" id="jpToolbarStatus">Ready</div>
+				<div class="toolbar-actions">
+					<select class="form-select" id="jpMode" style="width:auto" aria-label="Conversion mode">
+						<option value="trace" selected>Trace to vector</option>
+						<option value="embed">Embed original image</option>
+					</select>
+					<select class="form-select" id="jpColors" style="width:auto" aria-label="Number of colors">
+						<option value="8">8 colors</option>
+						<option value="16">16 colors</option>
+						<option value="32" selected>32 colors</option>
+						<option value="64">64 colors</option>
+					</select>
+					<button type="button" class="btn btn-secondary" id="jpClearBtn">
+						<i class="fa-solid fa-xmark me-2"></i>
+						Clear all
+					</button>
+					<button type="button" class="btn btn-primary" id="jpDownloadAllBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Download all (.zip)
+					</button>
+				</div>
+			</div>
+
+			<div id="jpGrid" class="grid"></div>
+			
+			<input type="file" id="jpFileInput" accept="image/webp, .webp" multiple>
+
+			<h2 class="mt-5">About</h2>
+			<p>Convert your WebP images to SVG in seconds. Add as many WebPs as you like and they're all converted at once. Choose <strong>Trace to vector</strong> to turn the picture into scalable shapes and colors you can resize without blur and edit in tools like Illustrator, Inkscape or Figma. Or choose <strong>Embed original image</strong> to wrap your WebP inside an SVG file with no change in quality. Tracing works best on logos, icons, flat illustrations and drawings. Detailed images become a stylized, poster-like version of the original, and you can raise the number of colors for more detail. Download each SVG on its own, or get them all together in a single .zip file. Everything runs in your browser, so your images never leave your device.</p>
+
+			<h2 class="mt-5">How to Use</h2>
+			<ol>
+				<li><strong>Pick a mode.</strong> Choose <strong>Trace to vector</strong> for a true vector result, or <strong>Embed original image</strong> to keep the WebP exactly as it is inside an SVG file.</li>
+				<li><strong>Choose the colors.</strong> In trace mode, select 8, 16, 32 or 64 colors. More colors mean more detail and a larger file.</li>
+				<li><strong>Add your images.</strong> Drag and drop WebP images into the box above, or click it to browse. You can add as many as you like.</li>
+				<li><strong>Download.</strong> Click the download icon on any image to save it by itself, or click <strong>Download all (.zip)</strong> to get every SVG in one file.</li>
+				<li><strong>Start over.</strong> Click <strong>Clear all</strong> to remove everything and convert a new batch.</li>
+			</ol>
+
+			<h2 class="mt-5">Frequently Asked Questions</h2>
+			<div class="accordion" id="faqAccordion">
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte WebP to SVG converter free? </button>
+					</h3>
+					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. The converter is completely free to use, with no sign-up and no account required. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my images uploaded to a server? </button>
+					</h3>
+					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> No. Everything runs in your browser, so your images never leave your device. Nothing is uploaded, stored or shared. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I convert WebP to SVG? </button>
+					</h3>
+					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Drop your WebP files onto the page or click to browse. Each image is converted to SVG automatically. Then download them one by one or all together with <strong>Download all (.zip)</strong>. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> Is the SVG a real vector image? </button>
+					</h3>
+					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Animated WebP files are traced from their first frame only. In <strong>Trace to vector</strong> mode, yes. The picture is rebuilt from colored shapes that stay sharp at any size and can be edited in a vector editor. In <strong>Embed original image</strong> mode the SVG simply contains your WebP, so it opens as an SVG file but is still a photo inside and will blur if enlarged. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> Why does the traced SVG look different from my photo? </button>
+					</h3>
+					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Tracing reduces the picture to a limited set of flat colors, so gradients and fine texture are simplified. Choose <strong>32</strong> or <strong>64</strong> colors to keep more detail. If you need the exact photo, use <strong>Embed original image</strong> instead. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> What kind of images work best? </button>
+					</h3>
+					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Logos, icons, signatures, line art and flat illustrations trace cleanly with few colors. Photos can be traced too, but the result looks like a painted or poster version of the original. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading7">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> Why is the SVG file bigger than the WebP? </button>
+					</h3>
+					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Detailed images need a lot of shapes to describe them, and embedded images are stored as text. For a smaller file, use fewer colors in trace mode, or keep the picture as a WebP or try our <a href="webp-to-png.html">WebP to PNG</a> converter. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading8">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> Can I convert multiple WebP files at once? </button>
+					</h3>
+					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Add as many images as you like and they are all converted together. Download them individually or as a single <strong>ZIP</strong> file, and click <strong>Clear all</strong> to start a new batch. If you change the mode or the number of colors, every image is converted again with the new settings. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading9">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> Does it keep transparent backgrounds? </button>
+					</h3>
+					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. In <strong>Embed original image</strong> mode the WebP is kept exactly as it is, including every level of transparency. Animated WebP files are traced from their first frame only. In <strong>Trace to vector</strong> mode fully transparent areas stay transparent, but soft or semi-transparent edges become hard-edged shapes. </div>
+					</div>
+				</div>
+			</div>
+
+			
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="webp-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/webp.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebP to PNG</h6>
+								<p class="mb-0">Convert WebP images to PNG so they open and edit everywhere, with transparency kept.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webp-to-jpg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/webp.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/jpg.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebP to JPG</h6>
+								<p class="mb-0">Turn WebP files into JPGs that work in any app, site or email.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-svg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/png.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/svg.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG to SVG</h6>
+								<p class="mb-0">Trace PNG images into scalable SVG vectors, with transparent backgrounds kept.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tools by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h6>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h6>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h6>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/script.js"></script>
+	<script type="module" src="assets/js/webp-to-svg.js"> </script>
+</body>
+
+</html>

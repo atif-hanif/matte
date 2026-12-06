@@ -1,17 +1,27 @@
 import {
 	removeBackground
 }
-from "https://esm.sh/@imgly/background-removal@1.6.0";
+
+from "https://esm.sh/@imgly/background-removal@1.4.5";
+
+const BG_CONFIG = {
+	publicPath: new URL('./assets/vendors/bg-data/', location.href).href,
+	model: 'medium',
+	proxyToWorker: false
+};
+
 const EXT = {
 	png: 'png',
 	webp: 'webp',
 	jpeg: 'jpg'
 };
+
 const MIME = {
 	png: 'image/png',
 	webp: 'image/webp',
 	jpeg: 'image/jpeg'
 };
+
 async function convertBlob(pngBlob, format) {
 	if(format === 'png') return pngBlob;
 	const bitmap = await createImageBitmap(pngBlob);
@@ -27,6 +37,7 @@ async function convertBlob(pngBlob, format) {
 	const quality = format === 'jpeg' ? 0.96 : undefined;
 	return new Promise(resolve => canvas.toBlob(resolve, MIME[format], quality));
 }
+
 const stage = document.getElementById('bgStage');
 const dropMsg = document.getElementById('bgDropMsg');
 const dropBig = dropMsg.querySelector('.big');
@@ -161,9 +172,7 @@ async function processQueue() {
 		veilEl.style.display = 'flex';
 		updateToolbarStatus();
 		try {
-			const blob = await removeBackground(item.file, {
-				proxyToWorker: false
-			});
+			const blob = await removeBackground(item.file, BG_CONFIG);
 			item.resultBlob = blob;
 			item.resultURL = URL.createObjectURL(blob);
 			item.status = 'done';
@@ -181,7 +190,11 @@ async function processQueue() {
 			veilEl.style.display = 'none';
 			statusEl.textContent = 'Failed';
 			statusEl.className = 'card-status error';
-			item.cardEl.title = (e && e.message) ? e.message : String(e);
+			const msg = (e && e.message) ? e.message : String(e);
+			item.cardEl.title = msg;
+			if(/fetch|network|resources\.json/i.test(msg)) {
+				showError("Couldn't download the background-removal model. Check your connection and try again.");
+			}
 		}
 		updateToolbarStatus();
 	}

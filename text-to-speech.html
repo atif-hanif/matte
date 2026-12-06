@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Text to Speech</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="text-tools.html">Text Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">Converter Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Text to Speech</li>
+				</ol>
+			</nav>
+
+			<h2>Text to Speech</h2>
+			<p>Turn any text into natural speech you can listen to or download as MP3</p>
+
+			<div class="settings-bar show" id="tsSettings">
+				<div class="settings-group">
+					<label>Voices</label>
+					<div class="mode-switch" id="tsEngine">
+						<button type="button" class="mode-btn active" data-engine="ai">AI voices · download MP3</button>
+						<button type="button" class="mode-btn" data-engine="device">Device voices · all languages</button>
+					</div>
+				</div>
+
+				<div class="settings-group is-hidden" data-for="device">
+					<label for="tsLang">Language</label>
+					<select id="tsLang" class="form-select"></select>
+				</div>
+
+				<div class="settings-group">
+					<label for="tsVoice">Voice</label>
+					<select id="tsVoice" class="form-select"></select>
+					<button type="button" class="ts-icon-btn" id="tsSample" title="Hear this voice" aria-label="Hear this voice">
+						<i class="fa-solid fa-volume-high"></i>
+					</button>
+				</div>
+
+				<div class="settings-group">
+					<label for="tsSpeed">Speed</label>
+					<input type="range" id="tsSpeed" class="ts-range" min="0.5" max="2" step="0.05" value="1">
+					<span class="ts-val" id="tsSpeedVal">1.00×</span>
+				</div>
+
+				<div class="settings-group is-hidden" data-for="device">
+					<label for="tsPitch">Pitch</label>
+					<input type="range" id="tsPitch" class="ts-range" min="0.5" max="1.5" step="0.05" value="1">
+					<span class="ts-val" id="tsPitchVal">1.00</span>
+				</div>
+
+				<div class="settings-group" data-for="ai">
+					<label>File</label>
+					<div class="mode-switch" id="tsFormat">
+						<button type="button" class="mode-btn active" data-fmt="mp3">MP3</button>
+						<button type="button" class="mode-btn" data-fmt="wav">WAV</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="ts-note" id="tsNote"></div>
+
+			<div id="tsErr" class="err"></div>
+
+			<div class="toolbar show">
+				<div class="toolbar-status" id="tsStatus">Type or paste your text, then press Play</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="tsClearBtn">
+						<i class="fa-solid fa-eraser me-2"></i>
+						Clear
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="tsOpenBtn">
+						<i class="fa-regular fa-file-lines me-2"></i>
+						Open .txt
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="tsDownloadBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Download
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="tsStopBtn" disabled>
+						<i class="fa-solid fa-stop me-2"></i>
+						Stop
+					</button>
+
+					<button type="button" class="btn btn-primary" id="tsPlayBtn">
+						<i class="fa-solid fa-play me-2"></i>
+						Play
+					</button>
+				</div>
+			</div>
+
+			<div class="bm-panes ts-panes">
+				<div class="bm-pane">
+					<div class="bm-title">Text <span id="tsCount" class="bm-size"></span></div>
+					<textarea id="tsText" class="bm-text ts-text" spellcheck="true" placeholder="Type or paste the text you want to hear. You can also drop a .txt file here."></textarea>
+				</div>
+
+				<div class="bm-pane">
+					<div class="bm-title">Listen <span id="tsAudioInfo" class="bm-size"></span></div>
+					<div class="ts-reader" id="tsReader">
+						<div class="ts-empty">
+							<i class="fa-solid fa-waveform-lines"></i>
+							<span>The text is shown here while it is read, with the current sentence highlighted. Click any sentence to start from there.</span>
+						</div>
+					</div>
+					<div class="ts-progress is-hidden" id="tsProgress">
+						<div class="ts-bar"><span id="tsBar"></span></div>
+					</div>
+					<audio id="tsAudio" class="ts-audio is-hidden" controls></audio>
+				</div>
+			</div>
+
+			<input type="file" id="tsFileInput" accept=".txt,.md,.csv,.srt,.vtt,text/plain">
+
+			<h2 class="mt-5">About</h2>
+			<p>Paste any text and hear it read aloud, then download it as an MP3 or WAV file. AI voices give natural, human-sounding speech in American and British English, with 28 voices to choose from. They run on your own device after a one-time download of about 90 MB, so your text is never sent to a server. Device voices use the voices already built into your computer or phone. They start instantly and support many more languages, including Urdu, Hindi, Arabic, French and Spanish, but they can only be played, not downloaded. You can change the speed, follow along as each sentence is highlighted, and click any sentence to jump to it. Long texts such as articles, scripts and book chapters are read in pieces, so playback starts almost straight away.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="extract-audio.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/merge-videos.png" class="icon">
+								<h6 class="mb-0">Extract Audio</h6>
+								<p class="mb-0">Save the sound of a video as MP3</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="video-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/trim-video.png" class="icon">
+								<h6 class="mb-0">Video Editor</h6>
+								<p class="mb-0">Add your voice-over and music to a video</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-to-text.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image.png" class="icon">
+								<h6 class="mb-0">Image to Text (OCR)</h6>
+								<p class="mb-0">Pull text out of photos, then hear it read aloud</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="password-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Password Generator</h6>
+								<p class="mb-0">Create strong, random passwords</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tool by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/create.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/edit.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/convert.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/vendors/lamejs/lame.min.js"></script>
+	<script src="assets/js/text-to-speech.js"></script>
+	<script src="assets/js/script.js"></script>
+</body>
+
+</html>

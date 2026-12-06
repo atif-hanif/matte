@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEIC to WebP Converter – Free, Online & Private | Matte</title>
+	<meta name="description" content="Convert HEIC to WebP online in seconds. Free, no sign-up, works with iPhone photos, adjustable quality, batch convert as many images as you like and download as ZIP. Files never leave your device.">
+	<meta name="keywords" content="HEIC to WebP, HEIC to WebP converter, convert HEIC to WebP, HEIF to WebP, HEIC to WebP online, HEIC to WebP free, iPhone photo to WebP, batch HEIC to WebP, bulk HEIC to WebP converter, change HEIC to WebP, open HEIC as WebP, offline HEIC to WebP">
+	<meta property="og:title" content="Free HEIC to WebP Converter – Batch & Private | Matte">
+	<meta property="og:description" content="Turn iPhone HEIC photos into small WebP files for the web, right in your browser. Convert as many images as you like, download them as a ZIP, and your files never leave your device.">
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Image Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">Convertor Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">HEIC to WebP</li>
+				</ol>
+			</nav>
+
+			<h2>HEIC to WebP</h2>
+			<p>Convert HEIC photos to WebP in seconds for fast-loading websites. Free, no sign-up, and your images never leave your device.</p>
+
+			<div id="jpStage" class="stage">
+				<div id="jpDropMsg" class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop HEIC photos here</div>
+					<div class="small">or <b>click to browse</b> — select as many as you like</div>
+				</div>
+			</div>
+
+			<div class="d-flex align-items-center flex-wrap gap-3 mt-3">
+				<label for="jpQuality" class="mb-0 fw-semibold">Quality</label>
+				<input type="range" class="form-range" id="jpQuality" min="50" max="100" step="5" value="85" style="max-width: 260px;">
+				<span id="jpQualityVal" class="fw-semibold">85</span>
+				<small class="text-muted">Lower = smaller files. Applies to images you add next.</small>
+			</div>
+
+			<div id="jpErr" class="err"></div>
+
+			<div id="jpToolbar" class="toolbar">
+				<div class="toolbar-status" id="jpToolbarStatus">Ready</div>
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-secondary" id="jpClearBtn">
+						<i class="fa-solid fa-xmark me-2"></i>
+						Clear all
+					</button>
+					<button type="button" class="btn btn-primary" id="jpDownloadAllBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Download all (.zip)
+					</button>
+				</div>
+			</div>
+
+			<div id="jpGrid" class="grid"></div>
+			
+			<input type="file" id="jpFileInput" accept="image/heic, image/heif, .heic, .heif" multiple>
+
+			<h2 class="mt-5">About</h2>
+			<p>Convert your HEIC photos to WebP in seconds. Add as many HEIC or HEIF files as you like and they're all converted at once. HEIC is the format iPhones use by default, but many apps, websites and devices cannot open it. WebP is built for the web, giving small files that load fast and work in almost every browser. Use the quality slider to choose between a smaller file and more detail. Download each WebP on its own, or get them all together in a single .zip file. Everything runs in your browser, so your photos never leave your device.</p>
+
+			<h2 class="mt-5">How to Use</h2>
+			<ol>
+				<li><strong>Pick a quality.</strong> Move the slider to set the balance between file size and detail. The default of 85 suits most photos.</li>
+				<li><strong>Add your photos.</strong> Drag and drop HEIC photos into the box above, or click it to browse. You can add as many as you like.</li>
+				<li><strong>Wait a moment.</strong> Each photo is converted to WebP automatically. The first one may take a little longer while the decoder loads.</li>
+				<li><strong>Download.</strong> Click the download icon on any image to save it by itself, or click <strong>Download all (.zip)</strong> to get every WebP in one file.</li>
+				<li><strong>Start over.</strong> Click <strong>Clear all</strong> to remove everything and convert a new batch.</li>
+			</ol>
+
+			<h2 class="mt-5">Frequently Asked Questions</h2>
+			<div class="accordion" id="faqAccordion">
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte HEIC to WebP converter free? </button>
+					</h3>
+					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. The converter is completely free to use, with no sign-up and no account required. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my photos uploaded to a server? </button>
+					</h3>
+					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> No. Everything runs in your browser, so your photos never leave your device. Nothing is uploaded, stored or shared. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I convert HEIC to WebP? </button>
+					</h3>
+					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Drop your HEIC files onto the page or click to browse. Each photo is converted to WebP automatically. Then download them one by one or all together with <strong>Download all (.zip)</strong>. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> What is a HEIC file? </button>
+					</h3>
+					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> HEIC (also called HEIF) is the photo format iPhones and iPads use by default. It keeps photos small, but many Windows apps, websites and older devices cannot open it. WebP is supported by almost every modern browser and website platform. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> Why convert HEIC to WebP? </button>
+					</h3>
+					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> WebP is made for the web. It gives small files that load quickly and work in almost every browser, which makes it a good choice for putting iPhone photos on a website. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> Will the WebP be bigger than the HEIC? </button>
+					</h3>
+					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Often, yes. HEIC compresses very efficiently, so the WebP can be a little larger at similar visual quality. Lower the quality slider if you want a smaller file. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading7">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> What does the quality slider do? </button>
+					</h3>
+					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> It sets how much detail the WebP keeps. A lower value gives a smaller file with more visible compression, and a higher value keeps more detail in a larger file. The default of 85 is a good balance for most photos. Changes apply to photos you add afterwards, so clear the list and re-add a photo to convert it again at a new setting. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading8">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> Is the photo information kept? </button>
+					</h3>
+					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> The WebP is saved from the decoded image, so details such as camera information and location are usually not carried over. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading9">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> Why does it fail in some browsers? </button>
+					</h3>
+					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> The page uses your browser to save the WebP. You need a current version of Chrome, Edge or Firefox. Safari cannot save WebP from this page, so use another browser, or try <a href="heic-to-webp.html">HEIC to JPG</a> or <a href="heic-to-png.html">HEIC to PNG</a> instead. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading10">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse10" aria-expanded="false" aria-controls="faqCollapse10"> Can I convert multiple HEIC files at once? </button>
+					</h3>
+					<div id="faqCollapse10" class="accordion-collapse collapse" aria-labelledby="faqHeading10" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Add as many photos as you like and they are all converted together. Download them individually or as a single <strong>ZIP</strong> file, and click <strong>Clear all</strong> to start a new batch. </div>
+					</div>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="jpg-to-webp.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/jpg.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/webp.png" class="icon">
+								</div>
+								<h6 class="mb-0">JPG to WebP</h6>
+								<p class="mb-0">Convert JPGs to WebP to make files smaller with no visible quality loss, so your web pages load faster.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-webp.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/png.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/webp.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG to WebP</h6>
+								<p class="mb-0">Convert PNGs to WebP to get much smaller files while keeping full transparency.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webp-to-jpg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/webp.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/jpg.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebP to JPG</h6>
+								<p class="mb-0">Convert WebP images to JPG so they open in any app, editor or device.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="jpg-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/jpg.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">JPG to PNG</h6>
+								<p class="mb-0">Convert JPG photos to lossless PNG for editing, logos and graphics.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tools by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/create.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/edit.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/convert.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/script.js"></script>
+	<script type="module" src="assets/js/heic-to-webp.js"> </script>
+</body>
+
+</html>

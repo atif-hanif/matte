@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Button Hover Generator</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="developer-tools.html">Developer Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Button Hover Generator</li>
+				</ol>
+			</nav>
+
+			<h2>Button Hover Generator</h2>
+			<p>Choose from 50 CSS button hover effects, change their colours, text and size, and copy the code</p>
+
+			<div class="settings-bar show" id="bhSettings">
+				<div class="settings-group">
+					<label>Type</label>
+					<div class="mode-switch" id="bhCats">
+						<button type="button" class="mode-btn active" data-cat="fill">Fill <span>9</span></button>
+						<button type="button" class="mode-btn" data-cat="border">Border <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="shadow">Shadow &amp; 3D <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="text">Text <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="motion">Motion <span>9</span></button>
+						<button type="button" class="mode-btn" data-cat="gradient">Gradient &amp; shine <span>8</span></button>
+					</div>
+				</div>
+				<div class="settings-group">
+					<label for="bhBg">Background</label>
+					<div class="bh-color"><input type="color" id="bhBg" value="#f4f5f7" title="Background colour of the previews"></div>
+				</div>
+				<div class="settings-group">
+					<label class="bm-check"><input type="checkbox" id="bhPlay"> Play hover</label>
+				</div>
+			</div>
+
+			<div id="bhErr" class="err"></div>
+
+			<div class="toolbar show">
+				<div class="toolbar-status" id="bhStatus">Point at a button to see its effect, click it to customise it</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="bhDemoBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Demo .html
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="bhCopyHtmlBtn" disabled>
+						<i class="fa-solid fa-code me-2"></i>
+						Copy HTML
+					</button>
+
+					<button type="button" class="btn btn-primary" id="bhCopyCssBtn" disabled>
+						<i class="fa-regular fa-copy me-2"></i>
+						Copy CSS
+					</button>
+				</div>
+			</div>
+
+			<div class="bm-panes bh-panes">
+				<div class="bm-pane">
+					<div class="bm-title"><span><span id="bhCatName">Fill</span> effects</span> <span class="bm-size" id="bhCatCount"></span></div>
+					<div class="bh-gallery" id="bhGallery">
+						<div class="bh-loading">Loading effects…</div>
+					</div>
+				</div>
+
+				<div class="bm-pane bh-side">
+					<div class="bm-title">Selected <span class="bm-size" id="bhName">none yet</span></div>
+					<div class="bh-stage" id="bhStage">
+						<div id="bhPreview"><span class="bh-pick">Click an effect on the left</span></div>
+						<label class="bh-force"><input type="checkbox" id="bhForce"> Show hover</label>
+					</div>
+
+					<div class="bh-editor is-hidden" id="bhEditor">
+						<div class="bh-row">
+							<label for="bhText">Button text</label>
+							<input type="text" id="bhText" class="form-control bh-input" value="Hover me" maxlength="30" autocomplete="off">
+						</div>
+						<div id="bhColors"></div>
+						<div class="bh-row">
+							<label for="bhScale">Size</label>
+							<input type="range" id="bhScale" class="bh-range" min="0.6" max="2" step="0.05" value="1">
+							<span class="bh-val" id="bhScaleVal">100%</span>
+						</div>
+						<div class="bh-row">
+							<label for="bhRadius">Corners</label>
+							<input type="range" id="bhRadius" class="bh-range" min="0" max="40" step="1" value="8">
+							<span class="bh-val" id="bhRadiusVal">8px</span>
+						</div>
+						<div class="bh-row">
+							<label for="bhTag">HTML tag</label>
+							<select id="bhTag" class="form-select bh-input">
+								<option value="button" selected>&lt;button&gt;</option>
+								<option value="a">&lt;a href&gt; link</option>
+							</select>
+						</div>
+						<div class="bh-row">
+							<label for="bhClass">Class name</label>
+							<input type="text" id="bhClass" class="form-control bh-input bh-mono" value="button" maxlength="30" spellcheck="false" autocomplete="off">
+						</div>
+					</div>
+
+					<div class="bm-title mt-3">HTML</div>
+					<textarea id="bhHtml" class="bm-text bh-mono bh-code bh-code-html" readonly spellcheck="false" placeholder="Pick an effect to see its HTML"></textarea>
+
+					<div class="bm-title mt-3">CSS <span class="bm-size" id="bhBytes"></span></div>
+					<textarea id="bhCss" class="bm-text bh-mono bh-code bh-code-css" readonly spellcheck="false" placeholder="Pick an effect to see its CSS"></textarea>
+				</div>
+			</div>
+
+			<h2 class="mt-5">About</h2>
+			<p>Give your buttons and links a hover effect without JavaScript. Browse 50 pure CSS hover effects in six groups: fills that slide, grow or burst into a new colour; borders that draw themselves or close in; shadows, 3D lifts and neon glows; text effects such as swaps, arrows and glitches; motion such as wobble, jelly and float; and gradients, shine sweeps and glass. Point at any button to try it, or tick Play hover to watch them all. Click one to change its colours, text, size and corners, choose a button or a link, rename its class, and copy the HTML and CSS or download a demo page. Every effect also works when the button is reached with the keyboard, and turns off its animation for visitors who prefer reduced motion. Everything runs in your browser.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="css-loader-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS Loader Generator</h6>
+								<p class="mb-0">62 pure CSS loaders and spinners</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="box-shadow-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">Box Shadow Generator</h6>
+								<p class="mb-0">Design CSS box shadows visually</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="css-gradient-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS Gradient Generator</h6>
+								<p class="mb-0">Design linear, radial and conic gradients</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="css-minifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS Minifier</h6>
+								<p class="mb-0">Make CSS files smaller</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tools by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="text-tools.html">Text Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generate-tools.html">Generate Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/button-hover-affects.js"></script>
+	<script src="assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,7 +1,15 @@
 import {
 	removeBackground
 }
-from "https://esm.sh/@imgly/background-removal@1.6.0";
+from "https://esm.sh/@imgly/background-removal@1.4.5";
+
+// Model + ONNX runtime files are self-hosted in assets/vendors/bg-data/ (copied from
+// @imgly/background-removal-data@1.4.5). Library and data versions must match.
+const BG_CONFIG = {
+	publicPath: new URL('./assets/vendors/bg-data/', location.href).href,
+	model: 'medium',
+	proxyToWorker: false
+};
 const MIME = {
 	png: 'image/png',
 	webp: 'image/webp',
@@ -279,9 +287,7 @@ async function removeBackgrounds() {
 		veilEl.style.display = 'flex';
 		updateToolbarStatus();
 		try {
-			const blob = await removeBackground(item.file, {
-				proxyToWorker: false
-			});
+			const blob = await removeBackground(item.file, BG_CONFIG);
 			item.cutoutURL = URL.createObjectURL(blob);
 			item.cutoutImg = await loadImageEl(item.cutoutURL);
 			thumbEl.classList.add('checker');
@@ -294,7 +300,11 @@ async function removeBackgrounds() {
 			item.failed = true;
 			statusEl.textContent = 'Failed';
 			statusEl.className = 'card-status error';
-			item.cardEl.title = (e && e.message) ? e.message : String(e);
+			const msg = (e && e.message) ? e.message : String(e);
+			item.cardEl.title = msg;
+			if(/fetch|network|resources\.json/i.test(msg)) {
+				showError("Couldn't download the background-removal model. Check your connection and try again.");
+			}
 		}
 		veilEl.style.display = 'none';
 		updateToolbarStatus();

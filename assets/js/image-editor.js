@@ -2,11 +2,11 @@
 	'use strict';
 
 	const CONFIG = {
-		ortScript: '../../libs/ort/ort.wasm.min.js',
-		ortBase: '../../libs/ort/',
+		ortScript: new URL('libs/ort/ort.wasm.min.js', location.href).href,
+		ortBase: new URL('libs/ort/', location.href).href,
 
 		modelUrl: 'assets/vendors/inpaint/lama_fp32.onnx',
-		modelSize: 512,
+		modelSize: 1024,
 
 		growFast: 3,
 		growAI: 6,
@@ -885,19 +885,22 @@
 	}
 
 	async function inpaintAI(region) {
-		const S = CONFIG.modelSize, W = baseCanvas.width, H = baseCanvas.height, bb = region.bbox;
+		const session = await getSession();
+		const dims = session.inputMetadata?.image?.shape            // newer onnxruntime-web
+			|| session.inputMetadata?.[0]?.shape;                   // fallback shape of metadata
+		const S = (dims && Number.isInteger(dims[2]) && dims[2] > 0) ? dims[2] : CONFIG.modelSize;
+		const W = baseCanvas.width, H = baseCanvas.height, bb = region.bbox;
 
-		// choose a square window around the marked area (native resolution when it fits in 512)
 		let side = Math.max(S, Math.max(bb.w, bb.h) + 80);
 		side = Math.min(side, W, H);
 		if (Math.max(bb.w, bb.h) > side) {
 			throw new Error('The marked area is too large for AI mode. Erase it in smaller parts, or switch to Lightweight.');
 		}
+		
 		let x0 = Math.round(bb.x + bb.w / 2 - side / 2), y0 = Math.round(bb.y + bb.h / 2 - side / 2);
 		x0 = clamp(x0, 0, W - side);
 		y0 = clamp(y0, 0, H - side);
 
-		const session = await getSession();
 		setStatus('Erasing with AI… this can take a little while on CPU.');
 		await nextFrame();
 

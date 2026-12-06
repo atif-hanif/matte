@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Image to PSD</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>  
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Image Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">Converter Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Image to PSD</li>
+				</ol>
+			</nav>
+
+			<h2>Image to PSD</h2>
+			<p>Turn any image into a layered Photoshop file with editable text</p>
+
+			<div id="psStage" class="stage">
+				<div id="psDropMsg" class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop an image here</div>
+					<div class="small">or <b>click to browse</b> — JPG, PNG, WebP, BMP or GIF. You can also paste with Ctrl+V</div>
+				</div>
+			</div>
+
+			<div class="settings-bar show" id="psSettings">
+				<div class="settings-group">
+					<label>Layers</label>
+					<label class="bm-check"><input type="checkbox" id="psOptText" checked> Editable text</label>
+					<label class="bm-check"><input type="checkbox" id="psOptClean" checked> Remove text from background</label>
+					<label class="bm-check"><input type="checkbox" id="psOptSubject" checked> Cut out people &amp; products (AI)</label>
+					<label class="bm-check"><input type="checkbox" id="psOptOriginal" checked> Keep original</label>
+					<label class="bm-check"><input type="checkbox" id="psOptSmart" checked> Images as smart objects</label>
+				</div>
+
+				<div class="settings-group">
+					<label>Text layers</label>
+					<div class="mode-switch" id="psMode">
+						<button type="button" class="mode-btn active" data-mode="lines">One per line</button>
+						<button type="button" class="mode-btn" data-mode="blocks">One per paragraph</button>
+					</div>
+				</div>
+
+				<div class="settings-group">
+					<label for="psFont">Font</label>
+					<select id="psFont" class="form-select">
+						<option value="ArialMT" data-cap="0.716" data-x="0.519" data-bold="Arial-BoldMT" data-css="Arial, Helvetica, sans-serif" selected>Arial</option>
+						<option value="Helvetica" data-cap="0.717" data-x="0.523" data-bold="Helvetica-Bold" data-css="Helvetica, Arial, sans-serif">Helvetica</option>
+						<option value="Roboto-Regular" data-cap="0.711" data-x="0.528" data-bold="Roboto-Bold" data-css="Roboto, Arial, sans-serif">Roboto</option>
+						<option value="OpenSans-Regular" data-cap="0.714" data-x="0.535" data-bold="OpenSans-Bold" data-css="'Open Sans', Arial, sans-serif">Open Sans</option>
+						<option value="Montserrat-Regular" data-cap="0.7" data-x="0.519" data-bold="Montserrat-Bold" data-css="Montserrat, Arial, sans-serif">Montserrat</option>
+						<option value="Poppins-Regular" data-cap="0.698" data-x="0.548" data-bold="Poppins-Bold" data-css="Poppins, Arial, sans-serif">Poppins</option>
+						<option value="Lato-Regular" data-cap="0.723" data-x="0.506" data-bold="Lato-Bold" data-css="Lato, Arial, sans-serif">Lato</option>
+						<option value="TimesNewRomanPSMT" data-cap="0.662" data-x="0.448" data-bold="TimesNewRomanPS-BoldMT" data-css="'Times New Roman', Times, serif">Times New Roman</option>
+						<option value="Georgia" data-cap="0.692" data-x="0.481" data-bold="Georgia-Bold" data-css="Georgia, serif">Georgia</option>
+						<option value="CourierNewPSMT" data-cap="0.571" data-x="0.423" data-bold="CourierNewPS-BoldMT" data-css="'Courier New', monospace">Courier New</option>
+					</select>
+					<label class="bm-check"><input type="checkbox" id="psOptFit" checked> Match original width</label>
+				</div>
+
+				<div class="settings-group">
+					<label for="psLang">Text language</label>
+					<select id="psLang" class="form-select">
+						<option value="eng" selected>English</option>
+						<option value="urd">Urdu</option>
+						<option value="ara">Arabic</option>
+						<option value="hin">Hindi</option>
+						<option value="fra">French</option>
+						<option value="deu">German</option>
+						<option value="spa">Spanish</option>
+						<option value="por">Portuguese</option>
+						<option value="ita">Italian</option>
+						<option value="tur">Turkish</option>
+						<option value="rus">Russian</option>
+						<option value="chi_sim">Chinese (Simplified)</option>
+						<option value="jpn">Japanese</option>
+					</select>
+				</div>
+			</div>
+
+			<div id="psErr" class="err"></div>
+
+			<div id="psToolbar" class="toolbar show">
+				<div class="toolbar-status" id="psStatus">Add an image to get started</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="psClearBtn" disabled>
+						<i class="fa-solid fa-eraser me-2"></i>
+						Clear
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="psRedoBtn" disabled>
+						<i class="fa-solid fa-rotate me-2"></i>
+						Detect again
+					</button>
+
+					<button type="button" class="btn btn-primary" id="psDownloadBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Download PSD
+					</button>
+				</div>
+			</div>
+
+			<div class="bm-panes ps-panes">
+				<div class="bm-pane">
+					<div class="bm-title">
+						<span>Preview <span id="psImgInfo" class="bm-size"></span></span>
+						<div class="mode-switch ps-view" id="psView">
+							<button type="button" class="mode-btn active" data-view="layers">Layers</button>
+							<button type="button" class="mode-btn" data-view="original">Original</button>
+						</div>
+					</div>
+					<div class="ps-preview" id="psPreview">
+						<div class="ps-placeholder" id="psPlaceholder">
+							<i class="fa-regular fa-layer-group"></i>
+							<span>Your layered image appears here</span>
+						</div>
+						<div class="ps-canvas-wrap is-hidden" id="psCanvasWrap">
+							<canvas id="psCanvas"></canvas>
+							<div class="ps-hit" id="psHit"></div>
+						</div>
+					</div>
+					<div class="ps-progress is-hidden" id="psProgress">
+						<div class="ps-bar"><span id="psBar"></span></div>
+					</div>
+				</div>
+
+				<div class="bm-pane">
+					<div class="bm-title">Layers <span id="psLayerCount" class="bm-size"></span></div>
+					<div class="ps-layers" id="psLayers">
+						<div class="ps-empty">The layers of your PSD appear here. You can rename text, change its size and colour, or hide layers before you download.</div>
+					</div>
+				</div>
+			</div>
+
+			<input type="file" id="psFileInput" accept="image/jpeg, image/png, image/webp, image/bmp, image/gif, .jpg, .jpeg, .jfif, .png, .webp, .bmp, .gif">
+
+			<h2 class="mt-5">About</h2>
+			<p>Convert a JPG, PNG or WebP image into a layered PSD file you can open and edit in Adobe Photoshop, Photopea, GIMP or Affinity Photo. The tool finds the text in your image and turns each line or paragraph into a real, editable type layer with a matching size, colour and position. It then removes that text from the background, so you can retype it without the old words showing through. People, clothing and products are cut out onto their own layer automatically, and you can keep the untouched original as a hidden layer for reference. Image layers are saved as smart objects, just like Place Embedded in Photoshop, so you can scale and transform them without losing quality and double-click to edit their contents. Before you download, you can fix any text, change its size or colour, and choose which layers to include. Everything runs in your browser, so your image is never uploaded. When Photoshop opens the file it may ask to update the text layers. Choose Update so it redraws them with your fonts.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="image-to-text.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image.png" class="icon">
+								<h6 class="mb-0">Image to Text (OCR)</h6>
+								<p class="mb-0">Pull editable text out of photos and scans</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="background-remover.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/background-remover.png" class="icon">
+								<h6 class="mb-0">Background Remover</h6>
+								<p class="mb-0">Remove the background from any image</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image-editor.png" class="icon">
+								<h6 class="mb-0">Image Editor</h6>
+								<p class="mb-0">Crop, rotate and adjust your images</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-jpg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/png.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/jpg.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG to JPG</h6>
+								<p class="mb-0">Shrink PNG files into compact JPGs</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tool by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/script.js"></script>
+	<script src="assets/vendors/ag-psd/ag-psd.min.js"></script>
+	<script src="assets/js/image-to-psd.js"></script>
+</body>
+
+</html>

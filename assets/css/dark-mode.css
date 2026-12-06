@@ -51,28 +51,24 @@
 .dark .st-check-right > .st-label,
 .dark .st-meter-row,
 .dark .st-tips li,
-.dark .ph-tab:not(.active) {
+.dark .ph-tab:not(.active), 
+.dark .oc-legend,
+.dark .oc-legend .bm-check,
+.dark .ve-time,
+.dark .ve-zoom,
+.dark .ts-note,
+.dark .ts-val,
+.dark .pg-legend .pg-c-upper,
+.dark .sl-pane-label,
+.dark .sl-label {
 	color: var(--white);
 }
 
-.dark .pg-legend .pg-c-upper {
-	color: var(--white);
-}
-
-
-.dark .eg-verdict.ok {
+.dark .eg-verdict.ok, .dark .ug-verdict.ok {
 	color: var(--teal);
 }
 
-.dark .eg-verdict.bad {
-	color: var(--red);
-}
-
-.dark .ug-verdict.ok {
-	color: var(--teal);
-}
-
-.dark .ug-verdict.bad {
+.dark .eg-verdict.bad, .dark .ug-verdict.bad {
 	color: var(--red);
 }
 
@@ -91,10 +87,16 @@
 
 .dark .kw-chip:not(.active),
 .dark .kw-group li,
-.dark .kw-group-head h6 {
+.dark .kw-group-head h6,
+.dark .ph-tab:not(.active) {
 	color: var(--black);
 }
 
-.dark .ph-tab:not(.active) {
-	color: var(--black);
+.dark .ch-tile article :is(h3, p),
+.dark #chPreview article :is(h3, p) {
+	color: inherit;
+}
+
+.dark .an-note {
+	color: #b8bcc8;
 }

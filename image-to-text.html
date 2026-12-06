@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Image to Text (OCR)</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>  
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Image Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">Converter Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Image to Text (OCR)</li>
+				</ol>
+			</nav>
+
+			<h2>Image to Text (OCR)</h2>
+			<p>Pull editable text out of photos, screenshots and scanned PDFs in your browser</p>
+
+			<div id="ocStage" class="stage">
+				<div id="ocDropMsg" class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop images or PDFs here</div>
+					<div class="small">or <b>click to browse</b> — you can also paste a screenshot with Ctrl+V</div>
+				</div>
+			</div>
+
+			<div class="settings-bar show" id="ocSettings">
+				<div class="settings-group">
+					<label for="ocLang">Language</label>
+					<select id="ocLang" class="form-select">
+						<option value="eng" selected>English</option>
+						<option value="urd">Urdu</option>
+						<option value="ara">Arabic</option>
+						<option value="hin">Hindi</option>
+						<option value="ben">Bengali</option>
+						<option value="fas">Persian</option>
+						<option value="tur">Turkish</option>
+						<option value="fra">French</option>
+						<option value="deu">German</option>
+						<option value="spa">Spanish</option>
+						<option value="por">Portuguese</option>
+						<option value="ita">Italian</option>
+						<option value="nld">Dutch</option>
+						<option value="rus">Russian</option>
+						<option value="ukr">Ukrainian</option>
+						<option value="pol">Polish</option>
+						<option value="ind">Indonesian</option>
+						<option value="vie">Vietnamese</option>
+						<option value="tha">Thai</option>
+						<option value="chi_sim">Chinese (Simplified)</option>
+						<option value="chi_tra">Chinese (Traditional)</option>
+						<option value="jpn">Japanese</option>
+						<option value="kor">Korean</option>
+					</select>
+				</div>
+
+				<div class="settings-group">
+					<label class="bm-check"><input type="checkbox" id="ocWithEng"> Also English</label>
+				</div>
+
+				<div class="settings-group">
+					<label for="ocLayout">Layout</label>
+					<select id="ocLayout" class="form-select">
+						<option value="3" selected>Auto (pages &amp; columns)</option>
+						<option value="6">One block of text</option>
+						<option value="4">One column</option>
+						<option value="7">A single line</option>
+						<option value="11">Scattered text (signs, labels)</option>
+					</select>
+				</div>
+
+				<div class="settings-group">
+					<label>Output</label>
+					<div class="mode-switch" id="ocMode">
+						<button type="button" class="mode-btn active" data-mode="lines">Keep lines</button>
+						<button type="button" class="mode-btn" data-mode="paragraphs">Paragraphs</button>
+					</div>
+				</div>
+
+				<div class="settings-group">
+					<label class="bm-check"><input type="checkbox" id="ocClean" checked> Improve contrast</label>
+				</div>
+			</div>
+
+			<div id="ocErr" class="err"></div>
+
+			<div id="ocToolbar" class="toolbar show">
+				<div class="toolbar-status" id="ocStatus">Add an image to get started</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="ocClearBtn" disabled>
+						<i class="fa-solid fa-eraser me-2"></i>
+						Clear
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="ocCopyBtn" disabled>
+						<i class="fa-regular fa-copy me-2"></i>
+						Copy
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="ocDownloadBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Download
+					</button>
+
+					<button type="button" class="btn btn-primary" id="ocReadBtn" disabled>
+						<i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+						Read text
+					</button>
+				</div>
+			</div>
+
+			<div id="ocFiles" class="oc-files is-hidden"></div>
+
+			<div class="bm-panes oc-panes">
+				<div class="bm-pane">
+					<div class="bm-title">Image <span id="ocImgInfo" class="bm-size"></span></div>
+					<div class="oc-preview" id="ocPreview">
+						<div class="oc-placeholder" id="ocPlaceholder">
+							<i class="fa-regular fa-image"></i>
+							<span>Your image appears here</span>
+						</div>
+						<div class="oc-canvas-wrap is-hidden" id="ocCanvasWrap">
+							<canvas id="ocCanvas"></canvas>
+							<div class="oc-boxes" id="ocBoxes"></div>
+						</div>
+					</div>
+					<div class="oc-legend">
+						<label class="bm-check"><input type="checkbox" id="ocShowBoxes" checked> Show found words</label>
+						<span><i class="oc-dot oc-hi"></i>Clear</span>
+						<span><i class="oc-dot oc-mid"></i>Unsure</span>
+						<span><i class="oc-dot oc-lo"></i>Hard to read</span>
+					</div>
+				</div>
+
+				<div class="bm-pane">
+					<div class="bm-title">Text 
+						<span id="ocTextInfo" class="bm-size"></span>
+					</div>
+
+					<textarea id="ocText" class="bm-text oc-text" spellcheck="false" placeholder="The text found in your image appears here. You can edit it before you copy or download it."></textarea>
+					
+					<div class="oc-progress is-hidden" id="ocProgress">
+						<div class="oc-bar"><span id="ocBar"></span></div>
+					</div>
+				</div>
+			</div>
+
+			<input type="file" id="ocFileInput" accept="image/jpeg, image/png, image/webp, image/bmp, image/gif, application/pdf, .jpg, .jpeg, .jfif, .png, .webp, .bmp, .gif, .pdf" multiple>
+
+			<h2 class="mt-5">About</h2>
+			<p>Turn pictures of text into text you can copy, edit and search. Drop in photos, screenshots, scanned documents or PDF files, or paste a screenshot straight from your clipboard, and the tool reads every word using Tesseract OCR. Choose from more than 20 languages, including Urdu, Arabic and Hindi, pick a layout that matches your image, and keep the original line breaks or join them into paragraphs. Words the tool found are outlined on the image and coloured by how sure it is, so you can quickly check the hard parts. English works offline. Other languages are downloaded once the first time you use them. Your files are read on your device and never uploaded.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="pdf-to-word.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/pdf.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/word.png" class="icon">
+								</div>
+								<h6 class="mb-0">PDF to Word</h6>
+								<p class="mb-0">Convert PDF files into editable Word documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-to-pdf.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/image.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/pdf.png" class="icon">
+								</div>
+								<h6 class="mb-0">Image to PDF</h6>
+								<p class="mb-0">Combine images into one PDF</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-compress.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image-compress.png" class="icon">
+								<h6 class="mb-0">Image Compress</h6>
+								<p class="mb-0">Reduce image file size while keeping it sharp</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image-editor.png" class="icon">
+								<h6 class="mb-0">Image Editor</h6>
+								<p class="mb-0">Crop, rotate and adjust your images</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tool by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/script.js"></script>
+	<script src="assets/js/image-to-text.js"></script>
+</body>
+
+</html>

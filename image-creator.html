@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Image Creator</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Image Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="creator-tools.html">Creator Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Image Creator</li>
+				</ol>
+			</nav>
+
+			<h2>Image Creator</h2>
+			<p>Create a new image from scratch</p>
+
+			<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+				<filter id="icGrayFilter" color-interpolation-filters="sRGB">
+					<feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0" />
+				</filter>
+				<filter id="icBitmapFilter" color-interpolation-filters="sRGB">
+					<feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0" />
+					<feComponentTransfer>
+						<feFuncR type="discrete" tableValues="0 1" />
+						<feFuncG type="discrete" tableValues="0 1" />
+						<feFuncB type="discrete" tableValues="0 1" />
+					</feComponentTransfer>
+				</filter>
+			</svg>
+
+			<div id="icNew" class="ic-new">
+				<div class="ic-types" id="icTypes" role="tablist" aria-label="Document type"></div>
+
+				<div class="ic-new-body">
+					<div class="ic-presets-wrap">
+						<h3>Blank document presets</h3>
+						<div class="ic-presets" id="icPresets"></div>
+					</div>
+
+					<div class="ic-details">
+						<h3>Preset details</h3>
+
+						<label class="ic-label" for="icName">Name</label>
+						<input type="text" id="icName" class="ed-number" value="Untitled" maxlength="80" autocomplete="off">
+
+						<div class="ic-pair">
+							<div>
+								<label class="ic-label" for="icW">Width</label>
+								<input type="number" id="icW" class="ed-number" min="0.01" step="any">
+							</div>
+							<div>
+								<label class="ic-label" for="icUnit">Units</label>
+								<select id="icUnit" class="form-select">
+									<option value="px">Pixels</option>
+									<option value="in">Inches</option>
+									<option value="cm">Centimeters</option>
+									<option value="mm">Millimeters</option>
+									<option value="pt">Points</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="ic-pair">
+							<div>
+								<label class="ic-label" for="icH">Height</label>
+								<input type="number" id="icH" class="ed-number" min="0.01" step="any">
+							</div>
+							<div>
+								<span class="ic-label">Orientation</span>
+								<div class="ic-orient" id="icOrient">
+									<button type="button" data-orient="portrait" title="Portrait" aria-label="Portrait"><span class="p"></span></button>
+									<button type="button" data-orient="landscape" title="Landscape" aria-label="Landscape"><span class="l"></span></button>
+								</div>
+							</div>
+						</div>
+
+						<div class="ic-pair">
+							<div>
+								<label class="ic-label" for="icRes">Resolution</label>
+								<input type="number" id="icRes" class="ed-number" min="1" max="10000" step="any">
+							</div>
+							<div>
+								<label class="ic-label" for="icResUnit">&nbsp;</label>
+								<select id="icResUnit" class="form-select">
+									<option value="ppi">Pixels/Inch</option>
+									<option value="ppcm">Pixels/Centimeter</option>
+								</select>
+							</div>
+						</div>
+
+						<label class="ic-label" for="icMode">Color mode</label>
+						<select id="icMode" class="form-select">
+							<option value="rgb">RGB Color</option>
+							<option value="cmyk">CMYK Color</option>
+							<option value="gray">Grayscale</option>
+							<option value="bitmap">Bitmap</option>
+						</select>
+
+						<label class="ic-label" for="icBg">Background contents</label>
+						<div class="ic-bgrow">
+							<select id="icBg" class="form-select">
+								<option value="white">White</option>
+								<option value="black">Black</option>
+								<option value="custom">Custom color</option>
+								<option value="transparent">Transparent</option>
+							</select>
+							<input type="color" id="icBgColor" class="color-input is-hidden" value="#f7f5f0" aria-label="Background color">
+						</div>
+
+						<p class="ic-pxinfo" id="icPxInfo"></p>
+						<p class="ic-newerr" id="icNewErr"></p>
+
+						<button type="button" class="btn btn-primary w-100" id="icCreateBtn">
+							<i class="fa-solid fa-plus me-2"></i>
+							Create
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div id="edErr" class="err"></div>
+
+			<input type="file" id="edAddImageInput" accept="image/*">
+
+			<div id="edWorkspace" class="is-hidden">
+				<div class="ed-toolbar">
+					<div class="mode-switch" id="icTools">
+						<button type="button" class="mode-btn active" data-tool="move">Select</button>
+						<button type="button" class="mode-btn" data-tool="rect">Rectangle</button>
+						<button type="button" class="mode-btn" data-tool="ellipse">Ellipse</button>
+						<button type="button" class="mode-btn" data-tool="line">Line</button>
+						<button type="button" class="mode-btn" data-tool="brush">Brush</button>
+					</div>
+					<span class="ed-sep"></span>
+					<button type="button" class="btn btn-primary-outlined" id="edAddTextBtn">
+						<i class="fa-solid fa-text me-2"></i>
+						Text
+					</button>
+					<button type="button" class="btn btn-secondary-outlined" id="edAddImageBtn">
+						<i class="fa-regular fa-image me-2"></i>
+						Image
+					</button>
+					<span class="ed-sep"></span>
+					<button type="button" class="btn btn-primary-outlined" id="edUndoBtn" disabled>
+						<i class="fa-solid fa-arrow-rotate-left me-2"></i>
+						Undo
+					</button>
+					<button type="button" class="btn btn-secondary-outlined" id="edRedoBtn" disabled>
+						<i class="fa-solid fa-arrow-rotate-right me-2"></i>
+						Redo
+					</button>
+					<div class="ed-toolbar-right">
+						<select id="edFormat" class="form-select img-convert" title="Download format">
+							<option value="png">PNG</option>
+							<option value="jpeg">JPEG</option>
+							<option value="webp">WEBP</option>
+							<option value="tiff">TIFF</option>
+						</select>
+						<button type="button" class="btn btn-secondary" id="edNewBtn">
+							<i class="fa-regular fa-burst-new me-2"></i>
+							New image
+						</button>
+						<button type="button" class="btn btn-primary" id="edDownloadBtn">
+							<i class="fa-solid fa-download me-2"></i>
+							Download
+						</button>
+					</div>
+				</div>
+
+				<div class="ed-layout">
+					<div class="ic-stagecol">
+						<div class="ic-viewbar">
+							<strong id="icDocTitle" class="ic-doctitle"></strong>
+							<div class="ic-zoom">
+								<button type="button" class="btn btn-secondary-outlined btn-sm" id="icZoomOut" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+								<span id="icZoomLabel">100%</span>
+								<button type="button" class="btn btn-secondary-outlined btn-sm" id="icZoomIn" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+								<button type="button" class="btn btn-secondary-outlined btn-sm" id="icZoomFit">Fit</button>
+								<button type="button" class="btn btn-secondary-outlined btn-sm" id="icZoom100">100%</button>
+							</div>
+						</div>
+						<div class="ed-canvas-wrap ic-wrap" id="icWrap">
+							<canvas id="edCanvas" class="cursor-default"></canvas>
+						</div>
+						<div class="ic-infobar">
+							<span id="icInfoDoc"></span>
+							<span id="icInfoCursor"></span>
+						</div>
+					</div>
+
+					<aside class="ed-panel">
+						<p id="edEmptyHint" class="ed-hint"></p>
+
+						<section id="icDocPanel" class="ed-section">
+							<h3>Document</h3>
+							<p class="ed-hint" id="icDocInfo"></p>
+
+							<div class="ed-field">
+								<label>Background</label>
+								<div class="ic-bgline">
+									<button type="button" class="btn btn-secondary-outlined btn-sm" id="icDocBgColorBtn">Color</button>
+									<button type="button" class="btn btn-secondary-outlined btn-sm" id="icDocBgNoneBtn">Transparent</button>
+									<input type="color" id="icDocBg" class="color-input" value="#ffffff" aria-label="Background color">
+								</div>
+							</div>
+
+							<div class="ed-field">
+								<label for="icDocMode">Color mode</label>
+								<select id="icDocMode" class="form-select">
+									<option value="rgb">RGB Color</option>
+									<option value="cmyk">CMYK Color</option>
+									<option value="gray">Grayscale</option>
+									<option value="bitmap">Bitmap</option>
+								</select>
+							</div>
+							<p class="ed-hint" id="icModeNote"></p>
+						</section>
+
+						<section id="icShapePanel" class="ed-section is-hidden">
+							<h3 id="icShapeTitle">Shape</h3>
+							<div class="ed-row" id="icFillRow">
+								<label for="icFill">Fill</label>
+								<input type="color" id="icFill" class="color-input" value="#ff6224">
+								<label class="ic-check"><input type="checkbox" id="icNoFill"> No fill</label>
+							</div>
+							<div class="ed-row">
+								<label for="icStroke" id="icStrokeLabel">Outline</label>
+								<input type="color" id="icStroke" class="color-input" value="#3b4051">
+								<label class="ic-check"><input type="checkbox" id="icDash"> Dashed</label>
+							</div>
+							<div class="ed-row">
+								<label for="icStrokeW">Width</label>
+								<input type="range" id="icStrokeW" min="0" max="50" step="1" value="0">
+								<output id="icStrokeWVal">0</output>
+							</div>
+							<div class="ed-row" id="icRadiusRow">
+								<label for="icRadius">Corners</label>
+								<input type="range" id="icRadius" min="0" max="400" step="1" value="0">
+								<output id="icRadiusVal">0</output>
+							</div>
+						</section>
+
+						<section id="icBrushPanel" class="ed-section is-hidden">
+							<h3>Brush</h3>
+							<div class="ed-row">
+								<label for="icBrushColor">Color</label>
+								<input type="color" id="icBrushColor" class="color-input" value="#111111">
+							</div>
+							<div class="ed-row">
+								<label for="icBrushSize">Size</label>
+								<input type="range" id="icBrushSize" min="1" max="100" step="1" value="12">
+								<output id="icBrushSizeVal">12</output>
+							</div>
+						</section>
+
+						<section id="edLayerPanel" class="ed-section is-hidden">
+							<h3 id="edLayerTitle">Layer</h3>
+
+							<div id="edTextProps" class="ed-section is-hidden">
+								<textarea id="edTextValue" class="ed-textarea" rows="3" placeholder="Type your text"></textarea>
+
+								<div class="ed-grid">
+									<div class="ed-field ed-field-wide">
+										<label>Font</label>
+										<button type="button" class="ed-fontbtn" id="edFontBtn" aria-haspopup="listbox" aria-expanded="false"> <span class="ed-fontbtn-name" id="edFontCurrent">Inter</span>
+											<svg class="chev" width="10" height="6" viewBox="0 0 10 6" fill="currentColor">
+												<path d="M0 0l5 6 5-6z" />
+											</svg>
+										</button>
+									</div>
+
+									<div class="ed-field">
+										<label>Size (px)</label>
+										<input type="number" id="edFontSize" class="ed-number" min="4" max="5000" step="1" value="48">
+									</div>
+
+									<div class="ed-field">
+										<label>Align</label>
+										<select id="edAlign" class="form-select">
+											<option value="left">Left</option>
+											<option value="center">Center</option>
+											<option value="right">Right</option>
+										</select>
+									</div>
+
+									<div class="ed-field">
+										<label>Color</label>
+										<input type="color" id="edTextColor" class="color-input" value="#111111">
+									</div>
+								</div>
+
+								<div class="ed-fontpop is-hidden" id="edFontPop">
+									<input type="search" id="edFontSearch" class="ed-select" placeholder="Search fonts…" autocomplete="off" spellcheck="false">
+									<div class="ed-chips" id="edFontCats">
+										<button type="button" class="ed-chip is-active" data-cat="all">All</button>
+										<button type="button" class="ed-chip" data-cat="s">Sans</button>
+										<button type="button" class="ed-chip" data-cat="f">Serif</button>
+										<button type="button" class="ed-chip" data-cat="d">Display</button>
+										<button type="button" class="ed-chip" data-cat="h">Handwriting</button>
+										<button type="button" class="ed-chip" data-cat="m">Mono</button>
+										<button type="button" class="ed-chip" data-cat="system">System</button>
+									</div>
+									<div class="ed-fontlist" id="edFontList" role="listbox"></div>
+									<div class="ed-fontcount" id="edFontCount"></div>
+								</div>
+
+								<p class="ed-hint is-hidden" id="edFontNote"></p>
+								<div class="ed-actions">
+									<button type="button" class="btn btn-primary-outlined" id="edBold" aria-label="Bold">
+										<i class="fa-solid fa-bold"></i>
+									</button>
+									<button type="button" class="btn btn-secondary-outlined" id="edItalic" aria-label="Italic">
+										<i class="fa-solid fa-italic"></i>
+									</button>
+								</div>
+
+								<div class="ed-row">
+									<label for="edStrokeColor">Outline</label>
+									<input type="color" id="edStrokeColor" class="color-input" value="#000000">
+									<input type="range" id="edStrokeWidth" min="0" max="40" step="1" value="0">
+									<output id="edStrokeVal">0</output>
+								</div>
+							</div>
+
+							<div class="ed-row">
+								<label for="edOpacity">Opacity</label>
+								<input type="range" id="edOpacity" min="0" max="100" step="1" value="100">
+								<output id="edOpacityVal">100%</output>
+							</div>
+
+							<div class="ed-row" id="icRotRow">
+								<label for="edRotation">Rotate</label>
+								<input type="range" id="edRotation" min="-180" max="180" step="1" value="0">
+								<output id="edRotationVal">0°</output>
+							</div>
+
+							<div class="ed-actions">
+								<button type="button" class="btn btn-secondary-outlined" id="icCenterX">
+									<i class="fa-solid fa-arrows-left-right me-2"></i>
+									Center
+								</button>
+								<button type="button" class="btn btn-secondary-outlined" id="icCenterY">
+									<i class="fa-solid fa-arrows-up-down me-2"></i>
+									Middle
+								</button>
+								<button type="button" class="btn btn-primary-outlined" id="edDupBtn">
+									<i class="fa-solid fa-clone me-2"></i>
+									Duplicate
+								</button>
+								<button type="button" class="btn btn-secondary-outlined" id="edForwardBtn">
+									<i class="fa-regular fa-bring-forward me-2"></i>
+									Bring forward
+								</button>
+								<button type="button" class="btn btn-primary-outlined" id="edBackBtn">
+									<i class="fa-regular fa-send-backward me-2"></i>
+									Send back
+								</button>
+								<button type="button" class="btn btn-secondary-outlined" id="edDeleteBtn">
+									<i class="fa-regular fa-trash me-2"></i>
+									Delete
+								</button>
+							</div>
+						</section>
+					</aside>
+				</div>
+			</div>
+
+			<h2 class="mt-5">About</h2>
+			<p>Start a new image from a blank canvas, just like in a desktop design app. Pick a preset for photos, print, art and illustration, web, mobile or film and video, or enter your own width, height, units, resolution, orientation, color mode (RGB, CMYK, Grayscale or Bitmap) and background. Then add text in hundreds of fonts, pictures, rectangles, ellipses, lines and brush strokes, and download it as PNG, JPEG, WebP or TIFF. TIFF files keep the real color mode, so CMYK, grayscale and 1-bit bitmap images are ready for print, and the resolution is saved in the file. Everything runs in your browser, so your work never leaves your device.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="image-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image-editing.png" class="icon">
+								<h6 class="mb-0">Image Editor</h6>
+								<p class="mb-0">Add &amp; remove text and image</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-creator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/pdf.png" class="icon">
+								<h6 class="mb-0">PDF Creator</h6>
+								<p class="mb-0">Create a PDF from scratch with text, shapes, pictures and signatures</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="color-picker.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/color-picker.png" class="icon">
+								<h6 class="mb-0">Color Picker</h6>
+								<p class="mb-0">Find every color in your images as HEX, RGB, HSL, HWB and CMYK</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tool by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/create.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/edit.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/convert.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/script.js"></script>
+	<script src="assets/js/google-fonts-list.js"></script>
+	<script src="assets/js/image-creator.js"> </script>
+</body>
+
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Video Creator</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="video-tools.html">Video Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="creator-tools.html">Creator Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Video Creator</li>
+				</ol>
+			</nav>
+
+			<h2>Video Creator</h2>
+			<p>Make a video from scratch with text, shapes, pictures, clips and music</p>
+
+			<!-- ===== Step 1: set up the video ===== -->
+			<div id="vcSetup" class="pc-setup vc-setup">
+				<div class="pc-setup-head">
+					<div class="icon">
+						<i class="fa-regular fa-clapperboard-play"></i>
+					</div>
+					<div>
+						<div class="big" id="vcSetupTitle">Start a new video</div>
+						<div class="small">Choose where it will be posted, then the shape, size and background.</div>
+					</div>
+				</div>
+
+				<div class="vc-step">
+					<div class="vc-step-label"><span>1</span> Type</div>
+					<div class="vc-types" id="vcTypes"></div>
+				</div>
+
+				<div class="vc-setup-cols">
+					<div class="vc-step">
+						<div class="vc-step-label"><span>2</span> Orientation</div>
+						<div class="vc-orients" id="vcOrient">
+							<button type="button" data-o="portrait"><i class="vc-shape vc-shape-p"></i>Portrait</button>
+							<button type="button" data-o="landscape"><i class="vc-shape vc-shape-l"></i>Landscape</button>
+							<button type="button" data-o="square"><i class="vc-shape vc-shape-s"></i>Square</button>
+						</div>
+						<small class="vc-hint" id="vcOrientHint"></small>
+					</div>
+
+					<div class="vc-step">
+						<div class="vc-step-label"><span>3</span> Resolution</div>
+						<div class="mode-switch vc-res" id="vcRes">
+							<button type="button" class="mode-btn" data-r="480">480p</button>
+							<button type="button" class="mode-btn" data-r="720">720p HD</button>
+							<button type="button" class="mode-btn active" data-r="1080">1080p Full HD</button>
+							<button type="button" class="mode-btn" data-r="1440">2K</button>
+							<button type="button" class="mode-btn" data-r="2160">4K</button>
+						</div>
+						<small class="vc-hint">1080p is best for social media. 4K files are large and slow to export.</small>
+					</div>
+				</div>
+
+				<div class="vc-setup-cols">
+					<div class="vc-step">
+						<div class="vc-step-label"><span>4</span> Dimensions</div>
+						<div class="vc-dims">
+							<label class="pe-field">
+								Width (px)
+								<input type="number" id="vcW" class="pe-number" min="64" max="4096" step="2" value="1080">
+							</label>
+							<button type="button" class="vc-swap" id="vcSwap" title="Swap width and height"><i class="fa-solid fa-right-left"></i></button>
+							<label class="pe-field">
+								Height (px)
+								<input type="number" id="vcH" class="pe-number" min="64" max="4096" step="2" value="1920">
+							</label>
+						</div>
+						<small class="vc-hint" id="vcRatio"></small>
+					</div>
+
+					<div class="vc-step">
+						<div class="vc-step-label"><span>5</span> Background</div>
+						<div class="mode-switch" id="vcBgType">
+							<button type="button" class="mode-btn active" data-bg="color">Color</button>
+							<button type="button" class="mode-btn" data-bg="gradient">Gradient</button>
+							<button type="button" class="mode-btn" data-bg="transparent">Transparent</button>
+						</div>
+						<div class="vc-bg-row" id="vcBgColorRow">
+							<input type="color" id="vcBg1" class="color-input" value="#111827">
+							<div class="vc-swatches" id="vcSwatches"></div>
+						</div>
+						<div class="vc-bg-row is-hidden" id="vcBgGradRow">
+							<input type="color" id="vcG1" class="color-input" value="#ff6224">
+							<input type="color" id="vcG2" class="color-input" value="#7c3aed">
+							<select id="vcGAngle" class="pe-select vc-small-select">
+								<option value="180">Top to bottom</option>
+								<option value="90">Left to right</option>
+								<option value="135" selected>Diagonal</option>
+								<option value="radial">From the centre</option>
+							</select>
+						</div>
+						<small class="vc-hint is-hidden" id="vcTransHint">Transparent videos are saved as WebM or MOV (ProRes 4444), which keep the see-through background for use in Premiere, Final Cut, DaVinci, CapCut or on websites. MP4 cannot be transparent.</small>
+					</div>
+				</div>
+
+				<div class="vc-setup-cols vc-setup-small">
+					<label class="pe-field">
+						Video name
+						<input type="text" id="vcName" class="pe-number" value="My video" maxlength="80" autocomplete="off">
+					</label>
+					<label class="pe-field">
+						Length (seconds)
+						<input type="number" id="vcDur" class="pe-number" min="1" max="600" step="1" value="15">
+					</label>
+					<label class="pe-field">
+						Frame rate
+						<select id="vcFps" class="pe-select">
+							<option value="24">24 fps (film)</option>
+							<option value="25">25 fps</option>
+							<option value="30" selected>30 fps (recommended)</option>
+							<option value="60">60 fps (smooth)</option>
+						</select>
+					</label>
+				</div>
+
+				<div class="vc-summary">
+					<div class="vc-mini" id="vcMini"><span></span></div>
+					<div>
+						<strong id="vcSumTitle"></strong>
+						<small id="vcSumText"></small>
+					</div>
+					<div class="vc-setup-actions">
+						<button type="button" class="btn btn-secondary-outlined is-hidden" id="vcSetupCancel">Cancel</button>
+						<button type="button" class="btn btn-primary" id="vcCreateBtn">
+							<i class="fa-solid fa-plus me-2"></i>
+							Create video
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- ===== Step 2: the editor ===== -->
+			<div id="vcEditor" class="is-hidden">
+				<div class="pe-toolbar vc-topbar">
+					<div class="vc-insert">
+						<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcAddText"><i class="fa-solid fa-font me-2"></i>Text</button>
+						<div class="vc-drop">
+							<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcAddShape"><i class="fa-solid fa-shapes me-2"></i>Shape<i class="fa-solid fa-chevron-down ms-2 vc-chev"></i></button>
+							<div class="st-menu vc-menu is-hidden" id="vcShapeMenu">
+								<button type="button" data-shape="rect"><i class="fa-regular fa-square me-2"></i>Rectangle</button>
+								<button type="button" data-shape="round"><i class="fa-regular fa-square-full me-2"></i>Rounded rectangle</button>
+								<button type="button" data-shape="circle"><i class="fa-regular fa-circle me-2"></i>Circle</button>
+								<button type="button" data-shape="triangle"><i class="fa-regular fa-triangle me-2"></i>Triangle</button>
+								<button type="button" data-shape="line"><i class="fa-solid fa-minus me-2"></i>Line</button>
+							</div>
+						</div>
+						<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcAddImage"><i class="fa-regular fa-image me-2"></i>Image</button>
+						<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcAddVideo"><i class="fa-solid fa-film me-2"></i>Video</button>
+						<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcAddAudio"><i class="fa-solid fa-music me-2"></i>Music</button>
+						<span class="ve-sep"></span>
+						<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcUndo" title="Undo (Ctrl+Z)" disabled><i class="fa-solid fa-rotate-left"></i></button>
+						<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcRedo" title="Redo (Ctrl+Shift+Z)" disabled><i class="fa-solid fa-rotate-right"></i></button>
+					</div>
+					<div class="pe-toolbar-right">
+						<span class="vc-badge" id="vcBadge"></span>
+						<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcSettingsBtn"><i class="fa-solid fa-sliders me-2"></i>Video settings</button>
+						<button type="button" class="btn btn-primary btn-sm" id="vcExportBtn"><i class="fa-solid fa-file-export me-2"></i>Export</button>
+					</div>
+				</div>
+
+				<div id="vcErr" class="err"></div>
+
+				<div class="ve-workspace">
+					<div class="ve-viewer">
+						<div class="ve-screen vc-screen" id="vcScreen">
+							<canvas id="vcCanvas" width="540" height="960"></canvas>
+						</div>
+						<div class="ve-controls">
+							<button type="button" class="ve-icon" id="vcPlay" title="Play (Space)"><i class="fa-solid fa-play"></i></button>
+							<button type="button" class="ve-icon" id="vcStart" title="Back to start"><i class="fa-solid fa-backward-step"></i></button>
+							<span class="ve-time"><span id="vcNow">0:00.0</span> / <span id="vcTotal">0:15.0</span></span>
+							<input type="range" id="vcSeek" class="ve-seek" min="0" max="15" step="0.01" value="0">
+						</div>
+					</div>
+					<div class="ve-inspector" id="vcInspector"></div>
+				</div>
+
+				<div class="ve-tools vc-tl-tools">
+					<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcSplit" title="Split the selected layer at the playhead (S)"><i class="fa-solid fa-scissors me-2"></i>Split</button>
+					<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcDup" title="Duplicate (Ctrl+D)"><i class="fa-regular fa-clone me-2"></i>Duplicate</button>
+					<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcDel" title="Delete (Del)"><i class="fa-regular fa-trash-can me-2"></i>Delete</button>
+					<span class="ve-sep"></span>
+					<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcUp" title="Bring forward"><i class="fa-solid fa-arrow-up me-2"></i>Forward</button>
+					<button type="button" class="btn btn-secondary-outlined btn-sm" id="vcDown" title="Send backward"><i class="fa-solid fa-arrow-down me-2"></i>Backward</button>
+					<span class="ve-zoom">
+						<i class="fa-solid fa-magnifying-glass-minus"></i>
+						<input type="range" id="vcZoom" min="10" max="300" value="60" title="Zoom timeline">
+						<i class="fa-solid fa-magnifying-glass-plus"></i>
+					</span>
+				</div>
+
+				<div class="vc-timeline" id="vcTimeline">
+					<div class="vc-tl-inner" id="vcTlInner">
+						<div class="vc-tl-head">
+							<div class="vc-tl-corner">Layers</div>
+							<div class="vc-ruler" id="vcRuler"></div>
+						</div>
+						<div id="vcRows"></div>
+						<div class="vc-end" id="vcEnd" title="Drag to change the length of the video"></div>
+						<div class="ve-playhead vc-playhead" id="vcPlayhead"></div>
+					</div>
+				</div>
+			</div>
+
+			<input type="file" id="vcImageInput" accept="image/*" multiple hidden>
+			<input type="file" id="vcVideoInput" accept="video/*" multiple hidden>
+			<input type="file" id="vcAudioInput" accept="audio/*,video/*" hidden>
+
+			<!-- ===== Export ===== -->
+			<div class="ve-export is-hidden" id="vcExport">
+				<div class="ve-export-box">
+					<h5 id="vcExpTitle">Export your video</h5>
+					<div id="vcExpChoose">
+						<div class="vc-formats" id="vcFormats"></div>
+						<div class="ve-exp-actions">
+							<button type="button" class="btn btn-primary-outlined" id="vcExpClose">Cancel</button>
+							<button type="button" class="btn btn-primary" id="vcExpGo"><i class="fa-solid fa-file-export me-2"></i>Export</button>
+						</div>
+					</div>
+					<div id="vcExpRun" class="is-hidden">
+						<div class="ve-bar"><span id="vcExpBar"></span></div>
+						<div class="ve-exp-text" id="vcExpText">Getting ready…</div>
+						<video id="vcExpVideo" controls playsinline class="is-hidden"></video>
+						<img id="vcExpImg" class="vc-exp-img is-hidden" alt="Exported animation">
+						<div class="ve-exp-actions">
+							<button type="button" class="btn btn-primary-outlined" id="vcExpCancel">Cancel</button>
+							<a class="btn btn-primary is-hidden" id="vcExpDownload"><i class="fa-solid fa-download me-2"></i>Download</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<h2 class="mt-5">About</h2>
+			<p>Create videos from scratch for YouTube, YouTube Shorts, Instagram, Facebook and TikTok Reels, Stories and more. Start by choosing the type of video, its orientation, resolution, size and background. You can use a colour, a gradient or a transparent background for overlays and lower thirds. Then add text, shapes, pictures, video clips and music, place them anywhere on the canvas and choose when each one appears on the timeline. Give each layer an animation to fade, slide, zoom or pop in and out. Export an MP4 in up to 4K, a transparent WebM or MOV (ProRes 4444) for video editors, a GIF, or a sequence of PNG frames. Everything runs in your browser, so your files are never uploaded.</p>
+
+			<h2 class="mt-5">Keyboard shortcuts</h2>
+			<p><b>Space</b> play or pause · <b>Arrow keys</b> nudge the selected layer (hold Shift for 10 px) · <b>S</b> split at the playhead · <b>Ctrl+D</b> duplicate · <b>Delete</b> remove · <b>Ctrl+Z</b> undo · <b>Ctrl+Shift+Z</b> redo</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="video-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/trim-video.png" class="icon">
+								<h6 class="mb-0">Video Editor</h6>
+								<p class="mb-0">Cut, join and add text and music to your videos</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="add-audio.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/merge-videos.png" class="icon">
+								<h6 class="mb-0">Add Audio to Video</h6>
+								<p class="mb-0">Put music or a voice-over on a video</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="text-to-speech.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Text to Speech</h6>
+								<p class="mb-0">Make a voice-over from text for your video</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-creator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/pdf.png" class="icon">
+								<h6 class="mb-0">PDF Creator</h6>
+								<p class="mb-0">Create a PDF from scratch</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+
+			<h2 class="mt-5">Tool by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/create.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/edit.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/convert.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="video-tools">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>window.__ffFail=[];function __ffErr(s){window.__ffFail.push(s.getAttribute("src"))}</script>
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/vendors/ffmpeg/ffmpeg.js" onerror="__ffErr(this)"></script>
+	<script src="assets/vendors/mp4-muxer/mp4-muxer.min.js"></script>
+	<script src="assets/vendors/jszip/jszip.min.js"></script>
+	<script src="assets/js/script.js"></script>
+	<script src="assets/js/video-creator.js"></script>
+</body>
+
+</html>

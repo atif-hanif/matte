@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Add Audio to Video</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="video-tools.html">Video Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="editor-tools.html">Editor Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Add Audio</li>
+				</ol>
+			</nav>
+
+			<h2>Add Audio to Video</h2>
+			<p>Put music or a voice-over on any video, replacing or mixing with its sound</p>
+
+			<div id="dropzone" class="stage" tabindex="0">
+				<div class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop a video and an audio file here</div>
+					<div class="small">or <b>click to browse</b> — you can choose both at once</div>
+				</div>
+				<input id="fileInput" type="file" accept="video/*,audio/*,.mp4,.m4v,.mov,.mkv,.webm,.avi,.mp3,.m4a,.wav,.aac,.ogg,.opus,.flac,.wma" multiple hidden>
+			</div>
+
+			<div id="tool" class="video" hidden>
+				<div class="aa-pair">
+					<div class="aa-card" id="vCard">
+						<div class="aa-head">
+							<span class="aa-icon"><i class="fa-solid fa-film"></i></span>
+							<div class="meta">
+								<strong id="vName">Choose a video</strong>
+								<small id="vInfo"></small>
+							</div>
+							<button type="button" class="btn btn-secondary-outlined btn-sm" id="vPick">Change</button>
+						</div>
+						<video id="vPlayer" playsinline controls hidden></video>
+					</div>
+
+					<div class="aa-card" id="aCard">
+						<div class="aa-head">
+							<span class="aa-icon"><i class="fa-solid fa-music"></i></span>
+							<div class="meta">
+								<strong id="aName">Choose an audio file</strong>
+								<small id="aInfo">MP3, M4A, WAV, OGG, FLAC, or a video to take the sound from</small>
+							</div>
+							<button type="button" class="btn btn-primary btn-sm" id="aPick">Choose audio</button>
+						</div>
+						<canvas id="aWave" class="aa-wave" hidden></canvas>
+					</div>
+				</div>
+				<input id="vInput" type="file" accept="video/*,.mp4,.m4v,.mov,.mkv,.webm,.avi,.mpeg,.mpg,.wmv,.flv,.3gp,.ts,.mts" hidden>
+				<input id="aInput" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.oga,.opus,.flac,.wma,.amr" hidden>
+
+				<div class="settings mt-3">
+					<div class="opt">
+						<label>The video's own sound</label>
+						<div class="modes" data-k="how">
+							<button data-v="replace" class="on">Replace it with the new audio</button>
+							<button data-v="mix">Keep it and mix in the new audio</button>
+						</div>
+					</div>
+
+					<div class="aa-grid">
+						<div class="opt">
+							<label>New audio volume</label>
+							<div class="ra-vol">
+								<input type="range" id="aVol" min="0" max="200" step="5" value="100">
+								<b id="aVolVal">100%</b>
+							</div>
+						</div>
+						<div class="opt" id="optOrig" hidden>
+							<label>Video's own sound volume</label>
+							<div class="ra-vol">
+								<input type="range" id="oVol" min="0" max="200" step="5" value="100">
+								<b id="oVolVal">100%</b>
+							</div>
+						</div>
+						<div class="opt">
+							<label for="startAt">Start the audio at (seconds into the video)</label>
+							<input type="number" id="startAt" min="0" step="0.5" value="0">
+						</div>
+						<div class="opt">
+							<label for="skip">Skip the first (seconds of the audio)</label>
+							<input type="number" id="skip" min="0" step="0.5" value="0">
+						</div>
+					</div>
+
+					<div class="opt mb-0">
+						<label>Options</label>
+						<div class="ea-checks">
+							<label class="bm-check"><input type="checkbox" id="loop" checked> Repeat the audio if it is shorter than the video</label>
+							<label class="bm-check"><input type="checkbox" id="fade" checked> Fade the audio in and out</label>
+							<label class="bm-check"><input type="checkbox" id="toMp4"> Save as MP4</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="desc mt-3">
+					<h2 id="dtitle"></h2>
+					<p id="dtext"></p>
+				</div>
+
+				<div class="err" id="err"></div>
+
+				<div class="stagebox" id="stage" hidden>
+					<div class="srow">
+						<span id="slabel"></span>
+						<b id="spct"></b>
+					</div>
+					<div class="pbar big" id="sbarwrap">
+						<i id="sbar"></i>
+					</div>
+				</div>
+
+				<div class="res aa-res" id="result" hidden>
+					<video id="rPlayer" controls playsinline></video>
+					<div class="aa-res-side">
+						<strong id="rName"></strong>
+						<small id="rInfo"></small>
+						<a class="btn btn-primary mt-2" id="rDownload">
+							<i class="fa-solid fa-download me-2"></i>
+							Download
+						</a>
+					</div>
+				</div>
+
+				<div class="actions text-end">
+					<button class="btn btn-secondary" id="clear">
+						<i class="fa-solid fa-xmark me-2"></i>
+						Start over
+					</button>
+					<button class="btn btn-secondary-outlined" id="preview" disabled>
+						<i class="fa-solid fa-play me-2"></i>
+						Preview
+					</button>
+					<button class="btn btn-primary" id="go" disabled>
+						<i class="fa-solid fa-music me-2"></i>
+						Add audio
+					</button>
+					<button class="btn btn-secondary" id="cancel" hidden>
+						<i class="fa-solid fa-xmark me-2"></i>
+						Cancel
+					</button>
+				</div>
+			</div>
+
+			<h2 class="mt-5">About</h2>
+			<p>Add background music, a voice-over or sound effects to a video. Pick a video and an audio file, then choose whether the new audio replaces the video's own sound or plays alongside it, and set the volume of each. You can start the audio at any moment in the video, skip the start of a song, repeat a short track until the video ends, and fade it in and out. Press Preview to hear the result before you save it. The picture is copied exactly as it is, so there is no loss of quality and even long videos are done quickly. Works with MP4, MOV, MKV, WebM and AVI videos, and MP3, M4A, WAV, OGG and FLAC audio. You can even take the sound from another video. Everything runs in your browser, so your files are never uploaded.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="remove-audio.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/trim-video.png" class="icon">
+								<h6 class="mb-0">Remove Audio</h6>
+								<p class="mb-0">Mute a video with no loss of quality</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="extract-audio.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/merge-videos.png" class="icon">
+								<h6 class="mb-0">Extract Audio</h6>
+								<p class="mb-0">Save the sound of a video as MP3</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="text-to-speech.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Text to Speech</h6>
+								<p class="mb-0">Make a voice-over from text, then add it here</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="video-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/trim-video.png" class="icon">
+								<h6 class="mb-0">Video Editor</h6>
+								<p class="mb-0">Cut, join, add text, images and music</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tool by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/create.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/edit.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/convert.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="video-tools">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>window.__ffFail=[];function __ffErr(s){window.__ffFail.push(s.getAttribute("src"))}</script>
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/vendors/ffmpeg/ffmpeg.js" onerror="__ffErr(this)"></script>
+	<script src="assets/js/script.js"></script>
+	<script src="assets/js/add-audio.js"></script>
+</body>
+
+</html>

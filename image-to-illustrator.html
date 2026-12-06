@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Image to Illustrator</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>  
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Image Tools</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">Converter Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Image to Illustrator</li>
+				</ol>
+			</nav>
+
+			<h2>Image to Illustrator</h2>
+			<p>Turn a JPG or PNG into editable vector shapes and text for Adobe Illustrator</p>
+
+			<div id="aiStage" class="stage">
+				<div id="aiDropMsg" class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop an image here</div>
+					<div class="small">or <b>click to browse</b> — JPG, PNG, WebP, BMP or GIF. You can also paste with Ctrl+V</div>
+				</div>
+			</div>
+
+			<div class="settings-bar show" id="aiSettings">
+				<div class="settings-group">
+					<label>Image type</label>
+					<div class="mode-switch ai-presets" id="aiPreset">
+						<button type="button" class="mode-btn active" data-p="logo"><i class="fa-regular fa-star me-1"></i> Logo</button>
+						<button type="button" class="mode-btn" data-p="art"><i class="fa-regular fa-palette me-1"></i> Illustration</button>
+						<button type="button" class="mode-btn" data-p="photo"><i class="fa-regular fa-image me-1"></i> Photo</button>
+						<button type="button" class="mode-btn" data-p="bw"><i class="fa-regular fa-circle-half-stroke me-1"></i> Black &amp; white</button>
+					</div>
+				</div>
+
+				<div class="settings-group">
+					<label for="aiColors">Colours <output id="aiColorsOut" class="ai-out">8</output></label>
+					<input type="range" class="form-range ai-range" id="aiColors" min="2" max="64" step="1" value="8">
+				</div>
+
+				<div class="settings-group">
+					<label>Detail</label>
+					<div class="mode-switch" id="aiDetail">
+						<button type="button" class="mode-btn" data-d="low">Low</button>
+						<button type="button" class="mode-btn" data-d="medium">Medium</button>
+						<button type="button" class="mode-btn active" data-d="high">High</button>
+						<button type="button" class="mode-btn" data-d="max">Max</button>
+					</div>
+				</div>
+
+				<div class="settings-group">
+					<label for="aiSmooth">Curves <output id="aiSmoothOut" class="ai-out">Smooth</output></label>
+					<input type="range" class="form-range ai-range" id="aiSmooth" min="0" max="4" step="1" value="2">
+				</div>
+
+				<div class="settings-group">
+					<label>Options</label>
+					<label class="bm-check"><input type="checkbox" id="aiOptText" checked> Editable text</label>
+					<label class="bm-check"><input type="checkbox" id="aiOptBg"> Remove background</label>
+					<label class="bm-check"><input type="checkbox" id="aiOptGaps" checked> Close gaps between shapes</label>
+				</div>
+
+				<div class="settings-group">
+					<label>Text objects</label>
+					<div class="mode-switch" id="aiMode">
+						<button type="button" class="mode-btn active" data-mode="lines">One per line</button>
+						<button type="button" class="mode-btn" data-mode="blocks">One per paragraph</button>
+					</div>
+				</div>
+
+				<div class="settings-group">
+					<label for="aiFont">Font</label>
+					<select id="aiFont" class="form-select">
+						<option value="Helvetica" data-bold="Helvetica-Bold" data-cap="0.717" data-x="0.523" data-css="Arial, Helvetica, sans-serif" data-svg="Arial, Helvetica, sans-serif" selected>Arial / Helvetica</option>
+						<option value="Times-Roman" data-bold="Times-Bold" data-cap="0.662" data-x="0.448" data-css="'Times New Roman', Times, serif" data-svg="Times New Roman, Times, serif">Times New Roman</option>
+						<option value="Courier" data-bold="Courier-Bold" data-cap="0.571" data-x="0.423" data-css="'Courier New', Courier, monospace" data-svg="Courier New, Courier, monospace">Courier New</option>
+					</select>
+					<label class="bm-check"><input type="checkbox" id="aiOptFit" checked> Match original width</label>
+				</div>
+
+				<div class="settings-group">
+					<label for="aiLang">Text language</label>
+					<select id="aiLang" class="form-select">
+						<option value="eng" selected>English</option>
+						<option value="fra">French</option>
+						<option value="deu">German</option>
+						<option value="spa">Spanish</option>
+						<option value="por">Portuguese</option>
+						<option value="ita">Italian</option>
+					</select>
+				</div>
+			</div>
+
+			<div id="aiErr" class="err"></div>
+
+			<div id="aiToolbar" class="toolbar show">
+				<div class="toolbar-status" id="aiStatus">Add an image to get started</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="aiClearBtn" disabled>
+						<i class="fa-solid fa-eraser me-2"></i>
+						Clear
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="aiRedoBtn" disabled>
+						<i class="fa-solid fa-rotate me-2"></i>
+						Trace again
+					</button>
+
+					<select id="aiFormat" class="form-select ai-format" title="File type">
+						<option value="ai" selected>Illustrator (.ai)</option>
+						<option value="svg">SVG</option>
+						<option value="eps">EPS</option>
+						<option value="pdf">PDF</option>
+					</select>
+
+					<button type="button" class="btn btn-primary" id="aiDownloadBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Download AI
+					</button>
+				</div>
+			</div>
+
+			<div class="bm-panes ps-panes">
+				<div class="bm-pane">
+					<div class="bm-title">
+						<span>Preview <span id="aiImgInfo" class="bm-size"></span></span>
+						<div class="mode-switch ps-view" id="aiView">
+							<button type="button" class="mode-btn active" data-view="vector">Vector</button>
+							<button type="button" class="mode-btn" data-view="outline">Outline</button>
+							<button type="button" class="mode-btn" data-view="original">Original</button>
+						</div>
+					</div>
+					<div class="ps-preview" id="aiPreview">
+						<div class="ps-placeholder" id="aiPlaceholder">
+							<i class="fa-regular fa-bezier-curve"></i>
+							<span>Your vector image appears here</span>
+						</div>
+						<div class="ai-art-wrap is-hidden" id="aiArtWrap">
+							<div class="ai-art" id="aiArt"></div>
+							<svg class="ai-text" id="aiTextSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+							<canvas class="ai-original" id="aiOriginal"></canvas>
+						</div>
+					</div>
+					<div class="ps-progress is-hidden" id="aiProgress">
+						<div class="ps-bar"><span id="aiBar"></span></div>
+					</div>
+				</div>
+
+				<div class="bm-pane">
+					<div class="bm-title">Layers <span id="aiLayerCount" class="bm-size"></span></div>
+					<div class="ps-layers" id="aiLayers">
+						<div class="ps-empty">The text and colour layers appear here. You can fix the text, recolour shapes or hide a colour before you download.</div>
+					</div>
+				</div>
+			</div>
+
+			<input type="file" id="aiFileInput" accept="image/jpeg, image/png, image/webp, image/bmp, image/gif, .jpg, .jpeg, .jfif, .png, .webp, .bmp, .gif">
+
+			<h2 class="mt-5">About</h2>
+			<p>Convert a JPG, PNG or WebP image into a vector file you can open and edit in Adobe Illustrator, CorelDRAW, Inkscape, Affinity Designer or Figma. The tool traces every colour area into smooth, scalable shapes, so a logo or illustration stays sharp at any size, from a business card to a billboard. Text in the image is read and turned into real, editable text with a matching size, colour and position, and removed from the shapes underneath so it is not traced twice. Choose a preset for logos, illustrations, photos or black and white line art, then fine-tune the number of colours, the level of detail and how smooth the curves are. Before you download you can fix the text, recolour any shape or hide a colour, for example to drop a white background. Save as an Illustrator .ai file, SVG, EPS or PDF. The .ai and PDF files have separate Background, Artwork and Text layers, and every colour is its own group. Everything runs in your browser, so your image is never uploaded.</p>
+
+			<h2 class="mt-5">Keyboard and tips</h2>
+			<p><b>Ctrl+V</b> pastes an image from the clipboard. For logos, fewer colours give cleaner shapes; for photos, use more colours and Medium detail. If a font in your design is not Arial, Times or Courier, choose the closest one here and change it in Illustrator after opening the file.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="image-to-text.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image.png" class="icon">
+								<h6 class="mb-0">Image to Text (OCR)</h6>
+								<p class="mb-0">Pull editable text out of photos and scans</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="background-remover.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/background-remover.png" class="icon">
+								<h6 class="mb-0">Background Remover</h6>
+								<p class="mb-0">Remove the background from any image</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image-editing.png" class="icon">
+								<h6 class="mb-0">Image Editor</h6>
+								<p class="mb-0">Crop, rotate and adjust your images</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-to-psd.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/image.png" class="icon">
+								<h6 class="mb-0">Image to PSD</h6>
+								<p class="mb-0">Turn an image into a layered Photoshop file</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tool by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/create.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/edit.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/convert.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Generator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/script.js"></script>
+	<script src="assets/vendors/pako/pako.min.js"></script>
+	<script src="assets/js/image-to-illustrator.js"></script>
+</body>
+
+</html>

@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matte — Image Editor</title>
+    <title>Free Online Photo Editor – Add Text & Remove Objects | Matte</title>
+	<meta name="description" content="Add text and images to photos, or erase unwanted text, people and objects with AI. Free, no sign-up, runs in your browser so images never leave your device.">
+	<meta name="keywords" content="image editor, online photo editor, free photo editor, add text to photo, add text to image, remove text from image, remove object from photo, remove person from photo, AI object remover, AI photo eraser, magic eraser online, inpainting, add image to photo, photo overlay, text on image, edit photo in browser, JPG editor, PNG editor">
+	<meta property="og:title" content="Free Photo Editor – Add Text, Remove Objects with AI | Matte">
+	<meta property="og:description" content="Add text and image layers to any photo, or erase text, people and objects with AI. Free, no sign-up, and your images never leave your device.">
     <link rel="icon" href="assets/images/favicon.webp">
     <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
@@ -110,7 +114,7 @@
 			</nav>
 
 			<h2>Image Editor</h1>
-			<p>Add & remove text and image</p>
+			<p>Add text and images to any photo, or erase unwanted objects with AI. Free, no sign-up, and your images never leave your device.</p>
 
 			<div id="edStage" class="stage">
 				<div class="drop-msg">
@@ -324,69 +328,139 @@
 			</div>
 
 			<h2 class="mt-5">About</h1>
-			<p>Edit a photo right in your browser. Add text and extra images as layers, style them with fonts, colours, outlines, opacity and rotation, and move them wherever you like. Need something gone? Paint over unwanted text, people or objects and erase them cleanly with AI. Undo and redo any step, then download the result as PNG, JPEG or WebP. Everything runs in your browser, so your images never leave your device.</p>
+			<p>Open a photo (JPG, PNG or WebP) and edit it right in your browser. Add text layers in a wide range of fonts and set the size, alignment, colour, outline, opacity and rotation for each one. You can also place other images on top as extra layers. Duplicate, reorder or delete any layer as you go. To remove something, paint over it with the brush and the AI fills the area in naturally. It works best for people, objects and busy backgrounds. Undo and redo let you step back at any time, and when you're done you can download the result as PNG, JPEG or WebP. Everything runs in your browser, so your images never leave your device.</p>
+
+			<h2 class="mt-5">How to Use</h2>
+			<ol>
+				<li><strong>Open your photo.</strong> Drag and drop an image into the box above, or click it to browse. JPG, PNG and WebP are supported.</li>
+				<li><strong>Add text or images.</strong> Click <strong>Add</strong> and choose <strong>Text</strong> or <strong>Image</strong>. For text, pick a font and set the size, alignment, colour, outline, opacity and rotation.</li>
+				<li><strong>Arrange your layers.</strong> Use <strong>Duplicate</strong>, <strong>Bring forward</strong>, <strong>Send back</strong> or <strong>Delete</strong> to manage each layer.</li>
+				<li><strong>Erase unwanted objects.</strong> Click <strong>Erase</strong>, set the brush size, and paint over the text or object you want to remove. Use <strong>Unpaint</strong> to fix mistakes or <strong>Clear</strong> to start the selection over, then click <strong>Erase marked area</strong>. The first time you use it, the AI model (about 209 MB) downloads once.</li>
+				<li><strong>Undo or redo.</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step back or forward through your changes.</li>
+				<li><strong>Download.</strong> Choose PNG, JPEG or WebP and click <strong>Download</strong>. Click <strong>New image</strong> to start on another photo.</li>
+			</ol>
+
+			<h2 class="mt-5">Frequently Asked Questions</h2>
+			<div class="accordion" id="faqAccordion">
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte Image Editor free? </button>
+					</h3>
+					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. The image editor is completely free to use, with no sign-up and no account required. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my photos uploaded to a server? </button>
+					</h3>
+					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> No. All editing runs in your browser, so your photos never leave your device. The only download is the AI erase model, which your browser fetches once the first time you use it. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I add text to a photo? </button>
+					</h3>
+					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Open your image, click <strong>Add</strong> and choose <strong>Text</strong>. Then pick a font from the Sans Serif, Display, Handwriting, Mono or System categories, and set the size, alignment, color, outline, opacity and rotation. You can move the text anywhere on the photo. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> How do I remove text, people or objects from a photo? </button>
+					</h3>
+					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Click <strong>Erase</strong>, paint over the area you want to remove with the brush, then press <strong>Erase marked area</strong>. Use <strong>Unpaint</strong> to fix mistakes in your selection, or <strong>Clear</strong> to start the selection again. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> Why does the AI eraser take time to load the first time? </button>
+					</h3>
+					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> The AI inpainting mode needs a model of about 209 MB, which your browser downloads the first time you use it. A fast connection helps, and the model runs on your own device so your photos stay private. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> Can I add another image or logo on top of my photo? </button>
+					</h3>
+					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Click <strong>Add</strong> and choose <strong>Image</strong> to place a logo, sticker or second photo as a new layer. You can move, rotate, resize and change the opacity of each layer. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading7">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> Can I work with layers? </button>
+					</h3>
+					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Every text and image you add is its own layer. You can duplicate it, bring it forward, send it back or delete it at any time. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading8">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> Can I undo a mistake? </button>
+					</h3>
+					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Use <strong>Undo</strong> and <strong>Redo</strong> to step backward or forward through any change you make. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading9">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> Which file formats are supported? </button>
+					</h3>
+					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> You can open JPG, PNG and WebP images and download your edited photo as PNG, JPEG or WebP. Need a different format later? Try our <a href="jpg-to-png.html">JPG to PNG</a> converter. </div>
+					</div>
+				</div>
+			</div>
 
 			<h2 class="mt-5">Related Tools</h2>
 			<div class="grid-container">
 				<div>
-					<a href="jpg-to-png.html">
+					<a href="background-remover.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<div class="d-flex align-items-center gap-2">
-									<img src="assets/images/icons/jpg.png" class="icon">
-									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/png.png" class="icon">
-								</div>
-								<h6 class="mb-0">JPG to PNG</h6>
-								<p class="mb-0">Convert JPG to lossless PNG</p>
+								<img src="assets/images/icons/background-remover.png" class="icon">
+								<h6 class="mb-0">Background Remover</h6>
+								<p class="mb-0">Remove the background from any photo in seconds. Get a clean, transparent PNG of images.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
 					</a>
 				</div>
 				<div>
-					<a href="jpg-to-webp.html">
+					<a href="change-background.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<div class="d-flex align-items-center gap-2">
-									<img src="assets/images/icons/jpg.png" class="icon">
-									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/webp.png" class="icon">
-								</div>
-								<h6 class="mb-0">JPG to WebP</h6>
-								<p class="mb-0">Make WebP images work</p>
+								<img src="assets/images/icons/change-background.png" class="icon">
+								<h6 class="mb-0">Change Background</h6>
+								<p class="mb-0">Replace your photo's backdrop with a solid color, a gradient or your own image.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
 					</a>
 				</div>
 				<div>
-					<a href="png-to-jpg.html">
+					<a href="resize-and-upscale.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<div class="d-flex align-items-center gap-2">
-									<img src="assets/images/icons/png.png" class="icon">
-									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/jpg.png" class="icon">
-								</div>
-								<h6 class="mb-0">PNG to JPG</h6>
-								<p class="mb-0">Shrink PNG files into compact JPGs</p>
+								<img src="assets/images/icons/resize-upscale.png" class="icon">
+								<h6 class="mb-0">Resize &amp; Upscale</h6>
+								<p class="mb-0">Change an image's size in pixels or by percentage, or make it larger without it getting pixelated.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
 					</a>
 				</div>
 				<div>
-					<a href="png-to-webp.html">
+					<a href="image-compress.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<div class="d-flex align-items-center gap-2">
-									<img src="assets/images/icons/png.png" class="icon">
-									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/webp.png" class="icon">
-								</div>
-								<h6 class="mb-0">PNG to WebP</h6>
-								<p class="mb-0">Keep transparency at lighter weight</p>
+								<img src="assets/images/icons/image-compress.png" class="icon">
+								<h6 class="mb-0">Image Compress</h6>
+								<p class="mb-0">Make JPG, PNG and WebP files much smaller while they still look sharp.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -394,13 +468,13 @@
 				</div>
 			</div>
 
-			<h2 class="mt-5">Tool by Type</h2>
+			<h2 class="mt-5">Tools by Type</h2>
 			<div class="grid-container">
 				<div>
 					<a href="creator-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/create.png" class="icon">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
 								<h6 class="mb-0">Creator Tools</h6>
 								<p class="mb-0">Create images and documents</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -412,7 +486,7 @@
 					<a href="editor-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/edit.png" class="icon">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
 								<h6 class="mb-0">Editor Tools</h6>
 								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -424,7 +498,7 @@
 					<a href="converter-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/convert.png" class="icon">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
 								<h6 class="mb-0">Converter Tools</h6>
 								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -436,7 +510,7 @@
 					<a href="beautifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/generate.png" class="icon">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
 								<h6 class="mb-0">Beautifier Tools</h6>
 								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -448,7 +522,7 @@
 					<a href="minifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/generate.png" class="icon">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
 								<h6 class="mb-0">Minifier Tools</h6>
 								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>

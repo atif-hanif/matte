@@ -1,0 +1,23 @@
+window.MATTE_LOADERS = window.MATTE_LOADERS || {};
+
+window.MATTE_LOADERS["skeleton"] = [{
+    "id": "skeleton-01",
+    "css": ".loader{--color-1: #37474f;--color-2: #546e7a;--size: 1px;display: inline-block;position: relative;width: calc(220 * var(--size));height: calc(70 * var(--size));border-radius: calc(6 * var(--size));overflow: hidden;background: linear-gradient(var(--color-2) 0 0) 0 0 / 70% calc(14 * var(--size)), linear-gradient(var(--color-2) 0 0) 0 50% / 100% calc(12 * var(--size)), linear-gradient(var(--color-2) 0 0) 0 100% / 85% calc(12 * var(--size)), var(--color-1);background-repeat: no-repeat;background-origin: content-box;padding: calc(10 * var(--size));box-sizing: border-box;}.loader::after{content: \"\";position: absolute;inset: 0;background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%) 0 0 / 200% 100%;animation: shimmer 1.4s linear infinite;}@keyframes shimmer{from{background-position: 150% 0;}to{background-position: -50% 0;}}",
+    "text": ""
+}, {
+    "id": "skeleton-02",
+    "css": ".loader{--color-1: #37474f;--color-2: #546e7a;--size: 1px;display: inline-block;position: relative;width: calc(240 * var(--size));height: calc(72 * var(--size));border-radius: calc(8 * var(--size));overflow: hidden;padding: calc(12 * var(--size));box-sizing: border-box;background: radial-gradient(circle calc(24 * var(--size)) at calc(24 * var(--size)) 50%, var(--color-2) 98%, transparent) no-repeat, linear-gradient(var(--color-2) 0 0) calc(60 * var(--size)) calc(8 * var(--size)) / 55% calc(12 * var(--size)) no-repeat, linear-gradient(var(--color-2) 0 0) calc(60 * var(--size)) calc(30 * var(--size)) / 70% calc(10 * var(--size)) no-repeat, var(--color-1);background-origin: content-box;}.loader::after{content: \"\";position: absolute;inset: 0;background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%) 0 0 / 200% 100%;animation: shimmer 1.4s linear infinite;}@keyframes shimmer{from{background-position: 150% 0;}to{background-position: -50% 0;}}",
+    "text": ""
+}, {
+    "id": "skeleton-03",
+    "css": ".loader{--color-1: #37474f;--color-2: #546e7a;--size: 1px;display: inline-block;position: relative;width: calc(180 * var(--size));height: calc(200 * var(--size));border-radius: calc(8 * var(--size));overflow: hidden;padding: calc(10 * var(--size));box-sizing: border-box;background: linear-gradient(var(--color-2) 0 0) 0 0 / 100% calc(110 * var(--size)) no-repeat, linear-gradient(var(--color-2) 0 0) 0 calc(124 * var(--size)) / 80% calc(14 * var(--size)) no-repeat, linear-gradient(var(--color-2) 0 0) 0 calc(148 * var(--size)) / 100% calc(10 * var(--size)) no-repeat, linear-gradient(var(--color-2) 0 0) 0 calc(166 * var(--size)) / 60% calc(10 * var(--size)) no-repeat, var(--color-1);background-origin: content-box;}.loader::after{content: \"\";position: absolute;inset: 0;background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%) 0 0 / 200% 100%;animation: shimmer 1.4s linear infinite;}@keyframes shimmer{from{background-position: 150% 0;}to{background-position: -50% 0;}}",
+    "text": ""
+}, {
+    "id": "skeleton-04",
+    "css": ".loader{--color-1: #37474f;--color-2: #546e7a;--size: 1px;display: inline-block;position: relative;width: calc(220 * var(--size));height: calc(120 * var(--size));border-radius: calc(8 * var(--size));overflow: hidden;padding: calc(10 * var(--size));box-sizing: border-box;background: radial-gradient(circle calc(8 * var(--size)) at calc(8 * var(--size)) calc(10 * var(--size)), var(--color-2) 98%, transparent) 0 0 / 100% calc(34 * var(--size)) repeat-y, linear-gradient(var(--color-2) 0 0) calc(26 * var(--size)) calc(4 * var(--size)) / 75% calc(12 * var(--size)) no-repeat, linear-gradient(var(--color-2) 0 0) calc(26 * var(--size)) calc(38 * var(--size)) / 60% calc(12 * var(--size)) no-repeat, linear-gradient(var(--color-2) 0 0) calc(26 * var(--size)) calc(72 * var(--size)) / 80% calc(12 * var(--size)) no-repeat, var(--color-1);background-origin: content-box;}.loader::after{content: \"\";position: absolute;inset: 0;background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%) 0 0 / 200% 100%;animation: shimmer 1.4s linear infinite;}@keyframes shimmer{from{background-position: 150% 0;}to{background-position: -50% 0;}}",
+    "text": ""
+}, {
+    "id": "skeleton-05",
+    "css": ".loader{--color-1: #546e7a;--size: 1px;display: inline-block;width: calc(140 * var(--size));height: calc(40 * var(--size));border-radius: calc(20 * var(--size));background: var(--color-1);animation: fadeskel 1.2s ease-in-out infinite alternate;}@keyframes fadeskel{from{opacity: 1;}to{opacity: 0.4;}}",
+    "text": ""
+}];

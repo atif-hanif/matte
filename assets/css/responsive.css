@@ -63,6 +63,62 @@
 	.cg-ed-actions {
 		margin-left: 0;
 	}
+
+	.bs-presets {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.bs-ctrl {
+		flex-wrap: wrap;
+	}
+
+	.bs-ctrl > label:first-child {
+		flex-basis: 100%;
+	}
+
+	.bs-ctrl-check {
+		padding-left: 0;
+	}
+
+	#ocStage .drop-msg {
+		padding: 32px 20px;
+	}
+
+	.vc-setup {
+		padding: 18px;
+	}
+
+	.vc-types {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.vc-screen.is-tall {
+		height: 460px;
+	}
+
+	.cc-row {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.cc-label {
+		grid-column: 1 / -1;
+	}
+
+	.cc-label small {
+		display: none;
+	}
+
+	.p2i-settings {
+		grid-template-columns: 1fr;
+	}
+
+	.p2i-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.p2i-thumb {
+		height: 170px;
+	}
 }
 
 @media (max-width: 640px) {
@@ -154,6 +210,84 @@
 
 	.i2p .item {
 		flex-wrap: wrap;
+	}
+
+	.vd-box {
+		padding: 20px 16px 16px;
+	}
+
+	.vd-box-inner {
+		flex-wrap: wrap;
+		padding: 10px;
+	}
+
+	.vd-box-icon {
+		display: none;
+	}
+
+	.vd-urls {
+		flex-basis: 100%;
+	}
+
+	.vd-box-actions {
+		width: 100%;
+	}
+
+	.vd-box-actions .btn {
+		flex: 1;
+	}
+
+	#vdSettings .ms-auto {
+		margin-left: 0 !important;
+	}
+
+	.vd-item {
+		flex-wrap: wrap;
+	}
+
+	.vd-item[data-parent] {
+		margin-left: 12px;
+	}
+
+	.vd-thumb {
+		width: 64px;
+		height: 48px;
+		font-size: 18px;
+	}
+
+	.vd-actions {
+		width: 100%;
+		justify-content: flex-start;
+	}
+
+	.aa-pair,
+	.aa-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.bm-panes#jtPanes {
+		grid-template-columns: 1fr;
+	}
+
+	#jtPanes .bm-text {
+		height: 260px;
+	}
+
+	.jt-pathbar {
+		flex-wrap: wrap;
+	}
+
+	.jt-pathbar code {
+		flex-basis: 100%;
+	}
+
+	.ai-art-wrap {
+		min-height: 360px;
+	}
+
+	.ai-range {
+		min-width: 0;
+		width: 100%;
 	}
 }
 
@@ -284,6 +418,160 @@
 	.cg-preview {
 		height: 220px;
 	}
+
+	.bs-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.bs-stage {
+		height: 320px;
+	}
+
+	.ld-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.ld-side {
+		position: static;
+	}
+
+	.ld-gallery {
+		max-height: 620px;
+	}
+
+	.oc-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.oc-preview,
+	.oc-text {
+		height: 420px;
+	}
+
+	.ps-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.ps-preview,
+	.ps-layers {
+		height: 460px;
+	}
+
+	.ps-canvas-wrap canvas {
+		max-height: 430px;
+	}
+
+	.ve-workspace {
+		grid-template-columns: 1fr;
+	}
+
+	.ve-inspector {
+		max-height: none;
+	}
+
+	.ve-zoom {
+		margin-left: 0;
+	}
+
+	.ts-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.ts-text,
+	.ts-reader {
+		height: 320px;
+	}
+
+	.st-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.st-media,
+	.st-text {
+		height: 360px;
+	}
+
+	.st-menu {
+		min-width: 280px;
+	}
+
+	.ic-new-body {
+		grid-template-columns: 1fr;
+	}
+
+	.ic-details {
+		border-left: none;
+		border-top: 1px solid var(--line);
+	}
+
+	.ed-canvas-wrap.ic-wrap {
+		height: 60vh;
+	}
+
+	.vc-setup-cols,
+	.vc-setup-small {
+		grid-template-columns: 1fr;
+	}
+
+	.vc-summary {
+		flex-wrap: wrap;
+	}
+
+	.vc-setup-actions {
+		width: 100%;
+	}
+
+	.vc-setup-actions .btn {
+		flex: 1;
+	}
+
+	.sl-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.bh-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.bh-side {
+		position: static;
+	}
+
+	.bh-gallery {
+		max-height: 620px;
+	}
+
+	.cc-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.ch-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.ch-side {
+		position: static;
+	}
+
+	.ch-gallery {
+		max-height: 620px;
+	}
+
+	.an-panes {
+		grid-template-columns: 1fr;
+	}
+
+	.an-side {
+		position: static;
+	}
+
+	.an-gallery {
+		max-height: 620px;
+	}
+
+	.p2i-settings {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 @media (min-width: 992px) {
@@ -345,5 +633,36 @@
 
 	.has-megamenu:hover > .megamenu {
 		display: block;
+	}
+}
+
+@media print {
+    @page {
+		margin: 0;
+	}
+
+	body.wd-printing {
+		display: block;
+		padding: 0;
+		background: var(--white);
+	}
+
+	body.wd-printing > *:not(#wdPrintArea) {
+		display: none !important;
+	}
+
+	body.wd-printing #wdPrintArea {
+		display: block;
+	}
+
+	body.wd-printing #wdPrintArea .docx-wrapper {
+		background: none !important;
+		padding: 0 !important;
+	}
+
+	body.wd-printing #wdPrintArea .docx-wrapper > section.docx {
+		box-shadow: none !important;
+		margin: 0 !important;
+		break-after: page;
 	}
 }

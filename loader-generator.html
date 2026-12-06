@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — CSS Loader Generator</title>
+    <link rel="icon" href="assets/images/favicon.webp">
+    <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/css/fraunces.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+	<link href="assets/css/dark-mode.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet">
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Image
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Document
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Video
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Text
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Generate
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="developer-tools.html" role="button">
+									Developer
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select">
+						<option value="en" selected>EN</option>
+						<option value="ru">RU</option>
+						<option value="ch">CH</option>
+						<option value="fr">FR</option>
+					</select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="developer-tools.html">Developer Tools</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">CSS Loader Generator</li>
+				</ol>
+			</nav>
+
+			<h2>CSS Loader Generator</h2>
+			<p>Choose from 62 pure CSS loaders and spinners, change their colours and size, and copy the code</p>
+
+			<div class="settings-bar show" id="ldSettings">
+				<div class="settings-group">
+					<label>Type</label>
+					<div class="mode-switch ld-cats" id="ldCats">
+						<button type="button" class="mode-btn active" data-cat="spinner">Spinners <span>10</span></button>
+						<button type="button" class="mode-btn" data-cat="dots">Dots <span>9</span></button>
+						<button type="button" class="mode-btn" data-cat="bars">Bars <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="shapes">Shapes <span>9</span></button>
+						<button type="button" class="mode-btn" data-cat="progress">Progress <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="text">Text <span>6</span></button>
+						<button type="button" class="mode-btn" data-cat="orbit">Pulse &amp; orbit <span>7</span></button>
+						<button type="button" class="mode-btn" data-cat="skeleton">Skeleton <span>5</span></button>
+					</div>
+				</div>
+				<div class="settings-group">
+					<label for="ldBg">Background</label>
+					<div class="ld-color"><input type="color" id="ldBg" value="#263238" title="Background colour of the previews"></div>
+				</div>
+			</div>
+
+			<div id="ldErr" class="err"></div>
+
+			<div class="toolbar show">
+				<div class="toolbar-status" id="ldStatus">Click a loader to customise it and get its code</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="ldDemoBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Demo .html
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="ldCopyHtmlBtn" disabled>
+						<i class="fa-solid fa-code me-2"></i>
+						Copy HTML
+					</button>
+
+					<button type="button" class="btn btn-primary" id="ldCopyCssBtn" disabled>
+						<i class="fa-regular fa-copy me-2"></i>
+						Copy CSS
+					</button>
+				</div>
+			</div>
+
+			<div class="bm-panes ld-panes">
+				<div class="bm-pane">
+					<div class="bm-title">
+						<span>
+							<span id="ldCatName">
+								Spinners
+							</span>
+								loaders
+						</span> 
+						<span class="bm-size" id="ldCatCount"></span>
+					</div>
+
+					<div class="ld-gallery" id="ldGallery">
+						<div class="ld-loading">Loading loaders…</div>
+					</div>
+				</div>
+
+				<div class="bm-pane ld-side">
+					<div class="bm-title">Selected 
+						<span class="bm-size" id="ldName">none yet</span>
+					</div>
+
+					<div class="ld-stage" id="ldStage">
+						<div id="ldPreview">
+							<span class="ld-pick">Click a loader on the left</span>
+						</div>
+					</div>
+
+					<div class="ld-editor is-hidden" id="ldEditor">
+						<div class="ld-row">
+							<label for="ldScale">Size</label>
+							<input type="range" id="ldScale" class="ld-range" min="0.25" max="3" step="0.05" value="1">
+							<span class="ld-val" id="ldScaleVal">100%</span>
+						</div>
+						<div id="ldColors"></div>
+						<div class="ld-row is-hidden" id="ldTextRow">
+							<label for="ldText">Text</label>
+							<input type="text" id="ldText" class="form-control ld-input" maxlength="20" autocomplete="off">
+						</div>
+						<div class="ld-row">
+							<label for="ldClass">Class name</label>
+							<input type="text" id="ldClass" class="form-control ld-input ld-mono" value="loader" maxlength="30" spellcheck="false" autocomplete="off">
+						</div>
+					</div>
+
+					<div class="bm-title mt-3">HTML</div>
+					<textarea id="ldHtml" class="bm-text ld-mono ld-code ld-code-html" readonly spellcheck="false" placeholder="Pick a loader to see its HTML"></textarea>
+
+					<div class="bm-title mt-3">CSS <span class="bm-size" id="ldBytes"></span></div>
+					<textarea id="ldCss" class="bm-text ld-mono ld-code ld-code-css" readonly spellcheck="false" placeholder="Pick a loader to see its CSS"></textarea>
+				</div>
+			</div>
+
+
+			<h2 class="mt-5">About</h2>
+			<p>Add a loading animation to your website without images or a JavaScript library. Browse 62 pure CSS loaders in eight groups: spinners, dots, bars, shapes, progress bars, text, pulse and orbit animations, and skeleton screens. Each one is built from a single HTML element, so it is easy to drop into any page. Click a loader to see it larger, change its colours and size, rename its class so it does not clash with your styles, and copy the HTML and CSS, or download a demo page. Change the background to see how a loader looks on your own colours. The code includes role="status" so screen readers announce that something is loading. Everything runs in your browser.</p>
+
+			<h2 class="mt-5">Related Tools</h2>
+			<div class="grid-container">
+				<div>
+					<a href="box-shadow-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">Box Shadow Generator</h6>
+								<p class="mb-0">Design CSS box shadows visually</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="gradient-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS Gradient Generator</h6>
+								<p class="mb-0">Design linear, radial and conic gradients</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="css-minifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS Minifier</h6>
+								<p class="mb-0">Make CSS files smaller</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="html-minifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/html-minifier.png" class="icon">
+								<h6 class="mb-0">HTML Minifier</h6>
+								<p class="mb-0">Make HTML files smaller</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Tools by Type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Creator Tools</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Editor Tools</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Converter Tools</h6>
+								<p class="mb-0">Convert images, videos, and documents between formats</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Beautifier Tools</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Minifier Tools</h6>
+								<p class="mb-0">Remove extra spaces from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Image Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Document Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools">Video Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="text-tools.html">Text Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generate-tools.html">Generate Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="developer-tools.html">Developer Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Tools by Categories</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Creator Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Editor Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Converter Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Beautifier Tools</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Minifier Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Useful Links</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Privacy Policy</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Terms</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Sitemap</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/vendors/jquery/jquery.js"></script>
+	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="assets/js/css-loader-generator.js"></script>
+	<script src="assets/js/script.js"></script>
+</body>
+
+</html>
