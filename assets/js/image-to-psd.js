@@ -21,9 +21,9 @@
 		errBox = $('psErr'),
 		statusEl = $('psStatus'),
 		optText = $('psOptText'),
-		optClean = $('psOptClean'),
+		optElements = $('psOptElements'),
 		optSubject = $('psOptSubject'),
-		optOriginal = $('psOptOriginal'),
+		optBg = $('psOptBg'),
 		optSmart = $('psOptSmart'),
 		optFit = $('psOptFit'),
 		modeBox = $('psMode'),
@@ -51,7 +51,10 @@
 		objects = [], // the cut-out split into separate objects (person, cards, products…)
 		subjectBusy = false,
 		texts = [], // editable text layers
-		vis = { original: false, background: true, subject: true },
+		splitRes = null, // { elements, background } from PsdSplit
+		splitKey = '',
+		splitBusy = false,
+		bgRef = { visible: true },
 		mode = 'lines',
 		view = 'layers',
 		busy = false,
@@ -807,7 +810,7 @@
 			setStatus('Loading the people & product finder (the first time takes a while)', true);
 			setProgress(0.05);
 			const mod = await import(PATHS.subject);
-			const base = clean && optClean.checked ? clean : src;
+			const base = baseCanvas();
 			const blob = await new Promise((r) => base.toBlob(r, 'image/png'));
 			const out = await mod.removeBackground(blob, {
 				proxyToWorker: false,
@@ -834,7 +837,48 @@
 			if(id === runId) {
 				setProgress(null);
 				refresh();
+				runSplit(id);
 			}
+		}
+	}
+
+	// the picture the layers are cut from: text already removed when text is turned into editable text
+	function baseCanvas() {
+		return optText.checked && clean ? clean : src;
+	}
+
+	// find icons, logos, cards… and build the background without them and without the person
+	async function runSplit(id) {
+		if(!src || busy || subjectBusy || splitBusy) return;
+		if(!optElements.checked && !optBg.checked) {
+			splitRes = null;
+			splitKey = '';
+			return refresh();
+		}
+		const key = [optText.checked && clean ? 'c' : 's', optSubject.checked ? objects.length : 'x', optElements.checked ? 'e' : '-', optBg.checked ? 'b' : '-'].join('');
+		if(splitRes && key === splitKey) return refresh();
+		if(!window.PsdSplit) return refresh();
+		splitBusy = true;
+		updateButtons();
+		setStatus('Finding icons, logos and graphics', true);
+		await new Promise((r) => setTimeout(r, 30));
+		try {
+			const ex = optSubject.checked ? objects.map((o) => ({ canvas: o.canvas, left: o.left, top: o.top })) : [];
+			const res = PsdSplit.split({ base: baseCanvas(), mk: makeCanvas, exclude: ex, noElements: !optElements.checked });
+			res.elements.forEach((e, i) => {
+				e.name = 'Graphic ' + (i + 1);
+				e.visible = true;
+			});
+			if(id !== runId) return;
+			splitRes = res;
+			splitKey = key;
+		} catch(e) {
+			splitRes = null;
+			splitKey = '';
+			if(id === runId) showError('Icons and graphics could not be split into layers. Your other layers are fine.');
+		} finally {
+			splitBusy = false;
+			if(id === runId) refresh();
 		}
 	}
 
@@ -848,14 +892,14 @@
 		updateButtons();
 		setProgress(0.02);
 		try {
-			const needText = optText.checked || optClean.checked;
+			const needText = optText.checked;
 			if(needText && (reOcr || !ocr || ocr.key !== langEl.value)) {
 				clean = null;
 				const lines = await runOcr();
 				if(id !== runId) return;
 				ocr = { key: langEl.value, lines };
 			}
-			if(needText && optClean.checked && !clean && ocr.lines.length) {
+			if(needText && !clean && ocr.lines.length) {
 				setStatus('Removing text from the background', true);
 				setProgress(0.85);
 				await new Promise((r) => setTimeout(r, 20));
@@ -876,6 +920,7 @@
 		setProgress(null);
 		refresh();
 		if(optSubject.checked && !subject && !subjectBusy) makeSubject(id);
+		else runSplit(id);
 	}
 
 	function refresh() {
@@ -887,7 +932,7 @@
 
 	function summary() {
 		if(!src) return setStatus('Add an image to get started');
-		if(busy || subjectBusy) return;
+		if(busy || subjectBusy || splitBusy) return;
 		const n = layerList().length;
 		const t = texts.length;
 		let msg = 'Ready · ' + n + ' layer' + (n === 1 ? '' : 's');
@@ -896,7 +941,7 @@
 	}
 
 	function updateButtons() {
-		dlBtn.disabled = !src || busy || subjectBusy;
+		dlBtn.disabled = !src || busy || subjectBusy || splitBusy;
 		redoBtn.disabled = !src || busy;
 		clearBtn.disabled = !src;
 	}
@@ -905,16 +950,19 @@
 
 	function layerList() {
 		if(!src) return [];
-		const list = [];
+		const list = []; // top to bottom
 		if(optText.checked) texts.forEach((t) => list.push({ type: 'text', t }));
-		if(optSubject.checked) objects.forEach((o) => list.push({ type: 'image', key: 'obj', obj: o, name: o.name, canvas: o.canvas, left: o.left, top: o.top }));
-		list.push({
-			type: 'image',
-			key: 'background',
-			name: optClean.checked && clean ? 'Background (text removed)' : 'Background',
-			canvas: optClean.checked && clean ? clean : src
-		});
-		if(optOriginal.checked) list.push({ type: 'image', key: 'original', name: 'Original', canvas: src });
+		const useAi = optSubject.checked;
+		if(useAi && objects.length) {
+			const p = objects[0];
+			list.push({ type: 'image', key: 'person', group: 'person', ref: p, name: 'Person', canvas: p.canvas, left: p.left, top: p.top });
+		}
+		if(useAi) objects.slice(1).forEach((o, i) => list.push({ type: 'image', key: 'cut', group: 'graphics', ref: o, name: 'Cut-out ' + (i + 1), canvas: o.canvas, left: o.left, top: o.top }));
+		if(optElements.checked && splitRes) splitRes.elements.forEach((e) => list.push({ type: 'image', key: 'el', group: 'graphics', ref: e, name: e.name, canvas: e.canvas, left: e.left, top: e.top }));
+		if(optBg.checked) {
+			const bg = splitRes ? splitRes.background : baseCanvas();
+			list.push({ type: 'image', key: 'background', group: 'bg', ref: bgRef, name: 'Background image', canvas: bg, left: 0, top: 0 });
+		}
 		return list;
 	}
 
@@ -939,9 +987,20 @@
 			return;
 		}
 		if(optText.checked && texts.length) layersEl.appendChild(groupHead('Text', texts.length));
+		const gCount = list.filter((L) => L.group === 'graphics').length;
+		let gDone = false;
 		for(const L of list) {
-			if(L.obj && L.obj === objects[0]) layersEl.appendChild(groupHead('People & objects', objects.length));
+			if(L.group === 'graphics' && !gDone) {
+				gDone = true;
+				layersEl.appendChild(groupHead('Icons & graphics', gCount));
+			}
 			layersEl.appendChild(L.type === 'text' ? textRow(L.t) : imageRow(L));
+		}
+		if(splitBusy) {
+			const r = document.createElement('div');
+			r.className = 'ps-layer ps-pending';
+			r.innerHTML = '<span class="mini-spinner"></span><span>Icons & graphics — working…</span>';
+			layersEl.appendChild(r);
 		}
 		if(optSubject.checked && !subject && subjectBusy) {
 			const r = document.createElement('div');
@@ -974,22 +1033,23 @@
 		const row = document.createElement('div');
 		row.className = 'ps-layer';
 		row.dataset.key = L.key;
-		const on = L.obj ? L.obj.visible : vis[L.key];
-		row.appendChild(eyeBtn(on, () => {
-			if(L.obj) L.obj.visible = !L.obj.visible;
-			else vis[L.key] = !vis[L.key];
+		row.appendChild(eyeBtn(L.ref.visible, () => {
+			L.ref.visible = !L.ref.visible;
 			refresh();
 		}));
 		const th = thumb(L.canvas, 40);
-		th.className = 'ps-thumb' + (L.obj ? ' ps-checker' : '');
+		th.className = 'ps-thumb' + (L.key === 'background' ? '' : ' ps-checker');
 		row.appendChild(th);
 		const nm = document.createElement('div');
 		nm.className = 'ps-name';
 		nm.innerHTML = '<strong></strong><small></small>';
 		nm.firstChild.textContent = L.name;
-		nm.lastChild.textContent = (L.key === 'original' ? 'Hidden copy for reference' : L.obj ? (L.obj === objects[0] ? 'Cut out from the image' : 'Separate element, cut out') : 'Image layer') + (optSmart.checked ? ' · Smart object' : '');
-		if(optSmart.checked) row.classList.add('ps-smart');
-		if(L.obj) row.classList.add('ps-in-group');
+		const isSmart = L.key === 'person' && optSmart.checked;
+		nm.lastChild.textContent = L.key === 'person' ? (isSmart ? 'Smart object (.psb) · full size' : 'Image layer') :
+			L.key === 'background' ? 'Image layer · person & graphics removed' :
+			L.key === 'cut' ? 'Image layer · cut out' : 'Image layer';
+		if(isSmart) row.classList.add('ps-smart');
+		if(L.group === 'graphics') row.classList.add('ps-in-group');
 		row.appendChild(nm);
 		return row;
 	}
@@ -1086,7 +1146,7 @@
 		const list = layerList().reverse(); // bottom first
 		for(const L of list) {
 			if(L.type === 'image') {
-				if(L.obj ? L.obj.visible : vis[L.key]) ctx.drawImage(L.canvas, L.left || 0, L.top || 0);
+				if(L.ref.visible) ctx.drawImage(L.canvas, L.left || 0, L.top || 0);
 			} else if(L.t.visible && L.t.text.trim()) {
 				const r = rasterText(L.t);
 				ctx.drawImage(r.canvas, r.left, r.top);
@@ -1142,49 +1202,40 @@
 		});
 	}
 
-	// crop transparent edges so a cut-out smart object is only as big as its contents
-	function trim(cnv) {
-		const d = cnv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cnv.width, cnv.height).data;
-		let x0 = cnv.width, y0 = cnv.height, x1 = -1, y1 = -1;
-		for(let y = 0; y < cnv.height; y++)
-			for(let x = 0; x < cnv.width; x++)
-				if(d[(y * cnv.width + x) * 4 + 3] > 8) {
-					if(x < x0) x0 = x;
-					if(x > x1) x1 = x;
-					if(y < y0) y0 = y;
-					if(y > y1) y1 = y;
-				}
-		if(x1 < 0) return { canvas: cnv, left: 0, top: 0 };
-		const out = makeCanvas(x1 - x0 + 1, y1 - y0 + 1);
-		out.getContext('2d').drawImage(cnv, -x0, -y0);
-		return { canvas: out, left: x0, top: y0 };
+	// a normal pixel layer (icons, logos, graphics, background)
+	function pixelLayer(name, cnv, hidden, left, top) {
+		return { name, hidden, canvas: cnv, left: left || 0, top: top || 0 };
 	}
 
-	async function imageLayer(name, cnv, hidden, linked, crop, pos) {
-		const part = pos ? { canvas: cnv, left: pos.left, top: pos.top } : crop ? trim(cnv) : { canvas: cnv, left: 0, top: 0 };
-		const layer = { name, hidden, canvas: part.canvas, left: part.left, top: part.top };
-		if(!optSmart.checked) return layer;
-		// embed the pixels as a PNG and point a smart object (placed layer) at it
-		const blob = await new Promise((r) => part.canvas.toBlob(r, 'image/png'));
+	// The person as a smart object. Photoshop opens a smart object's contents as a .psb file and
+	// updates the smart object when that file is saved, so the contents are written as a real PSB.
+	// The contents are the FULL size of the design (not trimmed to the person), so a replacement
+	// photo can be dropped in without anything being cut off.
+	function smartLayer(name, o, hidden, linked) {
+		const W = src.width,
+			H = src.height;
+		const full = makeCanvas(W, H);
+		full.getContext('2d').drawImage(o.canvas, o.left, o.top);
+		const buf = agPsd.writePsd(
+			{ width: W, height: H, canvas: full, children: [{ name: 'Person', left: 0, top: 0, canvas: full }] },
+			{ psb: true, generateThumbnail: false }
+		);
 		const id = uuid();
 		linked.push({
 			id,
-			name: name.replace(/[^\w ()-]/g, '') + '.png',
-			type: 'png ',
+			name: name.replace(/[^\w ()-]/g, '') + '.psb',
+			type: '8BPB',
 			creator: '8BIM',
-			data: new Uint8Array(await blob.arrayBuffer())
+			data: new Uint8Array(buf)
 		});
-		const w = part.canvas.width,
-			h = part.canvas.height,
-			x = part.left,
-			y = part.top;
+		const layer = pixelLayer(name, full, hidden, 0, 0);
 		layer.placedLayer = {
 			id,
 			placed: id,
 			type: 'raster',
-			transform: [x, y, x + w, y, x + w, y + h, x, y + h],
-			width: w,
-			height: h,
+			transform: [0, 0, W, 0, W, H, 0, H],
+			width: W,
+			height: H,
 			resolution: { units: 'Density', value: 72 }
 		};
 		return layer;
@@ -1207,14 +1258,13 @@
 			H = src.height;
 		const linked = [];
 		const children = []; // bottom first
-		if(optOriginal.checked) children.push(await imageLayer('Original', src, !vis.original, linked));
-		const bgCanvas = optClean.checked && clean ? clean : src;
-		children.push(await imageLayer(optClean.checked && clean ? 'Background (text removed)' : 'Background', bgCanvas, !vis.background, linked));
-		if(optSubject.checked && objects.length) {
-			const group = [];
-			for(const o of objects.slice().reverse()) group.push(await imageLayer(o.name.replace(' / ', ' - '), o.canvas, !o.visible, linked, false, o));
-			children.push({ name: 'People & objects', opened: true, children: group });
-		}
+		const list = layerList().filter((L) => L.type === 'image').reverse(); // bottom first
+		const bg = list.find((L) => L.key === 'background');
+		if(bg) children.push(pixelLayer(bg.name, bg.canvas, !bg.ref.visible));
+		const gl = list.filter((L) => L.group === 'graphics');
+		if(gl.length) children.push({ name: 'Icons & graphics', opened: true, children: gl.map((L) => pixelLayer(L.name, L.canvas, !L.ref.visible, L.left, L.top)) });
+		const person = list.find((L) => L.key === 'person');
+		if(person) children.push(optSmart.checked ? smartLayer(person.name, person.ref, !person.ref.visible, linked) : pixelLayer(person.name, person.canvas, !person.ref.visible, person.left, person.top));
 
 		const tl = texts.filter((t) => t.text.trim());
 		if(optText.checked && tl.length) {
@@ -1311,7 +1361,9 @@
 			ocr = clean = subject = null;
 			objects = [];
 			texts = [];
-			vis = { original: false, background: true, subject: true };
+			bgRef = { visible: true };
+			splitRes = null;
+			splitKey = '';
 			placeholder.classList.add('is-hidden');
 			canvasWrap.classList.remove('is-hidden');
 			stage.classList.add('compact');
@@ -1335,7 +1387,9 @@
 		src = ocr = clean = subject = null;
 		objects = [];
 		texts = [];
-		busy = subjectBusy = false;
+		splitRes = null;
+		splitKey = '';
+		busy = subjectBusy = splitBusy = false;
 		canvasWrap.classList.add('is-hidden');
 		placeholder.classList.remove('is-hidden');
 		stage.classList.remove('compact');
@@ -1391,9 +1445,9 @@
 	});
 
 	optText.addEventListener('change', () => process(false));
-	optClean.addEventListener('change', () => process(false));
+	optElements.addEventListener('change', () => (src && !busy ? runSplit(runId) : refresh()));
+	optBg.addEventListener('change', () => (src && !busy ? runSplit(runId) : refresh()));
 	langEl.addEventListener('change', () => src && process(true));
-	optOriginal.addEventListener('change', refresh);
 	optSmart.addEventListener('change', refresh);
 	optFit.addEventListener('change', () => {
 		texts.forEach(fitWidth);
@@ -1401,6 +1455,7 @@
 	});
 	optSubject.addEventListener('change', () => {
 		if(optSubject.checked && src && !subject && !subjectBusy) makeSubject(runId);
+		else if(src && !busy) runSplit(runId);
 		else refresh();
 	});
 	fontEl.addEventListener('change', () => {
@@ -1412,6 +1467,8 @@
 	redoBtn.addEventListener('click', () => {
 		subject = null;
 		objects = [];
+		splitRes = null;
+		splitKey = '';
 		process(true);
 	});
 	dlBtn.addEventListener('click', download);

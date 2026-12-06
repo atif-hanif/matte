@@ -126,10 +126,10 @@
 				<div class="settings-group">
 					<label>Layers</label>
 					<label class="bm-check"><input type="checkbox" id="psOptText" checked> Editable text</label>
-					<label class="bm-check"><input type="checkbox" id="psOptClean" checked> Remove text from background</label>
+					<label class="bm-check"><input type="checkbox" id="psOptElements" checked> Icons, logos &amp; graphics as separate layers</label>
 					<label class="bm-check"><input type="checkbox" id="psOptSubject" checked> Cut out people &amp; products (AI)</label>
-					<label class="bm-check"><input type="checkbox" id="psOptOriginal" checked> Keep original</label>
-					<label class="bm-check"><input type="checkbox" id="psOptSmart" checked> Images as smart objects</label>
+					<label class="bm-check"><input type="checkbox" id="psOptBg" checked> Background image layer (person &amp; graphics removed)</label>
+					<label class="bm-check"><input type="checkbox" id="psOptSmart" checked> Person as smart object (.psb)</label>
 				</div>
 
 				<div class="settings-group">
@@ -235,7 +235,7 @@
 			<input type="file" id="psFileInput" accept="image/jpeg, image/png, image/webp, image/bmp, image/gif, .jpg, .jpeg, .jfif, .png, .webp, .bmp, .gif">
 
 			<h2 class="mt-5">About</h2>
-			<p>Convert a JPG, PNG or WebP image into a layered PSD file you can open and edit in Adobe Photoshop, Photopea, GIMP or Affinity Photo. The tool finds the text in your image and turns each line or paragraph into a real, editable type layer with a matching size, colour and position. It then removes that text from the background, so you can retype it without the old words showing through. People, clothing and products are cut out onto their own layer automatically, and you can keep the untouched original as a hidden layer for reference. Image layers are saved as smart objects, just like Place Embedded in Photoshop, so you can scale and transform them without losing quality and double-click to edit their contents. Before you download, you can fix any text, change its size or colour, and choose which layers to include. Everything runs in your browser, so your image is never uploaded. When Photoshop opens the file it may ask to update the text layers. Choose Update so it redraws them with your fonts.</p>
+			<p>Convert a JPG, PNG or WebP image into a layered PSD file you can open and edit in Adobe Photoshop, Photopea, GIMP or Affinity Photo. The tool finds the text in your image and turns each line or paragraph into a real, editable type layer with a matching size, colour and position. It then removes that text from the picture, finds icons, logos and cards and puts each one on its own layer, and cuts the person out as a smart object. The background is saved as its own layer with the person and graphics taken out, so nothing sits twice. The person is saved as a full-size smart object in Photoshop's own .psb format: double-click it, change the picture, save, and the design updates. Before you download, you can fix any text, change its size or colour, and choose which layers to include. Everything runs in your browser, so your image is never uploaded. When Photoshop opens the file it may ask to update the text layers. Choose Update so it redraws them with your fonts.</p>
 
 			<h2 class="mt-5">Related Tools</h2>
 			<div class="grid-container">
@@ -267,7 +267,7 @@
 					<a href="image-editor.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/image-editor.png" class="icon">
+								<img src="assets/images/icons/image-editing.png" class="icon">
 								<h6 class="mb-0">Image Editor</h6>
 								<p class="mb-0">Crop, rotate and adjust your images</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -299,7 +299,7 @@
 					<a href="creator-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/creator-tools.png" class="icon">
+								<img src="assets/images/icons/create.png" class="icon">
 								<h6 class="mb-0">Creator Tools</h6>
 								<p class="mb-0">Create images and documents</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -311,7 +311,7 @@
 					<a href="editor-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/editor-tools.png" class="icon">
+								<img src="assets/images/icons/edit.png" class="icon">
 								<h6 class="mb-0">Editor Tools</h6>
 								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -323,7 +323,7 @@
 					<a href="converter-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/converter-tools.png" class="icon">
+								<img src="assets/images/icons/convert.png" class="icon">
 								<h6 class="mb-0">Converter Tools</h6>
 								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -335,7 +335,7 @@
 					<a href="beautifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/beautify-tools.png" class="icon">
+								<img src="assets/images/icons/generate.png" class="icon">
 								<h6 class="mb-0">Beautifier Tools</h6>
 								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -347,7 +347,7 @@
 					<a href="minifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/minify-tools.png" class="icon">
+								<img src="assets/images/icons/generate.png" class="icon">
 								<h6 class="mb-0">Minifier Tools</h6>
 								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -454,6 +454,7 @@
 	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
 	<script src="assets/js/script.js"></script>
 	<script src="assets/vendors/ag-psd/ag-psd.min.js"></script>
+	<script src="assets/js/psd-split.js"></script>
 	<script src="assets/js/image-to-psd.js"></script>
 </body>
 
