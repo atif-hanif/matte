@@ -15,6 +15,7 @@
 	const MIN_CONF = 45;
 
 	const $ = (id) => document.getElementById(id);
+	const LANG = 'eng'; // text is read in English; Tesseract's English data is bundled, so this works offline
 
 	const stage = $('psStage'),
 		fileInput = $('psFileInput'),
@@ -27,8 +28,6 @@
 		optSmart = $('psOptSmart'),
 		optFit = $('psOptFit'),
 		modeBox = $('psMode'),
-		fontEl = $('psFont'),
-		langEl = $('psLang'),
 		viewBox = $('psView');
 	const placeholder = $('psPlaceholder'),
 		canvasWrap = $('psCanvasWrap'),
@@ -123,13 +122,213 @@
 		return s[Math.floor(s.length / 2)];
 	};
 
-	function fontInfo(bold) {
-		const o = fontEl.options[fontEl.selectedIndex];
+	/* ---------- Fonts: system fonts + the full Google Fonts catalogue ---------- */
+
+	const WEIGHT_NAME = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
+	const GENERIC = { s: 'sans-serif', f: 'serif', d: 'sans-serif', h: 'cursive', m: 'monospace', system: 'sans-serif' };
+	const CAT_LABEL = { s: 'Sans', f: 'Serif', d: 'Display', h: 'Handwriting', m: 'Mono', system: 'System' };
+	const SYSTEM_FONTS = [
+		{ name: 'Arial', cat: 'system', ps: 'ArialMT', psBold: 'Arial-BoldMT', css: 'Arial, Helvetica, sans-serif', cap: 0.716, x: 0.519 },
+		{ name: 'Helvetica', cat: 'system', ps: 'Helvetica', psBold: 'Helvetica-Bold', css: 'Helvetica, Arial, sans-serif', cap: 0.717, x: 0.523 },
+		{ name: 'Times New Roman', cat: 'system', ps: 'TimesNewRomanPSMT', psBold: 'TimesNewRomanPS-BoldMT', css: "'Times New Roman', Times, serif", cap: 0.662, x: 0.448 },
+		{ name: 'Georgia', cat: 'system', ps: 'Georgia', psBold: 'Georgia-Bold', css: 'Georgia, serif', cap: 0.692, x: 0.481 },
+		{ name: 'Courier New', cat: 'system', ps: 'CourierNewPSMT', psBold: 'CourierNewPS-BoldMT', css: "'Courier New', monospace", cap: 0.571, x: 0.423 }
+	];
+
+	function googleRecord(r) {
+		const name = r[0],
+			cat = r[1],
+			regW = r[2] || 400,
+			boldW = r[3] || 0;
+		const base = name.replace(/[^A-Za-z0-9]/g, '');
 		return {
-			ps: bold ? o.dataset.bold : o.value,
-			css: o.dataset.css
+			name, cat, google: true, regW, boldW,
+			ps: base + '-' + (WEIGHT_NAME[regW] || 'Regular'),
+			psBold: base + '-' + (boldW ? WEIGHT_NAME[boldW] || 'Bold' : WEIGHT_NAME[regW] || 'Regular'),
+			css: '"' + name + '", ' + (GENERIC[cat] || 'sans-serif')
 		};
 	}
+
+	const CATALOG = SYSTEM_FONTS.concat((window.GOOGLE_FONTS || []).map(googleRecord));
+	let curFont = CATALOG[0];
+	const loadedFonts = {};
+
+	function fontInfo(bold) {
+		return { ps: bold ? curFont.psBold : curFont.ps, css: curFont.css };
+	}
+
+	// CSS weight for drawing text (some Google fonts have no 400/700)
+	function fontWeight(bold) {
+		if(!curFont.google) return bold ? 700 : 400;
+		return bold ? curFont.boldW || curFont.regW : curFont.regW;
+	}
+
+	// make sure a Google font is available to the page, and measure its letter heights
+	async function ensureFont(f) {
+		if(!f.google || loadedFonts[f.name]) return true;
+		const ws = Array.from(new Set([f.regW, f.boldW].filter(Boolean))).sort((a, b) => a - b);
+		const fam = encodeURIComponent(f.name).replace(/%20/g, '+');
+		const link = document.createElement('link');
+		link.rel = 'stylesheet';
+		link.href = 'https://fonts.googleapis.com/css2?family=' + fam + (ws.length === 1 && ws[0] === 400 ? '' : ':wght@' + ws.join(';')) + '&display=swap';
+		const ok = await new Promise((resolve) => {
+			link.onload = () => resolve(true);
+			link.onerror = () => {
+				link.remove();
+				resolve(false);
+			};
+			document.head.appendChild(link);
+		});
+		if(!ok) return false;
+		try {
+			await Promise.race([
+				Promise.all(ws.map((w) => document.fonts.load(w + ' 48px "' + f.name + '"'))),
+				new Promise((r) => setTimeout(r, 8000))
+			]);
+		} catch(e) {}
+		const ctx = makeCanvas(10, 10).getContext('2d');
+		ctx.font = f.regW + ' 100px "' + f.name + '"';
+		const cap = ctx.measureText('H').actualBoundingBoxAscent / 100,
+			xh = ctx.measureText('x').actualBoundingBoxAscent / 100;
+		if(cap > 0.3 && cap < 1.1) f.cap = cap;
+		if(xh > 0.2 && xh < 0.9) f.x = xh;
+		loadedFonts[f.name] = true;
+		return true;
+	}
+
+	/* ---------- Font picker (same look as the Image Editor page) ---------- */
+
+	const fp = {
+		btn: $('psFontBtn'), cur: $('psFontCurrent'), pop: $('psFontPop'), search: $('psFontSearch'),
+		cats: $('psFontCats'), list: $('psFontList'), count: $('psFontCount'), note: $('psFontNote'),
+		cat: 'all', query: '', matches: [], rendered: 0, open: false
+	};
+
+	function searchFonts(query, cat) {
+		const q = query.trim().toLowerCase();
+		const arr = cat !== 'all' ? CATALOG.filter((f) => f.cat === cat) : CATALOG;
+		if(!q) return arr;
+		const qs = q.replace(/\s+/g, '');
+		const starts = [],
+			inside = [];
+		for(const f of arr) {
+			const n = f.name.toLowerCase(),
+				ns = n.replace(/\s+/g, '');
+			if(n.startsWith(q) || ns.startsWith(qs)) starts.push(f);
+			else if(n.indexOf(q) !== -1 || ns.indexOf(qs) !== -1) inside.push(f);
+		}
+		return starts.concat(inside);
+	}
+
+	function renderFontItems(reset) {
+		if(reset) {
+			fp.list.textContent = '';
+			fp.rendered = 0;
+			fp.list.scrollTop = 0;
+		}
+		const end = Math.min(fp.matches.length, fp.rendered + 120);
+		const frag = document.createDocumentFragment();
+		for(let i = fp.rendered; i < end; i++) {
+			const f = fp.matches[i];
+			const el = document.createElement('div');
+			el.className = 'ed-fontitem' + (f === curFont ? ' is-current' : '');
+			el.setAttribute('role', 'option');
+			el.dataset.name = f.name;
+			const nm = document.createElement('span');
+			nm.className = 'ed-fontname';
+			nm.textContent = f.name;
+			const ct = document.createElement('span');
+			ct.className = 'ed-fontcat';
+			ct.textContent = CAT_LABEL[f.cat] || '';
+			el.appendChild(nm);
+			el.appendChild(ct);
+			frag.appendChild(el);
+		}
+		fp.list.appendChild(frag);
+		fp.rendered = end;
+		const n = fp.matches.length;
+		fp.count.textContent = n ? n.toLocaleString() + (n === 1 ? ' font' : ' fonts') : 'No fonts match';
+	}
+
+	function runFontSearch() {
+		fp.matches = searchFonts(fp.query, fp.cat);
+		renderFontItems(true);
+	}
+
+	function setFontPopup(open) {
+		fp.open = open;
+		fp.pop.classList.toggle('is-hidden', !open);
+		fp.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		if(open) {
+			fp.query = '';
+			fp.cat = 'all';
+			fp.search.value = '';
+			fp.cats.querySelectorAll('.ed-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.cat === 'all'));
+			runFontSearch();
+			const idx = fp.matches.indexOf(curFont);
+			if(idx >= 0) {
+				while(fp.rendered <= idx) renderFontItems(false);
+				const row = fp.list.children[idx];
+				if(row && row.scrollIntoView) row.scrollIntoView({ block: 'center' });
+			}
+			fp.search.focus();
+		}
+	}
+
+	async function pickFont(f) {
+		setFontPopup(false);
+		curFont = f;
+		fp.cur.textContent = f.name;
+		fp.note.classList.add('is-hidden');
+		if(f.google && !loadedFonts[f.name]) {
+			setStatus('Loading font ' + f.name, true);
+			const ok = await ensureFont(f);
+			if(!ok) {
+				fp.note.textContent = 'Could not load \u201c' + f.name + '\u201d. Check your internet connection. A fallback font is shown for now.';
+				fp.note.classList.remove('is-hidden');
+			}
+			if(curFont !== f) return; // another font was picked meanwhile
+		}
+		if(!src || busy) return summary();
+		buildTexts();
+		refresh();
+	}
+
+	fp.btn.addEventListener('click', () => setFontPopup(!fp.open));
+	fp.search.addEventListener('input', () => {
+		fp.query = fp.search.value;
+		runFontSearch();
+	});
+	fp.search.addEventListener('keydown', (e) => {
+		if(e.key === 'Enter') {
+			e.preventDefault();
+			if(fp.matches[0]) pickFont(fp.matches[0]);
+		} else if(e.key === 'Escape') {
+			e.preventDefault();
+			setFontPopup(false);
+			fp.btn.focus();
+		}
+	});
+	fp.cats.addEventListener('click', (e) => {
+		const chip = e.target.closest('.ed-chip');
+		if(!chip) return;
+		fp.cat = chip.dataset.cat;
+		fp.cats.querySelectorAll('.ed-chip').forEach((c) => c.classList.toggle('is-active', c === chip));
+		runFontSearch();
+	});
+	fp.list.addEventListener('click', (e) => {
+		const row = e.target.closest('.ed-fontitem');
+		if(!row) return;
+		const f = CATALOG.find((x) => x.name === row.dataset.name);
+		if(f) pickFont(f);
+	});
+	fp.list.addEventListener('scroll', () => {
+		if(fp.rendered < fp.matches.length && fp.list.scrollTop + fp.list.clientHeight >= fp.list.scrollHeight - 120) renderFontItems(false);
+	});
+	document.addEventListener('click', (e) => {
+		if(fp.open && !fp.pop.contains(e.target) && !fp.btn.contains(e.target)) setFontPopup(false);
+	});
+	fp.search.placeholder = 'Search ' + CATALOG.length.toLocaleString() + ' fonts…';
 
 	/* ---------- OCR ---------- */
 
@@ -139,7 +338,7 @@
 	const hook = { fn: null };
 
 	async function getWorker() {
-		const key = langEl.value;
+		const key = LANG;
 		if(worker && workerKey === key) return worker;
 		if(workerPromise && workerKey === key) return workerPromise;
 		if(worker) {
@@ -199,7 +398,7 @@
 				setStatus('Finding text · ' + Math.round(((pass - 1) + m.progress) * 50) + '%', true);
 				setProgress(from + m.progress * span);
 			} else if(/loading language/.test(m.status)) {
-				setStatus('Getting ' + langEl.options[langEl.selectedIndex].text + ' language data', true);
+				setStatus('Getting language data', true);
 				setProgress(0.05 + (m.progress || 0) * 0.1);
 			} else if(/loading|initializ/.test(m.status)) {
 				setStatus('Starting the text finder', true);
@@ -341,9 +540,8 @@
 	// Font size from letter heights measured on the pixels: capitals are about 70% of the font size,
 	// lowercase x-height about 52% (exact ratios depend on the chosen font).
 	function measureSize(seg, data, W, H, bg) {
-		const o = fontEl.options[fontEl.selectedIndex];
-		const cap = parseFloat(o.dataset.cap) || 0.716,
-			xh = parseFloat(o.dataset.x) || 0.519;
+		const cap = curFont.cap || 0.716,
+			xh = curFont.x || 0.519;
 		const by = { cap: [], asc: [], x: [], other: [] };
 		for(const m of seg.metrics) {
 			const x0 = Math.max(0, Math.round(m.b.x0)),
@@ -553,7 +751,7 @@
 	}
 
 	function textFont(t) {
-		return (t.bold ? '700 ' : '') + t.fontSize + 'px ' + fontInfo(t.bold).css;
+		return fontWeight(t.bold) + ' ' + t.fontSize + 'px ' + fontInfo(t.bold).css;
 	}
 
 	// draw a text layer into its own canvas (used for the preview and as the layer's pixels in the PSD)
@@ -865,8 +1063,7 @@
 		try {
 			const ex = optSubject.checked ? objects.map((o) => ({ canvas: o.canvas, left: o.left, top: o.top })) : [];
 			const res = PsdSplit.split({ base: baseCanvas(), mk: makeCanvas, exclude: ex, noElements: !optElements.checked });
-			res.elements.forEach((e, i) => {
-				e.name = 'Graphic ' + (i + 1);
+			res.elements.forEach((e) => {
 				e.visible = true;
 			});
 			if(id !== runId) return;
@@ -893,11 +1090,11 @@
 		setProgress(0.02);
 		try {
 			const needText = optText.checked;
-			if(needText && (reOcr || !ocr || ocr.key !== langEl.value)) {
+			if(needText && (reOcr || !ocr || ocr.key !== LANG)) {
 				clean = null;
 				const lines = await runOcr();
 				if(id !== runId) return;
-				ocr = { key: langEl.value, lines };
+				ocr = { key: LANG, lines };
 			}
 			if(needText && !clean && ocr.lines.length) {
 				setStatus('Removing text from the background', true);
@@ -909,11 +1106,8 @@
 			buildTexts();
 		} catch (e) {
 			if(id !== runId) return;
-			const msg = String((e && e.message) || e);
-			showError(langEl.value !== 'eng' && /fetch|network|traineddata|language/i.test(msg) ?
-				'Could not download the ' + langEl.options[langEl.selectedIndex].text + ' language data. Check your connection, or pick English, which works offline.' :
-				'Text could not be found in this image. You can still download it as a PSD with image layers.');
-			ocr = { key: langEl.value, lines: [] };
+			showError('Text could not be found in this image. You can still download it as a PSD with image layers.');
+			ocr = { key: LANG, lines: [] };
 			texts = [];
 		}
 		busy = false;
@@ -1447,7 +1641,6 @@
 	optText.addEventListener('change', () => process(false));
 	optElements.addEventListener('change', () => (src && !busy ? runSplit(runId) : refresh()));
 	optBg.addEventListener('change', () => (src && !busy ? runSplit(runId) : refresh()));
-	langEl.addEventListener('change', () => src && process(true));
 	optSmart.addEventListener('change', refresh);
 	optFit.addEventListener('change', () => {
 		texts.forEach(fitWidth);
@@ -1457,11 +1650,6 @@
 		if(optSubject.checked && src && !subject && !subjectBusy) makeSubject(runId);
 		else if(src && !busy) runSplit(runId);
 		else refresh();
-	});
-	fontEl.addEventListener('change', () => {
-		if(!src || busy) return;
-		buildTexts();
-		refresh();
 	});
 
 	redoBtn.addEventListener('click', () => {

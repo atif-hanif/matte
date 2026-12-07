@@ -124,7 +124,7 @@
 
 			<div class="settings-bar show" id="psSettings">
 				<div class="settings-group">
-					<label>Layers</label>
+					<label class="w-100">Layers</label>
 					<label class="bm-check"><input type="checkbox" id="psOptText" checked> Editable text</label>
 					<label class="bm-check"><input type="checkbox" id="psOptElements" checked> Icons, logos &amp; graphics as separate layers</label>
 					<label class="bm-check"><input type="checkbox" id="psOptSubject" checked> Cut out people &amp; products (AI)</label>
@@ -133,7 +133,7 @@
 				</div>
 
 				<div class="settings-group">
-					<label>Text layers</label>
+					<label class="w-100">Text layers</label>
 					<div class="mode-switch" id="psMode">
 						<button type="button" class="mode-btn active" data-mode="lines">One per line</button>
 						<button type="button" class="mode-btn" data-mode="blocks">One per paragraph</button>
@@ -141,39 +141,28 @@
 				</div>
 
 				<div class="settings-group">
-					<label for="psFont">Font</label>
-					<select id="psFont" class="form-select">
-						<option value="ArialMT" data-cap="0.716" data-x="0.519" data-bold="Arial-BoldMT" data-css="Arial, Helvetica, sans-serif" selected>Arial</option>
-						<option value="Helvetica" data-cap="0.717" data-x="0.523" data-bold="Helvetica-Bold" data-css="Helvetica, Arial, sans-serif">Helvetica</option>
-						<option value="Roboto-Regular" data-cap="0.711" data-x="0.528" data-bold="Roboto-Bold" data-css="Roboto, Arial, sans-serif">Roboto</option>
-						<option value="OpenSans-Regular" data-cap="0.714" data-x="0.535" data-bold="OpenSans-Bold" data-css="'Open Sans', Arial, sans-serif">Open Sans</option>
-						<option value="Montserrat-Regular" data-cap="0.7" data-x="0.519" data-bold="Montserrat-Bold" data-css="Montserrat, Arial, sans-serif">Montserrat</option>
-						<option value="Poppins-Regular" data-cap="0.698" data-x="0.548" data-bold="Poppins-Bold" data-css="Poppins, Arial, sans-serif">Poppins</option>
-						<option value="Lato-Regular" data-cap="0.723" data-x="0.506" data-bold="Lato-Bold" data-css="Lato, Arial, sans-serif">Lato</option>
-						<option value="TimesNewRomanPSMT" data-cap="0.662" data-x="0.448" data-bold="TimesNewRomanPS-BoldMT" data-css="'Times New Roman', Times, serif">Times New Roman</option>
-						<option value="Georgia" data-cap="0.692" data-x="0.481" data-bold="Georgia-Bold" data-css="Georgia, serif">Georgia</option>
-						<option value="CourierNewPSMT" data-cap="0.571" data-x="0.423" data-bold="CourierNewPS-BoldMT" data-css="'Courier New', monospace">Courier New</option>
-					</select>
 					<label class="bm-check"><input type="checkbox" id="psOptFit" checked> Match original width</label>
+					<small class="text-muted d-block mt-1">Photoshop shows a Google font only if it is installed on your computer.</small>
 				</div>
 
-				<div class="settings-group">
-					<label for="psLang">Text language</label>
-					<select id="psLang" class="form-select">
-						<option value="eng" selected>English</option>
-						<option value="urd">Urdu</option>
-						<option value="ara">Arabic</option>
-						<option value="hin">Hindi</option>
-						<option value="fra">French</option>
-						<option value="deu">German</option>
-						<option value="spa">Spanish</option>
-						<option value="por">Portuguese</option>
-						<option value="ita">Italian</option>
-						<option value="tur">Turkish</option>
-						<option value="rus">Russian</option>
-						<option value="chi_sim">Chinese (Simplified)</option>
-						<option value="jpn">Japanese</option>
-					</select>
+				<div class="settings-group w-100">
+					<label for="psFontBtn">Font</label>
+					<button type="button" class="ed-fontbtn" id="psFontBtn" aria-expanded="false"><span class="ed-fontbtn-name" id="psFontCurrent">Arial</span><i class="fa-solid fa-chevron-down chev"></i></button>
+					<div class="ed-fontpop is-hidden" id="psFontPop">
+						<input type="text" class="form-control" id="psFontSearch" placeholder="Search fonts…" autocomplete="off">
+						<div class="ed-chips" id="psFontCats">
+							<button type="button" class="ed-chip is-active" data-cat="all">All</button>
+							<button type="button" class="ed-chip" data-cat="s">Sans Serif</button>
+							<button type="button" class="ed-chip" data-cat="f">Serif</button>
+							<button type="button" class="ed-chip" data-cat="d">Display</button>
+							<button type="button" class="ed-chip" data-cat="h">Handwriting</button>
+							<button type="button" class="ed-chip" data-cat="m">Mono</button>
+							<button type="button" class="ed-chip" data-cat="system">System</button>
+						</div>
+						<div class="ed-fontlist" id="psFontList" role="listbox"></div>
+						<div class="ed-fontcount" id="psFontCount"></div>
+					</div>
+					<small class="d-block is-hidden mt-1" id="psFontNote"></small>
 				</div>
 			</div>
 
@@ -454,6 +443,7 @@
 	<script src="assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
 	<script src="assets/js/script.js"></script>
 	<script src="assets/vendors/ag-psd/ag-psd.min.js"></script>
+	<script src="assets/js/google-fonts-list.js"></script>
 	<script src="assets/js/psd-split.js"></script>
 	<script src="assets/js/image-to-psd.js"></script>
 </body>

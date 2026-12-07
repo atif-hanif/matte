@@ -1,11 +1,14 @@
 :root {
-	--primary: #ff6224;
-	--secondary: #3b4051;
+	/* --primary: #ff6224;
+	--secondary: #3b4051; */
+	--primary: #005f73;
+	--secondary: #0a9396;
 	--white: #FFFFFF;
 	--surface: #F7F5F0;
 	--surface-2: #EEEAE1;
 	--line: #DDD6C6;
 	--black: #000000;
+	--dark-mode: #212121;
 	--teal: #1aa179;
 	--green: #146c43;
 	--red: #b02a37;

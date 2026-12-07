@@ -24,7 +24,7 @@
 
 .dark .card-style {
     color: var(--white);
-	background: var(--background-2);
+	background: var(--dark-mode);
 }
 
 .dark footer .nav-link {
