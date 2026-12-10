@@ -134,6 +134,16 @@
                     <input type="number" id="rsScale" class="scale-input" value="150" min="10" max="800" step="1">
                     <span>%</span>
                 </div>
+                <div class="settings-group">
+                    <label for="rsWidth" class="w-100">Width</label>
+                    <input type="number" id="rsWidth" class="scale-input" min="1" step="1" placeholder="auto">
+                    <span>px</span>
+                </div>
+                <div class="settings-group">
+                    <label for="rsHeight" class="w-100">Height</label>
+                    <input type="number" id="rsHeight" class="scale-input" min="1" step="1" placeholder="auto">
+                    <span>px</span>
+                </div>
                 <div class="settings-group" id="rsPresets">
                     <button type="button" class="preset-btn" data-scale="50">50%</button>
                     <button type="button" class="preset-btn" data-scale="100">100%</button>
@@ -174,7 +184,7 @@
 			<h2 class="mt-5">How to Use</h2>
 			<ol>
 				<li><b>Add your photos:</b> Drag and drop images into the box above, or click it to browse. You can add as many JPG, PNG or WebP files as you like.</li>
-				<li><b>Set the size:</b> Type a percentage into <b>Scale to</b> (10% to 800%), or click a preset: 50%, 100%, 150%, 200% or 400%. Below 100% makes the image smaller, and above 100% makes it larger.</li>
+				<li><b>Set the size:</b> Type a percentage into <b>Scale to</b> (10% to 800%), or click a preset: 50%, 100%, 150%, 200% or 400%. Or type a <b>Width</b> or <b>Height</b> in pixels and the other side follows automatically to keep the proportions. Below 100% makes the image smaller, and above 100% makes it larger.</li>
 				<li><b>Turn AI enhancement on or off:</b> Leave <b>Enhance with AI when enlarging </b> ticked for the sharpest upscales. It only works when enlarging, takes a little longer, and downloads a small AI model the first time you use it. Untick it for faster, standard resizing.</li>
 				<li><b>Resize:</b> Click <b>Resize</b> to process every photo..</li>
 				<li><b>Apply:</b> Click <b>Apply to selected</b> to put the new background on every selected photo.</li>
@@ -205,7 +215,7 @@
 						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How much can I resize or enlarge an image? </button>
 					</h3>
 					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> You can scale any photo from <strong>10% to 800%</strong> of its original size. Type a percentage into <strong>Scale to</strong>, or use the 50%, 100%, 150%, 200% or 400% presets. Below 100% shrinks the image and above 100% enlarges it. </div>
+						<div class="accordion-body"> You can scale any photo from <strong>10% to 800%</strong> of its original size. Type a percentage into <strong>Scale to</strong>, or use the 50%, 100%, 150%, 200% or 400% presets. Below 100% shrinks the image and above 100% enlarges it. You can also set an exact <strong>Width</strong> or <strong>Height</strong> in pixels, and the other side adjusts to keep the original proportions. With several photos, each one is resized to that width or height with its own proportions kept. </div>
 					</div>
 				</div>
 				<div class="accordion-item">

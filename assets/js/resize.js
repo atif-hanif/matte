@@ -30,6 +30,8 @@ const clearBtn = document.getElementById('rsClearBtn');
 const downloadAllBtn = document.getElementById('rsDownloadAllBtn');
 const processBtn = document.getElementById('rsProcessBtn');
 const scaleInput = document.getElementById('rsScale');
+const widthInput = document.getElementById('rsWidth');
+const heightInput = document.getElementById('rsHeight');
 const presets = document.getElementById('rsPresets');
 const aiToggle = document.getElementById('rsAiToggle');
 const errBox = document.getElementById('rsErr');
@@ -98,15 +100,71 @@ function drawScaledHQ(sourceEl, targetW, targetH) {
 	return finalCanvas;
 }
 
+const MAX_SIDE = 16000;
+
+// Which field the user edited last decides how every photo is sized:
+// 'scale' = percentage, 'width' = fixed width, 'height' = fixed height.
+let sizeMode = 'scale';
+
+// The first photo is the reference used to keep the three fields in sync.
+function getRef() {
+	const first = items.find(i => i.w && i.h);
+	return first ? { w: first.w, h: first.h } : null;
+}
+
+function clearPresetHighlight() {
+	presets.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+}
+
+function syncFromScale() {
+	const ref = getRef();
+	if(!ref) { widthInput.value = ''; heightInput.value = ''; return; }
+	const s = Math.min(800, Math.max(10, parseFloat(scaleInput.value) || 100));
+	widthInput.value = Math.max(1, Math.round(ref.w * s / 100));
+	heightInput.value = Math.max(1, Math.round(ref.h * s / 100));
+}
+
+function syncFromWidth() {
+	const ref = getRef();
+	const w = parseInt(widthInput.value, 10);
+	if(!ref || !w || w < 1) { if(!w) heightInput.value = ''; return; }
+	heightInput.value = Math.max(1, Math.round(w * ref.h / ref.w));
+	scaleInput.value = Math.round(w / ref.w * 100);
+}
+
+function syncFromHeight() {
+	const ref = getRef();
+	const h = parseInt(heightInput.value, 10);
+	if(!ref || !h || h < 1) { if(!h) widthInput.value = ''; return; }
+	widthInput.value = Math.max(1, Math.round(h * ref.w / ref.h));
+	scaleInput.value = Math.round(h / ref.h * 100);
+}
+
 presets.addEventListener('click', (e) => {
 	const btn = e.target.closest('.preset-btn');
 	if(!btn) return;
+	sizeMode = 'scale';
 	scaleInput.value = btn.dataset.scale;
 	presets.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+	syncFromScale();
 });
 
 scaleInput.addEventListener('input', () => {
+	sizeMode = 'scale';
 	presets.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.scale === scaleInput.value));
+	syncFromScale();
+});
+
+widthInput.addEventListener('input', () => {
+	sizeMode = 'width';
+	clearPresetHighlight();
+	syncFromWidth();
+});
+
+heightInput.addEventListener('input', () => {
+	sizeMode = 'height';
+	clearPresetHighlight();
+	syncFromHeight();
 });
 
 // async function ensureUpscaler() {
@@ -207,17 +265,53 @@ function addFiles(fileList) {
 		};
 		item.cardEl = makeCard(item);
 		items.push(item);
+		// Read the natural size so Width/Height can stay proportional.
+		loadImageEl(item.originalURL).then(img => {
+			item.w = img.naturalWidth;
+			item.h = img.naturalHeight;
+			if(sizeMode === 'width') syncFromWidth();
+			else if(sizeMode === 'height') syncFromHeight();
+			else syncFromScale();
+		}).catch(() => {});
 	});
 	refreshDropMsg();
 	updateToolbarStatus();
 }
 
-async function resizeOne(item, scalePercent, useAI) {
+// Work out the output size for one photo. Width/height modes keep that photo's own proportions.
+function getTargetSize(origW, origH, spec) {
+	let w, h;
+	if(spec.mode === 'width') {
+		w = spec.value;
+		h = origH * (spec.value / origW);
+	} else if(spec.mode === 'height') {
+		h = spec.value;
+		w = origW * (spec.value / origH);
+	} else {
+		w = origW * spec.value / 100;
+		h = origH * spec.value / 100;
+	}
+	w = Math.max(1, Math.round(w));
+	h = Math.max(1, Math.round(h));
+	// Keep the result within safe canvas limits, preserving proportions.
+	const longest = Math.max(w, h);
+	if(longest > MAX_SIDE) {
+		const k = MAX_SIDE / longest;
+		w = Math.max(1, Math.round(w * k));
+		h = Math.max(1, Math.round(h * k));
+	}
+	return { w, h };
+}
+
+async function resizeOne(item, spec, useAI) {
 	const statusEl = item.cardEl.querySelector('[data-status]');
 	const dimsEl = item.cardEl.querySelector('[data-dims]');
 	const origImg = await loadImageEl(item.originalURL);
+	const target = getTargetSize(origImg.naturalWidth, origImg.naturalHeight, spec);
+	const targetW = target.w;
+	const targetH = target.h;
 	let drawSource = origImg;
-	if(useAI && scalePercent > 100) {
+	if(useAI && (targetW > origImg.naturalWidth || targetH > origImg.naturalHeight)) {
 		try {
 			statusEl.textContent = 'Loading AI model…';
 			await ensureUpscaler();
@@ -228,8 +322,6 @@ async function resizeOne(item, scalePercent, useAI) {
 			console.warn('AI enhance failed, falling back to a plain resize for this image:', e);
 		}
 	}
-	const targetW = Math.max(1, Math.round(origImg.naturalWidth * scalePercent / 100));
-	const targetH = Math.max(1, Math.round(origImg.naturalHeight * scalePercent / 100));
 	const canvas = drawScaledHQ(drawSource, targetW, targetH);
 	const outType = item.file.type && item.file.type.startsWith('image/') ? item.file.type : 'image/png';
 	const quality = (outType === 'image/jpeg' || outType === 'image/webp') ? 0.96 : undefined;
@@ -242,7 +334,14 @@ async function processAll() {
 	if(processing) return;
 	processing = true;
 	clearError();
-	const scalePercent = Math.min(800, Math.max(10, parseInt(scaleInput.value, 10) || 100));
+	let spec;
+	if(sizeMode === 'width' && parseInt(widthInput.value, 10) > 0) {
+		spec = { mode: 'width', value: parseInt(widthInput.value, 10) };
+	} else if(sizeMode === 'height' && parseInt(heightInput.value, 10) > 0) {
+		spec = { mode: 'height', value: parseInt(heightInput.value, 10) };
+	} else {
+		spec = { mode: 'scale', value: Math.min(800, Math.max(10, parseInt(scaleInput.value, 10) || 100)) };
+	}
 	const useAI = aiToggle.checked;
 	for(const item of items) {
 		if(item.status === 'done') continue;
@@ -254,7 +353,7 @@ async function processAll() {
 		veilEl.style.display = 'flex';
 		updateToolbarStatus();
 		try {
-			const blob = await resizeOne(item, scalePercent, useAI);
+			const blob = await resizeOne(item, spec, useAI);
 			item.resultBlob = blob;
 			if(item.resultURL) URL.revokeObjectURL(item.resultURL);
 			item.resultURL = URL.createObjectURL(blob);
@@ -305,6 +404,9 @@ clearBtn.addEventListener('click', () => {
 		if(i.resultURL) URL.revokeObjectURL(i.resultURL);
 	});
 	items = [];
+	sizeMode = 'scale';
+	widthInput.value = '';
+	heightInput.value = '';
 	grid.innerHTML = '';
 	stage.classList.remove('compact');
 	settingsBar.classList.remove('show');
