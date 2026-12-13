@@ -5,13 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matte — Remove Audio from Video</title>
-    <link rel="icon" href="assets/images/favicon.webp">
+    <link rel="icon" href="assets/images/logo/favicon.png">
     <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
     <link href="assets/css/fraunces.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
 	<link href="assets/css/dark-mode.css" rel="stylesheet">
 	<link href="assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/remove-audio.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/remove-audio.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/remove-audio.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/remove-audio.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/remove-audio.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/remove-audio.html">
+	<!-- i18n:end -->
 </head>   
 
 <body>
@@ -19,12 +27,12 @@
 		<nav class="navbar navbar-expand-xl py-3">
 			<div class="container align-items-center gap-3">
 				<a class="navbar-brand" href="index.html">
-					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+					<img src="assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
 				</a>
 				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
 					<div class="offcanvas-header">
 						<a class="navbar-brand" href="index.html">
-							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+							<img src="assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
 						</a>
 						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
 					</div>
@@ -64,19 +72,14 @@
 					</div>
 				</div>
 				<div class="d-flex align-items-center gap-2">
-					<select class="form-select">
-						<option value="en" selected>EN</option>
-						<option value="ru">RU</option>
-						<option value="ch">CH</option>
-						<option value="fr">FR</option>
-					</select>
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="remove-audio.html" selected>EN</option><option value="ru/remove-audio.html">RU</option><option value="zh/remove-audio.html">ZH</option><option value="fr/remove-audio.html">FR</option></select>
 					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
 						<i class="fa-solid fa-bars"></i>
 					</button>
-					<div class="input-group d-none d-xl-flex">
-						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
-						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
-					</div>
+					<form class="input-group d-none d-xl-flex" action="search.html" method="get" role="search">
+						<input type="search" name="q" id="search-desktop" class="form-control" placeholder="Find any tool" aria-label="Find any tool" autocomplete="off">
+						<button class="btn btn-secondary" type="submit" aria-label="Search"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</form>
 					<div>
 						<input type="checkbox" class="checkbox" id="checkbox">
 						<label for="checkbox" class="checkbox-label">
@@ -260,13 +263,13 @@
 				</div>
 			</div>
 
-			<h2 class="mt-5">Tool by Type</h2>
+			<h2 class="mt-5">Tools by Type</h2>
 			<div class="grid-container">
 				<div>
 					<a href="creator-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/create.png" class="icon">
+								<img src="assets/images/icons/creator-tools.png" class="icon">
 								<h6 class="mb-0">Creator Tools</h6>
 								<p class="mb-0">Create images and documents</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -278,7 +281,7 @@
 					<a href="editor-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/edit.png" class="icon">
+								<img src="assets/images/icons/editor-tools.png" class="icon">
 								<h6 class="mb-0">Editor Tools</h6>
 								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -290,7 +293,7 @@
 					<a href="converter-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/convert.png" class="icon">
+								<img src="assets/images/icons/converter-tools.png" class="icon">
 								<h6 class="mb-0">Converter Tools</h6>
 								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -302,7 +305,7 @@
 					<a href="beautifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/generate.png" class="icon">
+								<img src="assets/images/icons/beautify-tools.png" class="icon">
 								<h6 class="mb-0">Beautifier Tools</h6>
 								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -314,7 +317,7 @@
 					<a href="minifier-tools.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/generate.png" class="icon">
+								<img src="assets/images/icons/minify-tools.png" class="icon">
 								<h6 class="mb-0">Minifier Tools</h6>
 								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
@@ -333,7 +336,7 @@
 			<div class="row">
 				<div class="col-md-6 col-lg-3">
 					<a class="navbar-brand" href="index.html">
-						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+						<img src="assets/images/logo/matte-tools-logo.png" alt="logo" class="footer-logo">
 					</a>
 				</div>
 				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">

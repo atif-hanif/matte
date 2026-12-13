@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte</title>
+	<link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/fr/index.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/index.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/index.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/index.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/index.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/index.html">
+	<!-- i18n:end -->
+</head>  
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-center">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="index.html" role="button">
+									Accueil
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html">
+									Images
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html">
+									Documents
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html">
+									Vidéo
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html">
+									Texte
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generator-tools.html">
+									Générateurs
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html">
+									Développeurs
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="blogs.html" role="button">
+									Blog
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../index.html">EN</option><option value="../ru/index.html">RU</option><option value="../zh/index.html">ZH</option><option value="index.html" selected>FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<form class="input-group d-none d-xl-flex" action="search.html" method="get" role="search">
+						<input type="search" name="q" id="search-desktop" class="form-control" placeholder="Trouver un outil" aria-label="Trouver un outil" autocomplete="off">
+						<button class="btn btn-secondary" type="submit" aria-label="Search"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</form>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<div class="container mt-3 d-xl-none">
+		<form class="input-group " action="search.html" method="get" role="search">
+			<input type="search" name="q" id="search-mobile" class="form-control" placeholder="Trouver un outil" aria-label="Trouver un outil" autocomplete="off">
+			<button class="btn btn-secondary" type="submit" aria-label="Search"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+		</form>
+	</div>
+
+	<main>
+		<div class="container">
+			<div class="row mb-3">
+				<div class="col-12 d-block d-md-flex justify-content-between align-items-center">
+					<div>
+						<h4>Outils d'image</h4>
+						<p>Resize, edit, compress and convert images</p>
+					</div>
+					<a class="btn btn-primary btn-sm" href="image-tools.html">
+						<span>
+							View all tools
+							<i class="fa-solid fa-arrow-right ms-2"></i>
+						</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="grid-container">
+				<div>
+					<a href="background-remover.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/background-remover.png" class="icon">
+								<h6 class="mb-0">Suppression d'arrière-plan</h6>
+								<p class="mb-0">Remove the background from any photo in seconds. Get a clean, transparent PNG of images.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="change-background.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/change-background.png" class="icon">
+								<h6 class="mb-0">Changer l'arrière-plan</h6>
+								<p class="mb-0">Replace your photo's backdrop with a solid color, a gradient or your own image.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="resize-and-upscale.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/resize-upscale.png" class="icon">
+								<h6 class="mb-0">Redimensionner et agrandir</h6>
+								<p class="mb-0">Change an image's size in pixels or by percentage, or make it larger without it getting pixelated.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/image-editor.png" class="icon">
+								<h6 class="mb-0">Éditeur d'images</h6>
+								<p class="mb-0">Add text, stickers or other images to your photo, or remove parts you don't want.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-compress.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/image-compress.png" class="icon">
+								<h6 class="mb-0">Compression d'images</h6>
+								<p class="mb-0">Make JPG, PNG and WebP files much smaller while they still look sharp.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-creator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/image-editor.png" class="icon">
+								<h6 class="mb-0">Créateur d'images</h6>
+								<p class="mb-0">Turn your ideas into images</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="color-picker.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/color-picker.png" class="icon">
+								<h6 class="mb-0">Sélecteur de couleur</h6>
+								<p class="mb-0">Upload an image and pick any color from it. Get the value in HEX, RGB, HSL, HWB and CMYK.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="jpg-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/jpg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">JPG vers PNG</h6>
+								<p class="mb-0">Convert JPG photos to PNG, a lossless format that's better for editing, graphics and screenshots.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<div class="row mt-5 mb-3">
+				<div class="col-12 d-block d-md-flex justify-content-between align-items-center">
+					<div>
+						<h4>Documents Tools</h4>
+						<p>Edit and convert documents</p>
+					</div>
+					<a class="btn btn-primary btn-sm" href="document-tools.html">
+						<span>
+							View all tools
+							<i class="fa-solid fa-arrow-right ms-2"></i>
+						</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="grid-container">
+				<div>
+					<a href="pdf-splitter.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-splitter.png" class="icon">
+								<h6 class="mb-0">Séparateur de PDF</h6>
+								<p class="mb-0">Split a PDF into pages or files</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-merger.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-merger.png" class="icon">
+								<h6 class="mb-0">Fusion de PDF</h6>
+								<p class="mb-0">Combine multiple PDFs into one file</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-editor.png" class="icon">
+								<h6 class="mb-0">Éditeur PDF</h6>
+								<p class="mb-0">Add / remove text and images</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-compress.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-compress.png" class="icon">
+								<h6 class="mb-0">Compression PDF</h6>
+								<p class="mb-0">Réduire la taille d'un fichier PDF</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-to-word.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/pdf.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/word.png" class="icon">
+								</div>
+								<h6 class="mb-0">PDF vers Word</h6>
+								<p class="mb-0">Convert PDF into Word documents</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="word-to-pdf.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/word.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/pdf.png" class="icon">
+								</div>
+								<h6 class="mb-0">Word vers PDF</h6>
+								<p class="mb-0">Convert Word documents into PDFs</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="word-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/word.png" class="icon">
+								<h6 class="mb-0">Éditeur Word</h6>
+								<p class="mb-0">Edit Word documents online</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="powerpoint-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/powerpoint.png" class="icon">
+								<h6 class="mb-0">Éditeur PowerPoint</h6>
+								<p class="mb-0">Edit powerpoint slides online</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<div class="row mt-5 mb-3">
+				<div class="col-12 d-block d-md-flex justify-content-between align-items-center">
+					<div>
+						<h4>Outils vidéo</h4>
+						<p>Compress, split, merge and convert video</p>
+					</div>
+					<a class="btn btn-primary btn-sm" href="video-tools.html">
+						<span>
+							View all tools
+							<i class="fa-solid fa-arrow-right ms-2"></i>
+						</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="grid-container">
+				<div>
+					<a href="trim-video.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/trim-video.png" class="icon">
+								<h6 class="mb-0">Trim Video</h6>
+								<p class="mb-0">Cut your video to the exact start and end you want</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="merge-videos.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/merge-videos.png" class="icon">
+								<h6 class="mb-0">Merge Videos</h6>
+								<p class="mb-0">Combine multiple video clips into one file</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-mkv.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 vers MKV</h6>
+								<p class="mb-0">Convert MP4 videos to MKV videos format</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-mov.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mov.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 vers MOV</h6>
+								<p class="mb-0">Convert MP4 videos to MOV videos format</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-mpeg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 vers MPEG</h6>
+								<p class="mb-0">Convert MP4 videos to MPEG videos format</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-webm.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webm.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 vers WebM</h6>
+								<p class="mb-0">Convert MP4 videos to WebM videos format</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mpeg-to-mkv.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+								</div>
+								<h6 class="mb-0">MPEG vers MKV</h6>
+								<p class="mb-0">Convert MPEG videos to MKV videos format</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mpeg-to-mov.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mov.png" class="icon">
+								</div>
+								<h6 class="mb-0">MPEG vers MOV</h6>
+								<p class="mb-0">Convert MPEG videos to MOV videos format</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<div class="row mt-5 mb-3">
+				<div class="col-12 d-block d-md-flex justify-content-between align-items-center">
+					<div>
+						<h4>Outils de génération</h4>
+						<p>Generate password, qr code, barcode and many more</p>
+					</div>
+					<a class="btn btn-primary btn-sm" href="generator-tools.html">
+						<span>
+							View all tools
+							<i class="fa-solid fa-arrow-right ms-2"></i>
+						</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="grid-container">
+				<div>
+					<a href="password-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/password-generator.png" class="icon">
+								<h6 class="mb-0">Générateur de mots de passe</h6>
+								<p class="mb-0">Create strong, random passwords in one click</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="email-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/email-generator.png" class="icon">
+								<h6 class="mb-0">Générateur d'e-mails</h6>
+								<p class="mb-0">Generate random email addresses for sign-ups</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="username-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/username-generator.png" class="icon">
+								<h6 class="mb-0">Générateur de noms d'utilisateur</h6>
+								<p class="mb-0">Get unique username ideas for any profile</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="qr-code-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/qr-code-generator.png" class="icon">
+								<h6 class="mb-0">Générateur de codes QR</h6>
+								<p class="mb-0">Create QR codes for links, text, and Wi-Fi</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="barcode-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/barcode-generator.png" class="icon">
+								<h6 class="mb-0">Générateur de codes-barres</h6>
+								<p class="mb-0">Create barcodes in popular formats like Code 128 and EAN</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="seo-title-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/seo-title-generator.png" class="icon">
+								<h6 class="mb-0">SEO Title Generator</h6>
+								<p class="mb-0">Create click-worthy page titles that rank</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="seo-description-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/seo-description-generator.png" class="icon">
+								<h6 class="mb-0">SEO Description Generator</h6>
+								<p class="mb-0">Write meta descriptions that boost clicks</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="seo-keywords-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/seo-keywords-generator.png" class="icon">
+								<h6 class="mb-0">SEO Keywoards Generator</h6>
+								<p class="mb-0">Find keyword ideas to target in your content</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<div class="row mt-5 mb-3">
+				<div class="col-12 d-block d-md-flex justify-content-between align-items-center">
+					<div>
+						<h4>Outils pour développeurs</h4>
+						<p>Beautify, minify and check difference</p>
+					</div>
+					<a class="btn btn-primary btn-sm" href="developer-tools.html">
+						<span>
+							View all tools
+							<i class="fa-solid fa-arrow-right ms-2"></i>
+						</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="grid-container">
+				<div>
+					<a href="form-builder.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/form-builder.png" class="icon">
+								<h6 class="mb-0">Créateur de formulaires</h6>
+								<p class="mb-0">Build forms with validation and copy the Bootstrap HTML</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="diff-checker.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/check-difference.png" class="icon">
+								<h6 class="mb-0">Comparateur de textes</h6>
+								<p class="mb-0">Compare two texts or files and see every difference</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-to-text.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/ocr.png" class="icon">
+								<h6 class="mb-0">OCR</h6>
+								<p class="mb-0">Build forms with validation and copy the Bootstrap HTML</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="box-shadow-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/box-shadow-generator.png" class="icon">
+								<h6 class="mb-0">Générateur de box-shadow</h6>
+								<p class="mb-0">Compare two texts or files and see every difference</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="loader-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/loader-generator.png" class="icon">
+								<h6 class="mb-0">Générateur de loaders</h6>
+								<p class="mb-0">Compare two texts or files and see every difference</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="gradient-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/gradient-generator.png" class="icon">
+								<h6 class="mb-0">Générateur de dégradés</h6>
+								<p class="mb-0">Compare two texts or files and see every difference</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="html-beautifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/html-beautifier.png" class="icon">
+								<h6 class="mb-0">Formateur HTML</h6>
+								<p class="mb-0">Format messy HTML into clean, readable code</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="html-minifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/html-minifier.png" class="icon">
+								<h6 class="mb-0">Minificateur HTML</h6>
+								<p class="mb-0">Shrink HTML by removing spaces and comments</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Outils par catégorie</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Outils d'image</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Outils de documents</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Outils vidéo</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Outils de génération</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Outils pour développeurs</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Outils par type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Outils de création</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Outils d'édition</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Convertisseurs</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Outils de mise en forme</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Outils de minification</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Liens utiles</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Politique de confidentialité</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Conditions d'utilisation</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Plan du site</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-block d-md-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media justify-content-center mt-3 mt-md-0">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/js/script.js"></script>
+</body>
+
+</html>

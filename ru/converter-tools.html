@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Редакторы</title>
+	<link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/ru/converter-tools.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/converter-tools.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/converter-tools.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/converter-tools.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/converter-tools.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/converter-tools.html">
+	<!-- i18n:end -->
+</head>  
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Изображения
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Документы
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Видео
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Текст
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Генераторы
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Разработчикам
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../converter-tools.html">EN</option><option value="converter-tools.html" selected>RU</option><option value="../zh/converter-tools.html">ZH</option><option value="../fr/converter-tools.html">FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Найти инструмент" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="навигационная цепочка">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Конвертеры</li>
+				</ol>
+			</nav>
+
+			<div class="row mb-3">
+				<div class="col-12 d-flex justify-content-between align-items-center">
+					<div>
+						<h4>Конвертеры</h4>
+						<p>Convert images, videos, and documents between popular formats</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="grid-container">
+				<div>
+					<a href="jpg-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/jpg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">JPG в PNG</h6>
+								<p class="mb-0">Convert JPG image to lossless PNG image</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="jpg-to-webp.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/jpg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webp.png" class="icon">
+								</div>
+								<h6 class="mb-0">JPG в WebP</h6>
+								<p class="mb-0">Make JPGs images smaller for faster pages</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-jpg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/png.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/jpg.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG в JPG</h6>
+								<p class="mb-0">Shrink PNG image files into compact JPGs</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-webp.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/png.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webp.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG в WebP</h6>
+								<p class="mb-0">Keep image transparency at lighter weight</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webp-to-jpg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webp.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/jpg.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebP в JPG</h6>
+								<p class="mb-0">Make JPGs images smaller for faster pages</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webp-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webp.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebP в PNG</h6>
+								<p class="mb-0">Convert images and keep transparency</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-svg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/png.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/svg.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG в SVG</h6>
+								<p class="mb-0">Trace PNG images into resizable vector graphics</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="svg-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/svg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">SVG в PNG</h6>
+								<p class="mb-0">Export SVG graphics as PNG at any size</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-ico.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/png.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/ico.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG в ICO</h6>
+								<p class="mb-0">Make favicons and app icons from any PNG</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="ico-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/ico.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">ICO в PNG</h6>
+								<p class="mb-0">Extract PNG images from ICO icon files</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-mkv.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 в MKV</h6>
+								<p class="mb-0">Convert MP4 videos to MKV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-mov.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mov.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 в MOV</h6>
+								<p class="mb-0">Convert MP4 videos to MOV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-mpeg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 в MPEG</h6>
+								<p class="mb-0">Convert MP4 videos to MPEG videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mp4-to-webm.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webm.png" class="icon">
+								</div>
+								<h6 class="mb-0">MP4 в WebM</h6>
+								<p class="mb-0">Convert MP4 videos WebM videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mpeg-to-mkv.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+								</div>
+								<h6 class="mb-0">MPEG в MKV</h6>
+								<p class="mb-0">Convert MPEG videos to MKV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mpeg-to-mov.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mov.png" class="icon">
+								</div>
+								<h6 class="mb-0">MPEG в MOV</h6>
+								<p class="mb-0">Convert MPEG videos to MOV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mpeg-to-mp4.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+								</div>
+								<h6 class="mb-0">MPEG в MOV</h6>
+								<p class="mb-0">Convert MPEG videos to MP4 videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mpeg-to-webm.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webm.png" class="icon">
+								</div>
+								<h6 class="mb-0">MPEG в WebM</h6>
+								<p class="mb-0">Convert MPEG videos to WebM videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mov-to-mkv.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mov.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+								</div>
+								<h6 class="mb-0">MOV в MKV</h6>
+								<p class="mb-0">Convert MOV videos to MKV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mov-to-mp4.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mov.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+								</div>
+								<h6 class="mb-0">MOV в MP4</h6>
+								<p class="mb-0">Convert MOV videos to MP4 videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mov-to-mpeg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mov.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+								</div>
+								<h6 class="mb-0">MOV в MPEG</h6>
+								<p class="mb-0">Convert MOV videos to MPEG videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mov-to-webm.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mov.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webm.png" class="icon">
+								</div>
+								<h6 class="mb-0">MOV в WebM</h6>
+								<p class="mb-0">Convert MOV videos WebM videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webm-to-mkv.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webm.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebM в MKV</h6>
+								<p class="mb-0">Convert WebM videos to MKV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webm-to-mov.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webm.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mov.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebM в MOV</h6>
+								<p class="mb-0">Convert WebM videos to MOV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webm-to-mp4.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webm.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebM в MP4</h6>
+								<p class="mb-0">Convert WebM videos to MP4 videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webm-to-mpeg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webm.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebM в MPEG</h6>
+								<p class="mb-0">Convert WebM videos MPEG videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mkv-to-mp4.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mp4.png" class="icon">
+								</div>
+								<h6 class="mb-0">MKV в MP4</h6>
+								<p class="mb-0">Convert MKV videos to MP4 videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mkv-to-mpeg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mpeg.png" class="icon">
+								</div>
+								<h6 class="mb-0">MKV в MPEG</h6>
+								<p class="mb-0">Convert MKV videos to MPEG videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mkv-to-mov.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/mov.png" class="icon">
+								</div>
+								<h6 class="mb-0">MKV в MOV</h6>
+								<p class="mb-0">Convert MKV videos to MOV videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="mkv-to-webm.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/mkv.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webm.png" class="icon">
+								</div>
+								<h6 class="mb-0">MKV в WebM</h6>
+								<p class="mb-0">Convert MKV videos to WebM videos format</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-to-word.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/pdf.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/word.png" class="icon">
+								</div>
+								<h6 class="mb-0">PDF в Word</h6>
+								<p class="mb-0">Convert PDF into Word documents</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="word-to-pdf.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/word.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/pdf.png" class="icon">
+								</div>
+								<h6 class="mb-0">Word в PDF</h6>
+								<p class="mb-0">Convert Word documents into PDFs</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="excel-to-csv.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/excel.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/csv.png" class="icon">
+								</div>
+								<h6 class="mb-0">Excel в CSV</h6>
+								<p class="mb-0">Convert Excel into CSV files</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="csv-to-excel.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/csv.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/excel.png" class="icon">
+								</div>
+								<h6 class="mb-0">CSV в Excel</h6>
+								<p class="mb-0">Convert CSV files into Excel</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-to-pdf.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/image.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/pdf.png" class="icon">
+								</div>
+								<h6 class="mb-0">Image в PDF</h6>
+								<p class="mb-0">Turn JPG, PNG, WEBP and other pictures into one PDF</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3">
+					<h6>Инструменты по категориям</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Инструменты для изображений</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Инструменты для документов</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Видеоинструменты</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Генераторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Инструменты для разработчиков</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3">
+					<h6>Инструменты по категориям</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Создание</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Редакторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Конвертеры</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Форматирование кода</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Минификаторы</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3">
+					<h6>Полезные ссылки</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Политика конфиденциальности</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Условия использования</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Карта сайта</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/js/script.js"></script>
+</body>
+
+</html>

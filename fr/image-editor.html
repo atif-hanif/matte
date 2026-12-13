@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Photo Editor – Add Text & Remove Objects | Matte</title>
+	<meta name="description" content="Add text and images to photos, or erase unwanted text, people and objects with AI. Free, no sign-up, runs in your browser so images never leave your device.">
+	<meta name="keywords" content="image editor, online photo editor, free photo editor, add text to photo, add text to image, remove text from image, remove object from photo, remove person from photo, AI object remover, AI photo eraser, magic eraser online, inpainting, add image to photo, photo overlay, text on image, edit photo in browser, JPG editor, PNG editor">
+	<meta property="og:title" content="Free Photo Editor – Add Text, Remove Objects with AI | Matte">
+	<meta property="og:description" content="Add text and image layers to any photo, or erase text, people and objects with AI. Free, no sign-up, and your images never leave your device.">
+    <link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/fr/image-editor.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/image-editor.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/image-editor.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/image-editor.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/image-editor.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/image-editor.html">
+	<!-- i18n:end -->
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Images
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Documents
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Vidéo
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Texte
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Générateurs
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Développeurs
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../image-editor.html">EN</option><option value="../ru/image-editor.html">RU</option><option value="../zh/image-editor.html">ZH</option><option value="image-editor.html" selected>FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Trouver un outil" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="fil d'Ariane">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Outils d'image</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="editor-tools.html">Outils d'édition</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Éditeur d'images</li>
+				</ol>
+			</nav>
+
+			<h2>Éditeur d'images</h1>
+			<p>Add text and images to any photo, or erase unwanted objects with AI. Free, no sign-up, and your images never leave your device.</p>
+
+			<div id="edStage" class="stage">
+				<div class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop an image here</div>
+					<div class="small">or <b>click to browse</b> — JPG, PNG or WEBP</div>
+				</div>
+			</div>
+
+			<div id="edErr" class="err"></div>
+
+			<input type="file" id="edFileInput" accept="image/png, image/jpeg, image/webp">
+			<input type="file" id="edAddImageInput" accept="image/png, image/jpeg, image/webp">
+
+			<div id="edWorkspace" class="is-hidden">
+				<div class="ed-toolbar">
+					<div class="mode-switch" id="edTools">
+						<button type="button" class="mode-btn active" data-tool="add">Add</button>
+						<button type="button" class="mode-btn" data-tool="erase">Erase</button>
+					</div>
+					<span class="ed-sep"></span>
+					<button type="button" class="btn btn-primary-outlined" id="edAddTextBtn">
+						<i class="fa-solid fa-text me-2"></i>
+						Texte
+					</button>
+					<button type="button" class="btn btn-secondary-outlined" id="edAddImageBtn">
+						<i class="fa-regular fa-image me-2"></i>
+						Images
+					</button>
+					<span class="ed-sep"></span>
+					<button type="button" class="btn btn-primary-outlined" id="edUndoBtn" disabled>
+						<i class="fa-solid fa-arrow-rotate-left me-2"></i>
+						Undo
+					</button>
+					<button type="button" class="btn btn-secondary-outlined" id="edRedoBtn" disabled>
+						<i class="fa-solid fa-arrow-rotate-right me-2"></i>
+						Redo
+					</button>
+					<div class="ed-toolbar-right">
+						<select id="edFormat" class="form-select img-convert" title="Download format">
+							<option value="png">PNG</option>
+							<option value="jpeg">JPEG</option>
+							<option value="webp">WEBP</option>
+						</select>
+						<button type="button" class="btn btn-secondary" id="edNewBtn">
+							<i class="fa-regular fa-burst-new me-2"></i>
+							New image
+						</button>
+						<button type="button" class="btn btn-primary" id="edDownloadBtn">
+							<i class="fa-solid fa-download me-2"></i>
+							Télécharger
+						</button>
+					</div>
+				</div>
+
+				<div class="ed-layout">
+					<div class="ed-canvas-wrap">
+						<canvas id="edCanvas" class="cursor-default"></canvas>
+					</div>
+					<aside class="ed-panel">
+						<p id="edEmptyHint" class="ed-hint">
+							Add <b>Text</b> or <b>Image</b> or click a text or image layer to edit it Use <b>Erase button</b> to remove text or objects from the picture itself.
+						</p>
+
+						<section id="edErasePanel" class="ed-section is-hidden">
+							<h3>Erase</h3>
+							<p class="ed-hint">Paint over the text or object you want to remove, then press <b>Erase</b>.</p>
+
+							<div class="mode-switch" id="edMethod">
+								<button type="button" class="mode-btn active" data-method="fast">Lightweight</button>
+								<button type="button" class="mode-btn" data-method="ai">AI inpainting</button>
+							</div>
+
+							<p id="edAiNote" class="ed-hint is-hidden">AI mode downloads a ~209 MB model the first time (lama_fp32.onnx, see CONFIG in image-editor.js). Best for people, objects and busy backgrounds.</p>
+							
+							<div class="ed-row">
+								<label for="edBrushSize">Brush</label>
+								<input type="range" id="edBrushSize" min="4" max="150" step="1" value="36">
+								<output id="edBrushVal">36</output>
+							</div>
+
+							<div class="ed-actions">
+								<button type="button" class="btn btn-primary-outlined is-active" id="edPaintBtn">
+									<i class="fa-regular fa-paintbrush me-2"></i>
+									Paint
+								</button>
+								<button type="button" class="btn btn-secondary-outlined" id="edUnpaintBtn">
+									<i class="fa-solid fa-eraser me-2"></i>
+									Unpaint
+								</button>
+								<button type="button" class="btn btn-primary-outlined" id="edClearMaskBtn">
+									<i class="fa-sharp fa-solid fa-eraser me-2"></i>
+									Effacer
+								</button>
+							</div>
+
+							<button type="button" class="btn btn-primary" id="edEraseBtn" disabled>
+								<i class="fa-solid fa-eraser me-2"></i>
+								Erase marked area
+							</button>
+							
+							<progress id="edProgress" class="ed-progress is-hidden" max="100" value="0"></progress>
+
+							<p id="edStatus" class="ed-status"></p>
+						</section>
+						
+						<section id="edLayerPanel" class="ed-section is-hidden">
+							<h3 id="edLayerTitle">Layer</h3>
+
+							<div id="edTextProps" class="ed-section is-hidden">
+								<textarea id="edTextValue" class="ed-textarea" rows="3" placeholder="Type your text"></textarea>
+
+								<div class="ed-grid">
+									<div class="ed-field ed-field-wide">
+										<label>Police</label>
+										<button type="button" class="ed-fontbtn" id="edFontBtn" aria-haspopup="listbox" aria-expanded="false"> <span class="ed-fontbtn-name" id="edFontCurrent">Inter</span>
+											<svg class="chev" width="10" height="6" viewBox="0 0 10 6" fill="currentColor">
+												<path d="M0 0l5 6 5-6z" />
+											</svg>
+										</button>
+									</div>
+
+									<div class="ed-field">
+										<label>Size (px)</label>
+										<input type="number" id="edFontSize" class="ed-number" min="6" max="1000" step="1" value="48"> 
+									</div>
+
+									<div class="ed-field">
+										<label>Align</label>
+										<select id="edAlign" class="form-select">
+											<option value="left">Gauche</option>
+											<option value="center">Center</option>
+											<option value="right">Droite</option>
+										</select> 
+									</div>
+									
+									<div class="ed-field">
+										<label>Color</label>
+										<input type="color" id="edTextColor" class="color-input" value="#ffffff"> </label> 
+									</div>
+								</div>
+
+								<div class="ed-fontpop is-hidden" id="edFontPop">
+									<input type="search" id="edFontSearch" class="ed-select" placeholder="Rechercher des polices…" autocomplete="off" spellcheck="false">
+									<div class="ed-chips" id="edFontCats">
+										<button type="button" class="ed-chip is-active" data-cat="all">Toutes</button>
+										<button type="button" class="ed-chip" data-cat="s">Sans empattement</button>
+										<button type="button" class="ed-chip" data-cat="f">Avec empattement</button>
+										<button type="button" class="ed-chip" data-cat="d">Fantaisie</button>
+										<button type="button" class="ed-chip" data-cat="h">Manuscrites</button>
+										<button type="button" class="ed-chip" data-cat="m">Monospace</button>
+										<button type="button" class="ed-chip" data-cat="system">System</button>
+									</div>
+									<div class="ed-fontlist" id="edFontList" role="listbox"></div>
+									<div class="ed-fontcount" id="edFontCount"></div>
+								</div>
+
+								<p class="ed-hint is-hidden" id="edFontNote"></p>
+								<div class="ed-actions">
+									<button type="button" class="btn btn-primary-outlined" id="edBold">
+										<i class="fa-solid fa-bold"></i>
+									</button>
+									<button type="button" class="btn btn-secondary-outlined" id="edItalic">
+										<i class="fa-solid fa-italic"></i>
+									</button>
+								</div>
+
+								<div class="ed-row">
+									<label for="edStrokeColor">Outline</label>
+									<input type="color" id="edStrokeColor" class="color-input" value="#000000">
+									<input type="range" id="edStrokeWidth" min="0" max="40" step="1" value="3">
+									<output id="edStrokeVal">3</output>
+								</div>
+							</div>
+
+							<div class="ed-row">
+								<label for="edOpacity">Opacité</label>
+								<input type="range" id="edOpacity" min="0" max="100" step="1" value="100">
+								<output id="edOpacityVal">100%</output>
+							</div>
+
+							<div class="ed-row">
+								<label for="edRotation">Rotate</label>
+								<input type="range" id="edRotation" min="-180" max="180" step="1" value="0">
+								<output id="edRotationVal">0°</output>
+							</div>
+
+							<div class="ed-actions">
+								<button type="button" class="btn btn-primary-outlined" id="edDupBtn">
+									<i class="fa-solid fa-clone me-2"></i>
+									Dupliquer
+								</button>
+								<button type="button" class="btn btn-secondary-outlined" id="edForwardBtn">
+									<i class="fa-regular fa-bring-forward me-2"></i>
+									Bring forward
+								</button>
+								<button type="button" class="btn btn-primary-outlined" id="edBackBtn">
+									<i class="fa-regular fa-send-backward me-2"></i>
+									Send back
+								</button>
+								<button type="button" class="btn btn-secondary-outlined" id="edDeleteBtn">
+									<i class="fa-regular fa-trash me-2"></i>
+									Delete
+								</button>
+							</div>
+						</section>
+					</aside>
+				</div>
+			</div>
+
+			<h2 class="mt-5">À propos</h1>
+			<p>Open a photo (JPG, PNG or WebP) and edit it right in your browser. Add text layers in a wide range of fonts and set the size, alignment, colour, outline, opacity and rotation for each one. You can also place other images on top as extra layers. Duplicate, reorder or delete any layer as you go. To remove something, paint over it with the brush and the AI fills the area in naturally. It works best for people, objects and busy backgrounds. Undo and redo let you step back at any time, and when you're done you can download the result as PNG, JPEG or WebP. Everything runs in your browser, so your images never leave your device.</p>
+
+			<h2 class="mt-5">Mode d'emploi</h2>
+			<ol>
+				<li><strong>Open your photo.</strong> Drag and drop an image into the box above, or click it to browse. JPG, PNG and WebP are supported.</li>
+				<li><strong>Add text or images.</strong> Click <strong>Add</strong> and choose <strong>Text</strong> or <strong>Image</strong>. For text, pick a font and set the size, alignment, colour, outline, opacity and rotation.</li>
+				<li><strong>Arrange your layers.</strong> Use <strong>Duplicate</strong>, <strong>Bring forward</strong>, <strong>Send back</strong> or <strong>Delete</strong> to manage each layer.</li>
+				<li><strong>Erase unwanted objects.</strong> Click <strong>Erase</strong>, set the brush size, and paint over the text or object you want to remove. Use <strong>Unpaint</strong> to fix mistakes or <strong>Clear</strong> to start the selection over, then click <strong>Erase marked area</strong>. The first time you use it, the AI model (about 209 MB) downloads once.</li>
+				<li><strong>Undo or redo.</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step back or forward through your changes.</li>
+				<li><strong>Download.</strong> Choose PNG, JPEG or WebP and click <strong>Download</strong>. Click <strong>New image</strong> to start on another photo.</li>
+			</ol>
+
+			<h2 class="mt-5">Frequently Asked Questions</h2>
+			<div class="accordion" id="faqAccordion">
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte Image Editor free? </button>
+					</h3>
+					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. The image editor is completely free to use, with no sign-up and no account required. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my photos uploaded to a server? </button>
+					</h3>
+					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> No. All editing runs in your browser, so your photos never leave your device. The only download is the AI erase model, which your browser fetches once the first time you use it. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I add text to a photo? </button>
+					</h3>
+					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Open your image, click <strong>Add</strong> and choose <strong>Text</strong>. Then pick a font from the Sans Serif, Display, Handwriting, Mono or System categories, and set the size, alignment, color, outline, opacity and rotation. You can move the text anywhere on the photo. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> How do I remove text, people or objects from a photo? </button>
+					</h3>
+					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Click <strong>Erase</strong>, paint over the area you want to remove with the brush, then press <strong>Erase marked area</strong>. Use <strong>Unpaint</strong> to fix mistakes in your selection, or <strong>Clear</strong> to start the selection again. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> Why does the AI eraser take time to load the first time? </button>
+					</h3>
+					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> The AI inpainting mode needs a model of about 209 MB, which your browser downloads the first time you use it. A fast connection helps, and the model runs on your own device so your photos stay private. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> Can I add another image or logo on top of my photo? </button>
+					</h3>
+					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Click <strong>Add</strong> and choose <strong>Image</strong> to place a logo, sticker or second photo as a new layer. You can move, rotate, resize and change the opacity of each layer. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading7">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> Can I work with layers? </button>
+					</h3>
+					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Every text and image you add is its own layer. You can duplicate it, bring it forward, send it back or delete it at any time. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading8">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> Can I undo a mistake? </button>
+					</h3>
+					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. Use <strong>Undo</strong> and <strong>Redo</strong> to step backward or forward through any change you make. </div>
+					</div>
+				</div>
+				<div class="accordion-item">
+					<h3 class="accordion-header" id="faqHeading9">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> Which file formats are supported? </button>
+					</h3>
+					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> You can open JPG, PNG and WebP images and download your edited photo as PNG, JPEG or WebP. Need a different format later? Try our <a href="jpg-to-png.html">JPG to PNG</a> converter. </div>
+					</div>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Outils associés</h2>
+			<div class="grid-container">
+				<div>
+					<a href="background-remover.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/background-remover.png" class="icon">
+								<h6 class="mb-0">Suppression d'arrière-plan</h6>
+								<p class="mb-0">Remove the background from any photo in seconds. Get a clean, transparent PNG of images.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="change-background.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/change-background.png" class="icon">
+								<h6 class="mb-0">Changer l'arrière-plan</h6>
+								<p class="mb-0">Replace your photo's backdrop with a solid color, a gradient or your own image.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="resize-and-upscale.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/resize-upscale.png" class="icon">
+								<h6 class="mb-0">Redimensionner et agrandir</h6>
+								<p class="mb-0">Change an image's size in pixels or by percentage, or make it larger without it getting pixelated.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="image-compress.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/image-compress.png" class="icon">
+								<h6 class="mb-0">Compression d'images</h6>
+								<p class="mb-0">Make JPG, PNG and WebP files much smaller while they still look sharp.</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Outils par type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Outils de création</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Outils d'édition</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Convertisseurs</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Outils de mise en forme</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Outils de minification</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Outils par catégorie</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Outils d'image</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Outils de documents</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Outils vidéo</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Outils de génération</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Outils pour développeurs</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Outils par type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Outils de création</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="editor-tools.html">Outils d'édition</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Convertisseurs</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Outils de mise en forme</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Outils de minification</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Liens utiles</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Politique de confidentialité</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Conditions d'utilisation</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Plan du site</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/js/script.js"></script>
+	<script src="../assets/js/google-fonts-list.js"></script>
+	<script type="module" src="../assets/js/image-editor.js"> </script>
+</body>
+
+</html>

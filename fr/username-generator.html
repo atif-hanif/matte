@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Générateur de noms d'utilisateur</title>
+    <link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">\
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/fr/username-generator.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/username-generator.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/username-generator.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/username-generator.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/username-generator.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/username-generator.html">
+	<!-- i18n:end -->
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Images
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Documents
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Vidéo
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Texte
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="generate-tools.html" role="button">
+									Générateurs
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Développeurs
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../username-generator.html">EN</option><option value="../ru/username-generator.html">RU</option><option value="../zh/username-generator.html">ZH</option><option value="username-generator.html" selected>FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Trouver un outil" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="fil d'Ariane">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="generator-tools.html">Outils de génération</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Générateur de noms d'utilisateur</li>
+				</ol>
+			</nav>
+
+			<h2>Générateur de noms d'utilisateur</h2>
+			<p>Create unique usernames for social media, games and online accounts</p>
+
+			<div class="settings-bar show" id="ugSettings">
+				<div class="settings-group">
+					<label>Type</label>
+					<div class="mode-switch" id="ugMode">
+						<button type="button" class="mode-btn active" data-mode="random">Aléatoire</button>
+						<button type="button" class="mode-btn" data-mode="keywords">From my name or words</button>
+					</div>
+				</div>
+
+				<div class="settings-group is-hidden" data-for="keywords">
+					<label for="ugWords">Name or words</label>
+					<input type="text" id="ugWords" class="form-control ug-input ug-words" placeholder="e.g. Atif, coffee, design" autocomplete="off" spellcheck="false" maxlength="80">
+				</div>
+
+				<div class="settings-group">
+					<label for="ugStyle">Style</label>
+					<select id="ugStyle" class="form-select">
+						<option value="cool" selected>Cool</option>
+						<option value="gamer">Gamer</option>
+						<option value="pro">Professional</option>
+						<option value="cute">Cute</option>
+						<option value="short">Short</option>
+					</select>
+				</div>
+
+				<div class="settings-group">
+					<label for="ugSep">Séparateur</label>
+					<select id="ugSep" class="form-select">
+						<option value="" selected>None</option>
+						<option value="_">Underscore ( _ )</option>
+						<option value=".">Dot ( . )</option>
+						<option value="-">Hyphen ( - )</option>
+						<option value="mix">Mix</option>
+					</select>
+				</div>
+
+				<div class="settings-group">
+					<label for="ugCase">Letters</label>
+					<select id="ugCase" class="form-select">
+						<option value="camel" selected>CamelCase</option>
+						<option value="lower">lowercase</option>
+						<option value="upper">UPPERCASE</option>
+					</select>
+				</div>
+
+				<div class="settings-group">
+					<label for="ugMax">Max length</label>
+					<input type="range" id="ugMax" class="ug-range" min="6" max="30" value="15">
+					<span class="ug-range-val" id="ugMaxVal">15</span>
+				</div>
+
+				<div class="settings-group">
+					<label class="bm-check"><input type="checkbox" id="ugNumbers" checked> Ajouter des chiffres</label>
+					<label class="bm-check"><input type="checkbox" id="ugLeet"> L33t letters</label>
+				</div>
+
+				<div class="settings-group">
+					<label for="ugCount">Combien</label>
+					<select id="ugCount" class="form-select">
+						<option value="10">10</option>
+						<option value="20" selected>20</option>
+						<option value="50">50</option>
+						<option value="100">100</option>
+					</select>
+				</div>
+			</div>
+
+			<div id="ugErr" class="err"></div>
+
+			<div class="toolbar show">
+				<div class="toolbar-status" id="ugStatus">Choose your options and press Generate</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="ugClearBtn">
+						<i class="fa-solid fa-eraser me-2"></i>
+						Effacer
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="ugCopyBtn" disabled>
+						<i class="fa-regular fa-copy me-2"></i>
+						Tout copier
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="ugDownloadBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Télécharger
+					</button>
+
+					<button type="button" class="btn btn-primary" id="ugGenerateBtn">
+						<i class="fa-solid fa-rotate me-2"></i>
+						Générateurs
+					</button>
+				</div>
+			</div>
+
+			<div class="bm-panes ug-panes">
+				<div class="bm-pane">
+					<div class="bm-title">Usernames <span id="ugCountLabel" class="bm-size"></span></div>
+					<ul class="ug-list" id="ugList">
+						<li class="ug-empty">Your usernames appear here</li>
+					</ul>
+				</div>
+
+				<div class="bm-pane">
+					<div class="bm-title">Saved <span id="ugSavedLabel" class="bm-size"></span></div>
+					<ul class="ug-list ug-saved" id="ugSaved">
+						<li class="ug-empty">Click the star next to a username to keep it here while you generate more</li>
+					</ul>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Check a username</h2>
+			<p>Type a username to see which sites accept its length and characters. This checks each site's naming rules only. It does not check whether the name is already taken.</p>
+			<div class="ug-check">
+				<input type="text" id="ugCheckIn" class="form-control ug-check-input" placeholder="Type a username to check" autocomplete="off" spellcheck="false" maxlength="60">
+				<div class="ug-platforms" id="ugPlatforms"></div>
+			</div>
+
+			<h2 class="mt-5">À propos</h2>
+			<p>Generate usernames for Instagram, TikTok, X, YouTube, Discord, games and any other account. Pick a style such as Cool, Gamer, Professional, Cute or Short, or type your name and a few words you like to get usernames built around them. You can choose a separator, upper or lower case, a maximum length, numbers and l33t letters. Star the ones you like to keep them in the Saved list, then copy them or download them as a .txt file. The checker shows which sites allow a username's length and characters. Site rules can change, and none of the names are checked for availability, so search for your favourite on each site before you decide. Everything runs in your browser.</p>
+
+			<h2 class="mt-5">Outils associés</h2>
+			<div class="grid-container">
+				<div>
+					<a href="email-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Générateur d'e-mails</h6>
+								<p class="mb-0">Create email addresses from names or usernames</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="password-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">Générateur de mots de passe</h6>
+								<p class="mb-0">Create strong, random passwords</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="xml-beautifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/xml-beautifier.png" class="icon">
+								<h6 class="mb-0">Formateur XML</h6>
+								<p class="mb-0">Format XML into clean, indented markup</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="json-beautifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/json-beautifier.png" class="icon">
+								<h6 class="mb-0">Formateur JSON</h6>
+								<p class="mb-0">Format JSON so it is easy to read</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Outils par type</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Outils de création</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Outils d'édition</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Convertisseurs</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Outils de mise en forme</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Outils de minification</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">Voir <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="logo" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Outils par catégorie</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Outils d'image</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Outils de documents</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Outils vidéo</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="generator-tools.html">Outils de génération</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Outils pour développeurs</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Outils par type</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Outils de création</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Outils d'édition</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Convertisseurs</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Outils de mise en forme</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Outils de minification</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Liens utiles</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Politique de confidentialité</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Conditions d'utilisation</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Plan du site</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/js/username-generator.js"></script>
+	<script src="../assets/js/script.js"></script>
+</body>
+
+</html>

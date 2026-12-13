@@ -5,13 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matte — Form Builder</title>
-    <link rel="icon" href="assets/images/favicon.webp">
+    <link rel="icon" href="assets/images/logo/favicon.png">
     <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
     <link href="assets/css/fraunces.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
 	<link href="assets/css/dark-mode.css" rel="stylesheet">
 	<link href="assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/form-builder.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/form-builder.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/form-builder.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/form-builder.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/form-builder.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/form-builder.html">
+	<!-- i18n:end -->
 </head>   
 
 <body>
@@ -19,12 +27,12 @@
 		<nav class="navbar navbar-expand-xl py-3">
 			<div class="container align-items-center gap-3">
 				<a class="navbar-brand" href="index.html">
-					<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+					<img src="assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
 				</a>
 				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
 					<div class="offcanvas-header">
 						<a class="navbar-brand" href="index.html">
-							<img src="assets/images/matte-tools-logo.webp" alt="logo" class="header-logo">
+							<img src="assets/images/logo/matte-tools-logo.png" alt="logo" class="header-logo">
 						</a>
 						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
 					</div>
@@ -64,19 +72,14 @@
 					</div>
 				</div>
 				<div class="d-flex align-items-center gap-2">
-					<select class="form-select">
-						<option value="en" selected>EN</option>
-						<option value="ru">RU</option>
-						<option value="ch">CH</option>
-						<option value="fr">FR</option>
-					</select>
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="form-builder.html" selected>EN</option><option value="ru/form-builder.html">RU</option><option value="zh/form-builder.html">ZH</option><option value="fr/form-builder.html">FR</option></select>
 					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
 						<i class="fa-solid fa-bars"></i>
 					</button>
-					<div class="input-group d-none d-xl-flex">
-						<input type="text" class="form-control" placeholder="Find any tool" aria-describedby="button-addon2">
-						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
-					</div>
+					<form class="input-group d-none d-xl-flex" action="search.html" method="get" role="search">
+						<input type="search" name="q" id="search-desktop" class="form-control" placeholder="Find any tool" aria-label="Find any tool" autocomplete="off">
+						<button class="btn btn-secondary" type="submit" aria-label="Search"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</form>
 					<div>
 						<input type="checkbox" class="checkbox" id="checkbox">
 						<label for="checkbox" class="checkbox-label">
@@ -264,7 +267,7 @@
 				</div>
 			</div>
 
-			<h2 class="mt-5">Tool by Type</h2>
+			<h2 class="mt-5">Tools by Type</h2>
 			<div class="grid-container">
 				<div>
 					<a href="creator-tools.html">
@@ -337,7 +340,7 @@
 			<div class="row">
 				<div class="col-md-6 col-lg-3">
 					<a class="navbar-brand" href="index.html">
-						<img src="assets/images/matte-tools-logo.webp" alt="logo" class="footer-logo">
+						<img src="assets/images/logo/matte-tools-logo.png" alt="logo" class="footer-logo">
 					</a>
 				</div>
 				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">

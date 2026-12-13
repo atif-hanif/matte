@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — 颜色转换器</title>
+    <link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/zh/color-converter.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/color-converter.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/color-converter.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/color-converter.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/color-converter.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/color-converter.html">
+	<!-- i18n:end -->
+</head>  
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="标志" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="标志" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									图片
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									文档
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									视频
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									文本
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									生成器
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="developer-tools.html" role="button">
+									开发者
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../color-converter.html">EN</option><option value="../ru/color-converter.html">RU</option><option value="color-converter.html" selected>ZH</option><option value="../fr/color-converter.html">FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="查找工具" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="面包屑导航">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="developer-tools.html">开发者工具</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">转换工具</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">颜色转换器</li>
+				</ol>
+			</nav>
+
+			<h2>颜色转换器</h2>
+			<p>Convert RGB colors to HEX, HSL, HWB and CMYK</p>
+
+			<div class="cc-layout">
+				<div class="cc-card cc-in">
+					<label for="ccInput" class="cc-title">输入颜色</label>
+					<div class="cc-inputrow">
+						<input type="text" id="ccInput" class="cc-input" value="rgb(255, 98, 36)" autocomplete="off" spellcheck="false" aria-describedby="ccErr ccHelp">
+						<input type="color" id="ccPicker" class="color-input cc-picker" value="#ff6224" aria-label="选择颜色">
+					</div>
+					<p class="cc-help" id="ccHelp">Type RGB like <b>rgb(255, 98, 36)</b> or just <b>255, 98, 36</b>. HEX, HSL, HWB, CMYK and color names work too.</p>
+					<div class="cc-err" id="ccErr" role="alert"></div>
+
+					<div class="cc-examples" aria-label="示例">
+						<button type="button" data-value="rgb(255, 98, 36)">rgb(255, 98, 36)</button>
+						<button type="button" data-value="59 64 81">59 64 81</button>
+						<button type="button" data-value="rgba(10, 88, 202, 0.5)">rgba(10, 88, 202, 0.5)</button>
+						<button type="button" data-value="#1AA179">#1AA179</button>
+						<button type="button" data-value="tomato">tomato</button>
+					</div>
+
+					<div class="cc-sliders">
+						<div class="cc-slider cc-r">
+							<label for="ccRangeR">R</label>
+							<input type="range" id="ccRangeR" min="0" max="255" step="1">
+							<input type="number" id="ccNumR" class="cc-num" min="0" max="255" step="1" aria-label="红">
+						</div>
+						<div class="cc-slider cc-g">
+							<label for="ccRangeG">G</label>
+							<input type="range" id="ccRangeG" min="0" max="255" step="1">
+							<input type="number" id="ccNumG" class="cc-num" min="0" max="255" step="1" aria-label="绿">
+						</div>
+						<div class="cc-slider cc-b">
+							<label for="ccRangeB">B</label>
+							<input type="range" id="ccRangeB" min="0" max="255" step="1">
+							<input type="number" id="ccNumB" class="cc-num" min="0" max="255" step="1" aria-label="蓝">
+						</div>
+						<div class="cc-slider cc-a">
+							<label for="ccRangeA">A</label>
+							<input type="range" id="ccRangeA" min="0" max="100" step="1">
+							<input type="number" id="ccNumA" class="cc-num" min="0" max="100" step="1" aria-label="不透明度（百分比）">
+						</div>
+					</div>
+				</div>
+
+				<div class="cc-card cc-outcol">
+					<div class="cc-swatch" id="ccSwatch">
+						<span id="ccSwatchText"></span>
+					</div>
+
+					<div class="cc-outhead">
+						<span class="cc-title">转换后的颜色</span>
+						<button type="button" class="btn btn-primary btn-sm" id="ccCopyAll">
+							<i class="fa-regular fa-copy me-2"></i>
+							全部复制
+						</button>
+					</div>
+					<div class="cc-out" id="ccOut"></div>
+					<p class="cc-help" id="ccAlphaNote" hidden>CMYK has no transparency, so it shows the color at full strength.</p>
+				</div>
+			</div>
+
+			<div class="cc-toast" id="ccToast" role="status" aria-live="polite"></div>
+
+			<h2 class="mt-5">关于</h2>
+			<p>Type an RGB color and instantly get the same color as HEX, HSL, HWB and CMYK, ready to copy into your CSS, design app or print file. You can also drag the R, G and B sliders, use the color picker, or paste a HEX, HSL, HWB or CMYK value or a color name to convert it the other way. Colors with transparency (RGBA) keep their opacity in every format that supports it. The CMYK values are a standard conversion without a color profile, so check important print colors with your printer. Everything runs in your browser.</p>
+
+			<h2 class="mt-5">相关工具</h2>
+			<div class="grid-container">
+				<div>
+					<a href="color-picker.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/color-picker.png" class="icon">
+								<h6 class="mb-0">取色器</h6>
+								<p class="mb-0">Find every color in your images as HEX, RGB, HSL, HWB and CMYK</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="css-beautifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS 美化器</h6>
+								<p class="mb-0">Format messy CSS into clean, readable code</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="css-minifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS 压缩器</h6>
+								<p class="mb-0">Compress CSS for faster page loading</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">按类型分类的工具</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/create.png" class="icon">
+								<h6 class="mb-0">创建工具</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/edit.png" class="icon">
+								<h6 class="mb-0">编辑工具</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/convert.png" class="icon">
+								<h6 class="mb-0">转换工具</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">代码美化工具</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/generate.png" class="icon">
+								<h6 class="mb-0">代码压缩工具</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="标志" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>按类别分类的工具</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">图片工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">文档工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">视频工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">生成工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="developer-tools.html">开发者工具</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>按类型分类的工具</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">创建工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">编辑工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">转换工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">代码美化工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">代码压缩工具</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>实用链接</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">隐私政策</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">服务条款</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">网站地图</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/js/script.js"></script>
+	<script src="../assets/js/color-converter.js"></script>
+</body>
+
+</html>

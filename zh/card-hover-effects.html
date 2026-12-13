@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — 卡片悬停效果生成器</title>
+    <link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/zh/card-hover-effects.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/card-hover-effects.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/card-hover-effects.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/card-hover-effects.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/card-hover-effects.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/card-hover-effects.html">
+	<!-- i18n:end -->
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="标志" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="标志" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									图片
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									文档
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									视频
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									文本
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									生成器
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="developer-tools.html" role="button">
+									开发者
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../card-hover-effects.html">EN</option><option value="../ru/card-hover-effects.html">RU</option><option value="card-hover-effects.html" selected>ZH</option><option value="../fr/card-hover-effects.html">FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="查找工具" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="面包屑导航">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="developer-tools.html">开发者工具</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">卡片悬停效果生成器</li>
+				</ol>
+			</nav>
+
+			<h2>卡片悬停效果生成器</h2>
+			<p>Choose from 50 CSS card hover effects, change their colours, picture and text, and copy the code</p>
+
+			<div class="settings-bar show" id="chSettings">
+				<div class="settings-group">
+					<label>类型</label>
+					<div class="mode-switch" id="chCats">
+						<button type="button" class="mode-btn active" data-cat="lift">Lift &amp; shadow <span>9</span></button>
+						<button type="button" class="mode-btn" data-cat="image">Image <span>9</span></button>
+						<button type="button" class="mode-btn" data-cat="overlay">Overlay <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="border">Border &amp; glow <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="motion">3D &amp; motion <span>8</span></button>
+						<button type="button" class="mode-btn" data-cat="content">Content <span>8</span></button>
+					</div>
+				</div>
+				<div class="settings-group">
+					<label for="chBg">背景</label>
+					<div class="ch-color">
+						<input type="color" id="chBg" value="#f4f5f7" title="Background colour of the previews">
+					</div>
+				</div>
+				<div class="settings-group">
+					<label class="bm-check">
+						<input type="checkbox" id="chPlay"> 播放悬停效果
+					</label>
+				</div>
+			</div>
+
+			<div id="chErr" class="err"></div>
+
+			<div class="toolbar show">
+				<div class="toolbar-status" id="chStatus">Point at a card to see its effect, click it to customise it</div>
+
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-primary-outlined" id="chDemoBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						演示 .html
+					</button>
+
+					<button type="button" class="btn btn-secondary-outlined" id="chCopyHtmlBtn" disabled>
+						<i class="fa-solid fa-code me-2"></i>
+						复制 HTML
+					</button>
+
+					<button type="button" class="btn btn-primary" id="chCopyCssBtn" disabled>
+						<i class="fa-regular fa-copy me-2"></i>
+						复制 CSS
+					</button>
+				</div>
+			</div>
+
+			<div class="bm-panes ch-panes">
+				<div class="bm-pane">
+					<div class="bm-title">
+						<span>
+							<span id="chCatName">Lift &amp; shadow</span> 
+							effects
+						</span> 
+						<span class="bm-size" id="chCatCount"></span>
+					</div>
+
+					<div class="ch-gallery" id="chGallery">
+						<div class="ch-loading">正在加载效果…</div>
+					</div>
+				</div>
+
+				<div class="bm-pane ch-side">
+					<div class="bm-title">Selected 
+						<span class="bm-size" id="chName">none yet</span>
+					</div>
+
+					<div class="ch-stage" id="chStage">
+						<div id="chPreview">
+							<span class="ch-pick">Click an effect on the left</span>
+						</div>
+
+						<label class="ch-force">
+							<input type="checkbox" id="chForce"> 显示悬停效果
+						</label>
+					</div>
+
+					<div class="ch-editor is-hidden" id="chEditor">
+						<div class="ch-row">
+							<label for="chTitle">标题</label>
+							<input type="text" id="chTitle" class="form-control ch-input" value="Mountain escape" maxlength="60" autocomplete="off">
+						</div>
+						<div class="ch-row">
+							<label for="chText">文本</label>
+							<textarea id="chText" class="form-control ch-input" rows="2" maxlength="200">Three days of trails, lakes and quiet mornings above the clouds.</textarea>
+						</div>
+						<div class="ch-row">
+							<label for="chLink">链接文字</label>
+							<input type="text" id="chLink" class="form-control ch-input" value="Read more" maxlength="30" autocomplete="off">
+						</div>
+						<div class="ch-row">
+							<label for="chImg">图片网址</label>
+							<input type="url" id="chImg" class="form-control ch-input ch-mono" placeholder="Optional: https://… (blank uses a pattern)" spellcheck="false" autocomplete="off">
+						</div>
+						<div id="chColors"></div>
+						<div class="ch-row">
+							<label for="chScale">大小</label>
+							<input type="range" id="chScale" class="ch-range" min="0.7" max="1.6" step="0.05" value="1">
+							<span class="ch-val" id="chScaleVal">100%</span>
+						</div>
+						<div class="ch-row">
+							<label for="chRadius">圆角</label>
+							<input type="range" id="chRadius" class="ch-range" min="0" max="40" step="1" value="14">
+							<span class="ch-val" id="chRadiusVal">14px</span>
+						</div>
+						<div class="ch-row">
+							<label for="chClass">类名</label>
+							<input type="text" id="chClass" class="form-control ch-input ch-mono" value="hover-card" maxlength="30" spellcheck="false" autocomplete="off">
+						</div>
+					</div>
+
+					<div class="bm-title mt-3">HTML</div>
+					<textarea id="chHtml" class="bm-text ch-mono ch-code ch-code-html" readonly spellcheck="false" placeholder="Pick an effect to see its HTML"></textarea>
+
+					<div class="bm-title mt-3">CSS <span class="bm-size" id="chBytes"></span></div>
+					<textarea id="chCss" class="bm-text ch-mono ch-code ch-code-css" readonly spellcheck="false" placeholder="Pick an effect to see its CSS"></textarea>
+				</div>
+			</div>
+
+			<h2 class="mt-5">关于</h2>
+			<p>Give your cards a hover effect without JavaScript. Browse 50 pure CSS card hover effects in six groups: lifts, glows and shadows; picture zooms, pans and colour changes; overlays and reveals; borders that draw themselves, glow or close in; 3D tilts and motion such as swing, float and jelly; and content effects such as underlined titles, sliding arrows and text that appears on hover. Point at any card to try it, or tick Play hover to watch them all. Click one to change its colours, title, text, link, picture, size and corners, rename its class, and copy the HTML and CSS or download a demo page. Every effect also works when the card's link is reached with the keyboard, and turns off its animation for visitors who prefer reduced motion. Everything runs in your browser.</p>
+
+			<h2 class="mt-5">相关工具</h2>
+			<div class="grid-container">
+				<div>
+					<a href="button-hover-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">Button Hover Generator</h6>
+								<p class="mb-0">50 CSS button hover effects</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="box-shadow-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">阴影生成器 (box-shadow)</h6>
+								<p class="mb-0">Design CSS box shadows visually</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="css-gradient-generator.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS Gradient Generator</h6>
+								<p class="mb-0">Design linear, radial and conic gradients</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="css-minifier.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/css.png" class="icon">
+								<h6 class="mb-0">CSS 压缩器</h6>
+								<p class="mb-0">Make CSS files smaller</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">按类型分类的工具</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">创建工具</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">编辑工具</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">转换工具</h6>
+								<p class="mb-0">Convert images, videos, and documents between formats</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">代码美化工具</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">代码压缩工具</h6>
+								<p class="mb-0">Remove extra spaces from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">查看 <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="标志" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>按类别分类的工具</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">图片工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">文档工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="../video-tools">视频工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="text-tools.html">文本工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generate-tools.html">生成工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="developer-tools.html">开发者工具</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>按类别分类的工具</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">创建工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">编辑工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">转换工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">代码美化工具</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">代码压缩工具</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>实用链接</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">隐私政策</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">服务条款</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">网站地图</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/js/card-hover-affects.js"></script>
+	<script src="../assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Редактор Excel</title>
+    <link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/ru/excel-editor.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/excel-editor.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/excel-editor.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/excel-editor.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/excel-editor.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/excel-editor.html">
+	<!-- i18n:end -->
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Изображения
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Инструменты для документов
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Видео
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Текст
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Генераторы
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Разработчикам
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../excel-editor.html">EN</option><option value="excel-editor.html" selected>RU</option><option value="../zh/excel-editor.html">ZH</option><option value="../fr/excel-editor.html">FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Найти инструмент" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="навигационная цепочка">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="document-tools.html">Инструменты для документов</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="editior-tools.html">Редакторы</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Редактор Excel</li>
+				</ol>
+			</nav>
+
+			<h2>Редактор Excel</h1>
+			<p>Edit Excel spreadsheets online, no software needed</p>
+
+			<div class="we-bar">
+				<button type="button" class="btn btn-secondary-outlined" id="xeOpenBtn">
+					<i class="fa-regular fa-file-word me-2"></i>
+					Открыть
+				</button>
+				<button type="button" class="btn btn-primary-outlined" id="xeNewBtn">
+					<i class="fa-regular fa-file me-2"></i>
+					Создать
+				</button>
+
+				<input type="text" class="we-name" id="xeName" value="spreadsheet" aria-label="Имя файла" maxlength="80">
+
+				<div class="we-bar-right">
+					<span class="we-status" id="xeStatus">Новая таблица</span>
+					<button type="button" class="btn btn-secondary" id="xeFindBtn" title="Find and replace (Ctrl+F)">
+						<i class="fa-solid fa-magnifying-glass me-2"></i>
+						Найти
+					</button>
+					<button type="button" class="btn btn-primary" id="xeSaveBtn">
+						<i class="fa-solid fa-floppy-disk me-2"></i>
+						Сохранить
+					</button>
+				</div>
+			</div>
+
+			<div class="we-bar we-format" id="xeFormat">
+				<button type="button" class="we-btn" data-act="undo" title="Отменить (Ctrl+Z)">
+					<i class="fa-solid fa-arrow-rotate-left"></i>
+				</button>
+				<button type="button" class="we-btn" data-act="redo" title="Повторить (Ctrl+Y)">
+					<i class="fa-solid fa-arrow-rotate-right"></i>
+				</button>
+				
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-fontbtn" id="xeFontBtn" aria-haspopup="listbox" aria-expanded="false" title="Шрифт">
+					<span class="we-fontbtn-name" id="xeFontCur">Calibri</span>
+				</button>
+
+				<div class="we-fontpop is-hidden" id="xeFontPop">
+					<input type="search" id="xeFontSearch" class="ed-select" placeholder="Поиск шрифтов…" autocomplete="off" spellcheck="false">
+					<div class="ed-chips" id="xeFontCats">
+						<button type="button" class="ed-chip is-active" data-cat="all">Все</button>
+						<button type="button" class="ed-chip" data-cat="system">Популярные</button>
+						<button type="button" class="ed-chip" data-cat="s">Без засечек</button>
+						<button type="button" class="ed-chip" data-cat="f">С засечками</button>
+						<button type="button" class="ed-chip" data-cat="d">Декоративные</button>
+						<button type="button" class="ed-chip" data-cat="h">Рукописные</button>
+						<button type="button" class="ed-chip" data-cat="m">Моноширинные</button>
+					</div>
+					<div class="ed-fontlist" id="xeFontList" role="listbox"></div>
+					<!-- <div class="ed-fontcount" id="xeFontCount"></div> -->
+				</div>
+
+				<select class="form-select" id="xeSize" aria-label="Размер шрифта">
+					<option>8</option>
+					<option>9</option>
+					<option>10</option>
+					<option selected>11</option>
+					<option>12</option>
+					<option>14</option>
+					<option>16</option>
+					<option>18</option>
+					<option>20</option>
+					<option>24</option>
+					<option>28</option>
+					<option>36</option>
+					<option>48</option>
+				</select>
+
+				<button type="button" class="we-btn we-b" data-fmt="b" title="Жирный (Ctrl+B)">
+					<i class="fa-solid fa-bold"></i>
+				</button>
+				<button type="button" class="we-btn we-i" data-fmt="i" title="Курсив (Ctrl+I)">
+					<i class="fa-solid fa-italic"></i>
+				</button>
+				<button type="button" class="we-btn we-u" data-fmt="u" title="Подчёркнутый (Ctrl+U)">
+					<i class="fa-solid fa-underline"></i>
+				</button>
+				<button type="button" class="we-btn" data-fmt="st" title="Зачёркнутый">
+					<i class="fa-solid fa-strikethrough"></i>
+				</button>
+				<label class="we-color" title="Цвет текста">
+					<span class="we-color-a">
+						<i class="fa-solid fa-font"></i>
+					</span>
+					<input type="color" id="xeColor" value="#000000">
+				</label>
+
+				<label class="we-color xe-fillc" title="Цвет заливки">
+					<span class="xe-swatch">Заливка</span>
+					<input type="color" id="xeFill" value="#FFF2CC">
+				</label>
+
+				<button type="button" class="we-btn" id="xeNoFill" title="Без заливки">Без заливки</button>
+
+				<select class="form-select" id="xeBorders" aria-label="Границы" title="Границы">
+					<option value="">Границы…</option>
+					<option value="all">Все границы</option>
+					<option value="outer">Внешняя граница</option>
+					<option value="bottom">Снизу</option>
+					<option value="top">Сверху</option>
+					<option value="left">Слева</option>
+					<option value="right">Справа</option>
+					<option value="none">Без границ</option>
+				</select>
+				
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" data-fmt="al:left" title="По левому краю">
+					<i class="fa-solid fa-align-left"></i>
+				</button>
+				<button type="button" class="we-btn" data-fmt="al:center" title="По центру">
+					<i class="fa-solid fa-align-center"></i>
+				</button>
+				<button type="button" class="we-btn" data-fmt="al:right" title="По правому краю">
+					<i class="fa-solid fa-align-right"></i>
+				</button>
+				<button type="button" class="we-btn" data-fmt="va:top" title="Сверху">
+					<i class="fa-light fa-arrow-up-to-line"></i>
+				</button>
+				<button type="button" class="we-btn" data-fmt="va:middle" title="По середине">
+					<i class="fa-solid fa-arrows-up-down"></i>
+				</button>
+				<button type="button" class="we-btn" data-fmt="va:bottom" title="Снизу">
+					<i class="fa-light fa-arrow-down-to-line"></i>
+				</button>
+
+				<button type="button" class="we-btn" data-fmt="wrap" title="Перенос текста">Перенос</button>
+				<button type="button" class="we-btn" id="xeMerge" title="Merge or unmerge cells">
+					<i class="fa-regular fa-table-cells-merge"></i>
+					Объединить
+				</button>
+				
+				<span class="ed-sep"></span>
+				
+				<select class="form-select" id="xeNumFmt" aria-label="Формат числа" title="Формат числа">
+					<option value="General">Общий</option>
+					<option value="0">Число 0</option>
+					<option value="0.00">Число 0,00</option>
+					<option value="#,##0">Тысячи 1 235</option>
+					<option value="#,##0.00">Тысячи 1 234,57</option>
+					<option value="$#,##0.00">Валюта $</option>
+					<option value="0%">Процент 0%</option>
+					<option value="0.00%">Процент 0,00%</option>
+					<option value="m/d/yyyy">Дата м/д/гггг</option>
+					<option value="yyyy-mm-dd">Дата гггг-мм-дд</option>
+					<option value="mmmm d, yyyy">Длинная дата</option>
+					<option value="h:mm AM/PM">Время</option>
+					<option value="0.00E+00">Научный</option>
+					<option value="@">Текст</option>
+					<option value="__custom">Другой…</option>
+				</select>
+
+				<button type="button" class="we-btn" id="xeDecMore" title="Больше знаков после запятой">.00
+					<i class="fa-solid fa-arrow-right me-2"></i>
+				</button>
+				<button type="button" class="we-btn" id="xeDecLess" title="Меньше знаков после запятой">
+					<i class="fa-solid fa-arrow-left me-2"></i> .0
+				</button>
+				<button type="button" class="we-btn" id="xeClearFmt" title="Очистить форматирование">
+					<i class="fa-solid fa-eraser me-2"></i>
+					Сбросить формат</button>
+			</div>
+
+			<div class="we-bar we-format" id="xeStruct">
+				<button type="button" class="we-btn" data-op="rowAbove">
+					<i class="fa-solid fa-table-rows-add-above me-2"></i>
+					Строка выше
+				</button>
+				<button type="button" class="we-btn" data-op="rowBelow">
+					<i class="fa-solid fa-table-rows-add-below me-2"></i>
+					Строка ниже
+				</button>
+				<button type="button" class="we-btn" data-op="colLeft">
+					<i class="fa-solid fa-table-columns-add-before me-2"></i>
+					Столбец слева
+				</button>
+				<button type="button" class="we-btn" data-op="colRight">
+					<i class="fa-solid fa-table-columns-add-after me-2"></i>
+					Столбец справа
+				</button>
+				<button type="button" class="we-btn" data-op="rowDel">
+					<i class="fa-solid fa-trash me-2"></i>
+					Удалить строку
+				</button>
+				<button type="button" class="we-btn" data-op="colDel">
+					<i class="fa-solid fa-trash me-2"></i>
+					Удалить столбец
+				</button>
+
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" data-op="freeze" id="xeFreeze" title="Freeze rows above and columns left of the selected cell">
+					<i class="fa-utility fa-semibold fa-lock me-2"></i>
+					Закрепить области
+				</button>
+
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" data-op="sortAsc" title="Sort A to Z by the column of the selected cell">Sort A
+					<i class="fa-solid fa-arrow-right me-2"></i>
+					Z
+				</button>
+				<button type="button" class="we-btn" data-op="sortDesc" title="Сортировать от Я до А">Sort Z
+					<i class="fa-solid fa-arrow-right me-2"></i>
+					A
+				</button>
+				
+				<label class="xe-check" title="The first row holds headings and stays on top">
+					<input type="checkbox" id="xeHeader" checked> Строка заголовка
+				</label>
+
+				<button type="button" class="we-btn" data-op="filter" id="xeFilter" title="Turn filter arrows on or off">
+					<i class="fa-solid fa-filter"></i>
+					Фильтр
+				</button>
+				
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" data-op="clear" title="Clear the contents of the selected cells">
+					<i class="fa-solid fa-eraser"></i>
+					Очистить содержимое
+				</button>
+			</div>
+
+			<div class="we-bar we-sub is-hidden" id="xeFindBar">
+				<input type="text" class="xe-find" id="xeFindText" placeholder="Найти" aria-label="Найти">
+				<input type="text" class="xe-find" id="xeReplText" placeholder="Заменить на" aria-label="Заменить на">
+
+				<button type="button" class="we-btn" data-find="prev">
+					<i class="fa-solid fa-arrow-up"></i>
+					Назад
+				</button>
+				<button type="button" class="we-btn" data-find="next"> 
+					<i class="fa-solid fa-down-up"></i>
+					Далее
+				</button>
+				<button type="button" class="we-btn" data-find="replace">Заменить</button>
+				<button type="button" class="we-btn" data-find="all">Заменить все</button>
+
+				<label class="xe-check">
+					<input type="checkbox" id="xeFindCase"> Учитывать регистр
+				</label>
+				<label class="xe-check">
+					<input type="checkbox" id="xeFindWhole"> Ячейка целиком
+				</label>
+				<label class="xe-check">
+					<input type="checkbox" id="xeFindFormulas"> Искать в формулах
+				</label>
+
+				<span class="we-field" id="xeFindInfo"></span>
+
+				<button type="button" class="we-btn" data-find="close" aria-label="Закрыть">✕</button>
+			</div>
+
+			<div id="xeErr" class="err"></div>
+
+			<div class="xe-formulabar">
+				<input type="text" class="xe-namebox" id="xeNameBox" value="A1" aria-label="Адрес ячейки" spellcheck="false" autocomplete="off"> <span class="xe-fx">fx</span>
+				<input type="text" class="xe-fxinput" id="xeFxInput" aria-label="Формула или значение" spellcheck="false" autocomplete="off">
+			</div>
+
+			<div class="xe-grid" id="xeGrid" tabindex="0" aria-label="Сетка таблицы">
+				<div class="xe-view" id="xeView"></div>
+				<div class="xe-vbar" id="xeVBar">
+					<div class="xe-vsizer" id="xeVSizer"></div>
+				</div>
+				<div class="xe-hbar" id="xeHBar">
+					<div class="xe-hsizer" id="xeHSizer"></div>
+				</div>
+			</div>
+
+			<div class="xe-bottom">
+				<div class="xe-tabs" id="xeTabs"></div>
+				<div class="xe-stats" id="xeStats"></div>
+			</div>
+
+			<input type="file" id="xeFileInput" accept=".xlsx, .csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv">
+
+			<div class="xe-menu is-hidden" id="xeMenu"></div>
+
+			<h2 class="mt-5">О сервисе</h1>
+			<p>Edit Excel spreadsheets right in your browser, with no software to install. Open an .xlsx file or start a new spreadsheet, then type values and formulas, format cells, add or remove rows and columns, sort, filter, and find and replace. Save your work as an Excel file when you’re done. Everything runs in your browser, so your spreadsheets never leave your device.</p>
+
+			<h2 class="mt-5">Похожие инструменты</h2>
+			<div class="grid-container">
+				<div>
+					<a href="pdf-splitter.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-splitter.png" class="icon">
+								<h6 class="mb-0">Разделение PDF</h6>
+								<p class="mb-0">Split a PDF into pages or files</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-editor.png" class="icon">
+								<h6 class="mb-0">Редактор PDF</h6>
+								<p class="mb-0">Add / remove text and images</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-compress.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-compress.png" class="icon">
+								<h6 class="mb-0">Сжатие PDF</h6>
+								<p class="mb-0">Уменьшение размера PDF-файла</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Инструменты по типу</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Создание</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Редакторы</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Конвертеры</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Форматирование кода</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Минификаторы</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Инструменты по категориям</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Инструменты для изображений</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="document-tools.html">Инструменты для документов</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Видеоинструменты</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Генераторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Инструменты для разработчиков</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Инструменты по типу</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Создание</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Редакторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Конвертеры</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Форматирование кода</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Минификаторы</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Полезные ссылки</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Политика конфиденциальности</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Условия использования</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Карта сайта</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/vendors/jszip/jszip.min.js"></script>
+	<script src="../assets/js/google-fonts-list.js"></script>
+	<script src="../assets/js/font-picker.js"></script>
+	<script src="../assets/vendors/xlsx-engine/xlsx-engine.js"></script>
+	<script src="../assets/js/excel-editor.js"></script>	
+	<script src="../assets/js/script.js"></script>
+</body>
+
+</html>

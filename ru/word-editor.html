@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — Word Editior</title>
+    <link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/ru/word-editor.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/word-editor.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/word-editor.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/word-editor.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/word-editor.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/word-editor.html">
+	<!-- i18n:end -->
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html" role="button">
+									Изображения
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Инструменты для документов
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Видео
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Текст
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Генераторы
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Разработчикам
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../word-editor.html">EN</option><option value="word-editor.html" selected>RU</option><option value="../zh/word-editor.html">ZH</option><option value="../fr/word-editor.html">FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Найти инструмент" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="навигационная цепочка">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="document-tools.html">Инструменты для документов</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="editior-tools.html">Редакторы</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Word Editior</li>
+				</ol>
+			</nav>
+
+			<h2>Word Editior</h1>
+			<p>Edit Word documents online, no software needed</p>
+
+			<div class="we-bar">
+				<button type="button" class="btn btn-secondary-outlined" id="weOpenBtn">
+					<i class="fa-regular fa-file-word me-2"></i>
+					Открыть
+				</button>
+				<button type="button" class="btn btn-primary-outlined" id="weNewBtn">
+					<i class="fa-regular fa-file me-2"></i>
+					Создать
+				</button>
+
+				<input type="text" class="we-name" id="weName" value="document" aria-label="Имя файла" maxlength="80">
+
+				<select class="form-select" id="wePageSize" aria-label="Page size">
+					<option value="letter">Letter</option>
+					<option value="a4">A4</option>
+				</select>
+
+				<div class="we-bar-right"> 
+					<span class="we-status" id="weStatus">New document</span>
+					<button type="button" class="btn btn-primary" id="weSaveBtn">
+						<i class="fa-solid fa-floppy-disk me-2"></i>
+						Сохранить
+					</button>
+				</div>
+			</div>
+
+			<div class="we-bar we-format" id="weFormat">
+				<button type="button" class="we-btn" data-cmd="undo" title="Отменить (Ctrl+Z)">
+					<i class="fa-solid fa-arrow-rotate-left"></i>
+				</button>
+				<button type="button" class="we-btn" data-cmd="redo" title="Повторить (Ctrl+Y)">
+					<i class="fa-solid fa-arrow-rotate-right"></i>
+				</button>
+
+				<span class="ed-sep"></span>
+
+				<select class="form-select" id="weBlock" aria-label="Paragraph style">
+					<option value="p">Обычное</option>
+					<option value="h1">Heading 1</option>
+					<option value="h2">Heading 2</option>
+					<option value="h3">Heading 3</option>
+					<option value="h4">Heading 4</option>
+					<option value="h5">Heading 5</option>
+					<option value="h6">Heading 6</option>
+				</select>
+
+				<button type="button" class="form-select" id="weFontBtn" aria-haspopup="listbox" aria-expanded="false" title="Шрифт">
+					<span class="we-fontbtn-name" id="weFontCurrent">Calibri</span>
+				</button>
+
+				<select class="form-select" id="weSize" aria-label="Размер шрифта">
+					<option>8</option>
+					<option>9</option>
+					<option>10</option>
+					<option>10.5</option>
+					<option selected>11</option>
+					<option>12</option>
+					<option>14</option>
+					<option>16</option>
+					<option>18</option>
+					<option>20</option>
+					<option>24</option>
+					<option>28</option>
+					<option>36</option>
+					<option>48</option>
+					<option>72</option>
+				</select>
+
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn we-b" data-cmd="bold" title="Жирный (Ctrl+B)">
+					<i class="fa-solid fa-bold"></i>
+				</button>
+				<button type="button" class="we-btn we-i" data-cmd="italic" title="Курсив (Ctrl+I)">
+					<i class="fa-solid fa-italic"></i>
+				</button>
+				<button type="button" class="we-btn we-u" data-cmd="underline" title="Подчёркнутый (Ctrl+U)">
+					<i class="fa-utility fa-semibold fa-underline"></i>
+				</button>
+				<button type="button" class="we-btn we-s" data-cmd="strikeThrough" title="Зачёркнутый">
+					<i class="fa-solid fa-strikethrough"></i>
+				</button>
+
+				<label class="we-color" title="Цвет текста"><span class="we-color-a">
+					<i class="fa-solid fa-text"></i>
+				</span>
+					<input type="color" id="weColor" value="#000000">
+				</label>
+
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" data-cmd="justifyLeft" title="По левому краю">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<path d="M2 2h12" />
+						<path d="M2 6h8" />
+						<path d="M2 10h12" />
+						<path d="M2 14h6" />
+					</svg>
+				</button>
+
+				<button type="button" class="we-btn" data-cmd="justifyCenter" title="По центру">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<path d="M2 2h12" />
+						<path d="M4 6h8" />
+						<path d="M2 10h12" />
+						<path d="M5 14h6" />
+					</svg>
+				</button>
+
+				<button type="button" class="we-btn" data-cmd="justifyRight" title="По правому краю">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<path d="M2 2h12" />
+						<path d="M6 6h8" />
+						<path d="M2 10h12" />
+						<path d="M8 14h6" />
+					</svg>
+				</button>
+
+				<button type="button" class="we-btn" data-cmd="justifyFull" title="Justify">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+						<path d="M2 2h12" />
+						<path d="M2 6h12" />
+						<path d="M2 10h12" />
+						<path d="M2 14h12" />
+					</svg>
+				</button>
+				
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" data-cmd="insertUnorderedList" title="Bulleted list">
+					<i class="fa-solid fa-list"></i>
+				</button>
+				<button type="button" class="we-btn" data-cmd="insertOrderedList" title="Numbered list">
+					<i class="fa-solid fa-list-ol"></i>
+				</button>
+				<button type="button" class="we-btn" data-cmd="outdent" title="Decrease indent">
+					<i class="fa-solid fa-outdent"></i>
+				</button>
+				<button type="button" class="we-btn" data-cmd="indent" title="Increase indent">
+					<i class="fa-solid fa-indent"></i>
+				</button>
+				
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" id="weLinkBtn" title="Add link">
+					<i class="fa-solid fa-text me-2"></i>
+					Link
+				
+				</button>
+				<button type="button" class="we-btn" id="weImgBtn" title="Insert picture">
+					<i class="fa-regular fa-image me-2"></i>
+					Picture
+				</button>
+				<button type="button" class="we-btn" id="weTableBtn" title="Insert table">
+					<i class="fa-solid fa-table me-2"></i>
+					Table
+				</button>
+				<button type="button" class="we-btn" data-cmd="removeFormat" title="Очистить форматирование">
+					<i class="fa-solid fa-eraser me-2"></i>
+					Очистить
+				</button>
+				
+				<span class="ed-sep"></span>
+
+				<button type="button" class="we-btn" id="weFindBtn" title="Find and replace (Ctrl+F)">
+					<i class="fa-solid fa-magnifying-glass me-2"></i>
+					Найти
+				</button>
+			</div>
+
+			<div class="we-fontpop is-hidden" id="weFontPop">
+				<input type="search" id="weFontSearch" class="ed-select" placeholder="Поиск шрифтов…" autocomplete="off" spellcheck="false">
+
+				<div class="ed-chips" id="weFontCats">
+					<button type="button" class="ed-chip is-active" data-cat="all">Все</button>
+					<button type="button" class="ed-chip" data-cat="system">Word fonts</button>
+					<button type="button" class="ed-chip" data-cat="s">Без засечек</button>
+					<button type="button" class="ed-chip" data-cat="f">С засечками</button>
+					<button type="button" class="ed-chip" data-cat="d">Декоративные</button>
+					<button type="button" class="ed-chip" data-cat="h">Рукописные</button>
+					<button type="button" class="ed-chip" data-cat="m">Моноширинные</button>
+				</div>
+				<div class="ed-fontlist" id="weFontList" role="listbox"></div>
+				<!-- <div class="ed-fontcount" id="weFontCount"></div>
+				<p class="ed-hint">Every Google Font is available here (a font downloads only when you pick it). A saved .docx stores the font name, so Word shows it only if that font is installed on the computer that opens the file.</p> -->
+			</div>
+
+			<div class="we-bar we-sub is-hidden" id="weTablePop"> <span class="ed-hint">New table</span>
+				<label class="we-field">Rows
+					<input type="number" class="ed-number we-num" id="weRows" value="3" min="1" max="30">
+				</label>
+
+				<label class="we-field">Columns
+					<input type="number" class="ed-number we-num" id="weCols" value="3" min="1" max="12">
+				</label>
+
+				<button type="button" class="btn btn-primary btn-sm" id="weTableInsert">Insert table</button>
+
+				<button type="button" class="btn btn-secondary btn-sm" id="weTableCancel">Отмена</button>
+			</div>
+
+			<div class="we-bar we-sub is-hidden" id="weFindBar">
+				<input type="text" class="ed-select we-find" id="weFindText" placeholder="Найти" aria-label="Найти">
+
+				<input type="text" class="ed-select we-find" id="weReplaceText" placeholder="Заменить на" aria-label="Заменить на">
+
+				<label class="we-check">
+					<input type="checkbox" id="weCase"> Учитывать регистр
+				</label>
+
+				<button type="button" class="btn btn-primary-outlined btn-sm" id="weFindNext">Find next</button>
+				<button type="button" class="btn btn-secondary-outlined btn-sm" id="weReplaceOne">Заменить</button>
+				<button type="button" class="btn btn-primary-outlined btn-sm" id="weReplaceAll">Заменить все</button> <span class="ed-hint" id="weFindMsg"></span>
+				<button type="button" class="btn btn-secondary-outlined btn-sm we-bar-right" id="weFindClose">Закрыть</button>
+			</div>
+
+			<div class="we-bar we-sub is-hidden" id="weTableTools"> <span class="ed-hint">Table</span>
+				<button type="button" class="btn btn-primary-outlined btn-sm" data-tbl="rowAbove">Строка выше</button>
+				<button type="button" class="btn btn-secondary-outlined btn-sm" data-tbl="rowBelow">Строка ниже</button>
+				<button type="button" class="btn btn-primary-outlined btn-sm" data-tbl="colLeft">Столбец слева</button>
+				<button type="button" class="btn btn-secondary-outlined btn-sm" data-tbl="colRight">Столбец справа</button>
+				<button type="button" class="btn btn-primary-outlined btn-sm" data-tbl="delRow">Удалить строку</button>
+				<button type="button" class="btn btn-secondary-outlined btn-sm" data-tbl="delCol">Удалить столбец</button>
+				<button type="button" class="btn btn-primary-outlined btn-sm" data-tbl="delTable">Delete table</button>
+			</div>
+
+			<div class="we-bar we-sub is-hidden" id="weImageTools"> <span class="ed-hint">Picture</span>
+				<label class="we-field">Width (px)
+					<input type="number" class="ed-number we-num" id="weImgWidth" min="20" max="2000">
+				</label>
+
+				<button type="button" class="btn btn-secondary-outlined btn-sm" id="weImgRemove">Remove picture</button>
+			</div>
+
+			<div id="weErr" class="err"></div>
+
+			<div class="we-desk" id="weDesk">
+				<div class="we-paper is-letter" id="weDoc" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Документы">
+					<p>
+						<br>
+					</p>
+				</div>
+			</div>
+			<div class="we-count" id="weCount">0 words</div>
+
+			<input type="file" id="weFileInput" accept=".docx, application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+
+			<input type="file" id="weImgInput" accept="image/*">
+
+			<h2 class="mt-5">О сервисе</h1>
+			<p>Write, format and save documents right in your browser. Use headings, bold, italics, lists, tables, images and links to build anything from a quick note to a full report. Open a Word (.docx) file to keep editing it, then save your work. Everything runs in your browser, so your documents never leave your device.</p>
+
+			<h2 class="mt-5">Похожие инструменты</h2>
+			<div class="grid-container">
+				<div>
+					<a href="pdf-splitter.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-splitter.png" class="icon">
+								<h6 class="mb-0">Разделение PDF</h6>
+								<p class="mb-0">Split a PDF into pages or files</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-editor.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-editor.png" class="icon">
+								<h6 class="mb-0">Редактор PDF</h6>
+								<p class="mb-0">Add / remove text and images</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="pdf-compress.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/pdf-compress.png" class="icon">
+								<h6 class="mb-0">Сжатие PDF</h6>
+								<p class="mb-0">Уменьшение размера PDF-файла</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Инструменты по типу</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Создание</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Редакторы</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Конвертеры</h6>
+								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Форматирование кода</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Минификаторы</h6>
+								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Инструменты по категориям</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="image-tools.html">Инструменты для изображений</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="document-tools.html">Инструменты для документов</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="video-tools.html">Видеоинструменты</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Генераторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Инструменты для разработчиков</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Инструменты по типу</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Создание</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="editor-tools.html">Редакторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="converter-tools.html">Конвертеры</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Форматирование кода</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minifier-tools.html">Минификаторы</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Полезные ссылки</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Политика конфиденциальности</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Условия использования</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Карта сайта</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/vendors/jszip/jszip.min.js"></script>
+	<script src="../assets/vendors/mammoth/mammoth.browser.min.js"></script>
+	<script src="../assets/js/google-fonts-list.js"></script>
+	<script src="../assets/js/word-editor.js"></script>
+	<script src="../assets/js/script.js"></script>
+</body>
+
+</html>

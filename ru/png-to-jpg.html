@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matte — JPG в PNG</title>
+    <link rel="icon" href="../assets/images/logo/favicon.png">
+    <link href="../assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="../assets/vendors/fontawesome/css/all.css" rel="stylesheet">
+    <link href="../assets/css/fraunces.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+	<link href="../assets/css/dark-mode.css" rel="stylesheet">
+	<link href="../assets/css/responsive.css" rel="stylesheet">
+	<!-- i18n:start -->
+	<link rel="canonical" href="https://atif-hanif.github.io/matte/ru/png-to-jpg.html">
+	<link rel="alternate" hreflang="en" href="https://atif-hanif.github.io/matte/png-to-jpg.html">
+	<link rel="alternate" hreflang="ru" href="https://atif-hanif.github.io/matte/ru/png-to-jpg.html">
+	<link rel="alternate" hreflang="zh" href="https://atif-hanif.github.io/matte/zh/png-to-jpg.html">
+	<link rel="alternate" hreflang="fr" href="https://atif-hanif.github.io/matte/fr/png-to-jpg.html">
+	<link rel="alternate" hreflang="x-default" href="https://atif-hanif.github.io/matte/png-to-jpg.html">
+	<!-- i18n:end -->
+</head>   
+
+<body>
+	<header>
+		<nav class="navbar navbar-expand-xl py-3">
+			<div class="container align-items-center gap-3">
+				<a class="navbar-brand" href="index.html">
+					<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+				</a>
+				<div class="offcanvas offcanvas-end offcanvas-xl" id="demo">
+					<div class="offcanvas-header">
+						<a class="navbar-brand" href="index.html">
+							<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="header-logo">
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+					<div class="offcanvas-body justify-content-start">
+						<ul class="navbar-nav">
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html" role="button">
+									Изображения
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="document-tools.html" role="button">
+									Документы
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="video-tools.html" role="button">
+									Видео
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="text-tools.html" role="button">
+									Текст
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="generate-tools.html" role="button">
+									Генераторы
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="developer-tools.html" role="button">
+									Разработчикам
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="d-flex align-items-center gap-2">
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="../png-to-jpg.html">EN</option><option value="png-to-jpg.html" selected>RU</option><option value="../zh/png-to-jpg.html">ZH</option><option value="../fr/png-to-jpg.html">FR</option></select>
+					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+					<div class="input-group d-none d-xl-flex">
+						<input type="text" class="form-control" placeholder="Найти инструмент" aria-describedby="button-addon2">
+						<button class="btn btn-secondary" type="button" id="button-addon2"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+					</div>
+					<div>
+						<input type="checkbox" class="checkbox" id="checkbox">
+						<label for="checkbox" class="checkbox-label">
+							<i class="fa-solid fa-moon"></i>
+							<i class="fa-solid fa-sun-bright"></i>
+							<span class="ball"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<div class="container">
+			<nav aria-label="навигационная цепочка">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="index.html">
+							<i class="fa-regular fa-house"></i>
+						</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="image-tools.html">Инструменты для изображений</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="converter-tools.html">Конвертеры</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">PNG в JPG</li>
+				</ol>
+			</nav>
+
+			<h2>PNG в JPG</h1>
+			<p>Shrink PNG files into compact JPGs</p>
+
+			<div id="pjStage" class="stage">
+				<div id="pjDropMsg" class="drop-msg">
+					<div class="icons">
+						<i class="fa-utility fa-semibold fa-cloud-arrow-up"></i>
+					</div>
+					<div class="big">Drop PNG images here</div>
+					<div class="small">or <b>click to browse</b> — select as many as you like</div>
+				</div>
+			</div>
+
+			<div class="settings-bar show" id="pjSettings">
+				<div class="settings-group">
+					<label for="pjQuality">Качество</label>
+					<input type="range" id="pjQuality" class="pj-range" min="10" max="100" step="1" value="90">
+					<output id="pjQualityVal" class="pj-val">90%</output>
+				</div>
+				<div class="settings-group">
+					<label for="pjBg">Fill transparent areas with</label>
+					<input type="color" id="pjBg" class="color-input" value="#ffffff">
+					<button type="button" class="pj-chip" id="pjBgWhite">White</button>
+					<button type="button" class="pj-chip" id="pjBgBlack">Black</button>
+				</div>
+				<span class="pj-hint">JPG can't be transparent. Changing these re-converts your images.</span>
+			</div>
+
+			<div id="pjErr" class="err"></div>
+
+			<div id="pjToolbar" class="toolbar">
+				<div class="toolbar-status" id="pjToolbarStatus">Готово</div>
+				<div class="toolbar-actions">
+					<button type="button" class="btn btn-secondary" id="pjClearBtn">
+						<i class="fa-solid fa-xmark me-2"></i>
+						Очистить всё
+					</button>
+					<button type="button" class="btn btn-primary" id="pjDownloadAllBtn" disabled>
+						<i class="fa-solid fa-download me-2"></i>
+						Скачать всё (.zip)
+					</button>
+				</div>
+			</div>
+
+			<div id="pjGrid" class="grid"></div>
+			
+			<input type="file" id="pjFileInput" accept="image/png, .png" multiple>
+
+			<h2 class="mt-5">О сервисе</h1>
+			<p>Convert your PNG images to JPG in seconds. Drop in as many files as you like, choose the quality, and decide what colour should replace any transparent areas, then download each result individually or all together as a ZIP. JPG files are smaller and work almost everywhere, so they are easy to share, email and upload. Everything runs in your browser, so your images never leave your device.</p>
+
+			<h2 class="mt-5">Похожие инструменты</h2>
+			<div class="grid-container">
+				<div>
+					<a href="png-to-jpg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/png.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/jpg.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG в JPG</h6>
+								<p class="mb-0">Shrink PNG files into compact JPGs</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-webp.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/png.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/webp.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG в WebP</h6>
+								<p class="mb-0">Keep transparency at lighter weight</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webp-to-jpg.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webp.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/jpg.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebP в JPG</h6>
+								<p class="mb-0">Make JPGs smaller for faster pages</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="webp-to-png.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="../assets/images/icons/webp.png" class="icon">
+									<img src="../assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="../assets/images/icons/png.png" class="icon">
+								</div>
+								<h6 class="mb-0">WebP в PNG</h6>
+								<p class="mb-0">Convert and keep transparency</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h2 class="mt-5">Инструменты по типу</h2>
+			<div class="grid-container">
+				<div>
+					<a href="creator-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/creator-tools.png" class="icon">
+								<h6 class="mb-0">Создание</h6>
+								<p class="mb-0">Create images and documents</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="editor-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/editor-tools.png" class="icon">
+								<h6 class="mb-0">Редакторы</h6>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="converter-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/converter-tools.png" class="icon">
+								<h6 class="mb-0">Конвертеры</h6>
+								<p class="mb-0">Convert images, videos, and documents between formats</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="beautifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/beautify-tools.png" class="icon">
+								<h6 class="mb-0">Форматирование кода</h6>
+								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="minifier-tools.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="../assets/images/icons/minify-tools.png" class="icon">
+								<h6 class="mb-0">Минификаторы</h6>
+								<p class="mb-0">Remove extra spaces from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<span class="text-end d-block">Открыть <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<a id="back-to-top"></a>
+
+	<footer class="border-top border-1">
+		<div class="container py-5">
+			<div class="row">
+				<div class="col-md-6 col-lg-3">
+					<a class="navbar-brand" href="index.html">
+						<img src="../assets/images/logo/matte-tools-logo.png" alt="логотип" class="footer-logo">
+					</a>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-md-0">
+					<h6>Инструменты по категориям</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link active" href="image-tools.html">Инструменты для изображений</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="document-tools.html">Инструменты для документов</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="../video-tools">Видеоинструменты</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="text-tools.html">Текстовые инструменты</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="generator-tools.html">Генераторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="developer-tools.html">Инструменты для разработчиков</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Инструменты по категориям</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="creator-tools.html">Создание</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="editor-tools.html">Редакторы</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="converter-tools.html">Конвертеры</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="beautifier-tools.html">Форматирование кода</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="minify-tools.html">Minify Tools</a>
+						</li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-lg-3 mt-4 mt-lg-0">
+					<h6>Полезные ссылки</h5>
+					<ul class="nav flex-column">
+						<li class="nav-item">
+							<a class="nav-link" href="#">Политика конфиденциальности</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#">Условия использования</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="sitemap.html">Карта сайта</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom-footer">
+			<div class="container border-top border-1 py-3 d-flex justify-content-between align-items-center">
+				<p class="mb-0 text-center">&copy; 2026 Matte Tools. All Rights Reserved.</p>
+				<ul class="nav social-media">
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-facebook"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/vendors/jquery/jquery.js"></script>
+	<script src="../assets/vendors/bootstrap/js/bootstrap.bundle.js"></script>
+	<script src="../assets/js/script.js"></script>
+	<script type="module" src="../assets/js/png-to-jpg.js"> </script>
+</body>
+
+</html>
