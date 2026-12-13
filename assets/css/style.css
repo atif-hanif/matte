@@ -447,9 +447,11 @@ main {
 	border: none;
 	cursor: pointer;
 	color: var(--primary);
-	font-size: 16px;
-	/* padding: 2px 4px; */
+	font-size: 18px;
 	flex-shrink: 0;
+	/* background-color: var(--primary);
+	border-radius: 5px;
+	padding: 2px 8px; */
 }
 
 .card-dl:disabled {

@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Image Color Picker – Get HEX, RGB & HSL from Photo | Matte</title>
-	<meta name="description" content="Pick colors from any image and extract its palette in HEX, RGB, HSL, HWB and CMYK. Use the eyedropper, copy values or export CSV. Free and private.">
-	<meta name="keywords" content="color picker, image color picker, color picker from image, pick color from image, get color from image, eyedropper online, HEX color picker, RGB color picker, extract colors from image, color palette from image, palette generator from photo, dominant colors, image to HEX, HEX code from image, HSL color, CMYK color from image, color extractor">
+	<meta name="description" content="Pick colors from any image and extract its palette in HEX, RGB, HSL, HWB and CMYK. Use the eyedropper, copy values or export CSV. Free, no sign-up and private.">
+	<meta name="keywords" content="color picker, image color picker, color picker from image, pick color from image, get color from image, eyedropper online, HEX color picker, extract colors from image, color palette from image, dominant colors, image to HEX, color extractor">
 	<meta property="og:title" content="Free Image Color Picker & Palette Extractor | Matte">
 	<meta property="og:description" content="Find every color in your images as HEX, RGB, HSL, HWB and CMYK. Pick exact colors with the eyedropper, copy with one click or export to CSV, right in your browser.">
     <link rel="icon" href="assets/images/logo/favicon.png">
@@ -40,43 +40,53 @@
 						</a>
 						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
 					</div>
-					<div class="offcanvas-body justify-content-start">
+					<div class="offcanvas-body justify-content-center">
 						<ul class="navbar-nav">
 							<li class="nav-item">
-								<a class="nav-link active" href="image-tools.html" role="button">
+								<a class="nav-link" href="index.html" role="button">
+									Home
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html">
 									Image
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="document-tools.html" role="button">
+								<a class="nav-link" href="document-tools.html">
 									Document
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="video-tools.html" role="button">
+								<a class="nav-link" href="video-tools.html">
 									Video
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="text-tools.html" role="button">
+								<a class="nav-link" href="text-tools.html">
 									Text
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="generate-tools.html" role="button">
-									Generate
+								<a class="nav-link" href="generator-tools.html">
+									Generator
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="developer-tools.html" role="button">
+								<a class="nav-link" href="developer-tools.html">
 									Developer
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="blogs.html" role="button">
+									Blogs
 								</a>
 							</li>
 						</ul>
 					</div>
 				</div>
 				<div class="d-flex align-items-center gap-2">
-					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="color-picker.html" selected>EN</option><option value="ru/color-picker.html">RU</option><option value="zh/color-picker.html">ZH</option><option value="fr/color-picker.html">FR</option></select>
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="index.html" selected>EN</option><option value="ru/index.html">RU</option><option value="zh/index.html">ZH</option><option value="fr/index.html">FR</option></select>
 					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
 						<i class="fa-solid fa-bars"></i>
 					</button>
@@ -96,6 +106,13 @@
 			</div>
 		</nav>
 	</header>
+
+	<div class="container mt-3 d-xl-none">
+		<form class="input-group " action="search.html" method="get" role="search">
+			<input type="search" name="q" id="search-mobile" class="form-control" placeholder="Find any tool" aria-label="Find any tool" autocomplete="off">
+			<button class="btn btn-secondary" type="submit" aria-label="Search"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+		</form>
+	</div>
 
 	<main>
 		<div class="container">
@@ -224,101 +241,100 @@
 
 			<h2 class="mt-5">How to Use</h2>
 			<ol>
-				<li><strong>Add your images.</strong> Drag and drop images into the box above, or click it to browse. You can add as many as you like, and click <strong>Add more</strong> to bring in others later.</li>
-				<li><strong>Choose how many colours.</strong> Under <strong>Colors per image</strong>, pick 5, 8, 10, 12, 16 or 20. Each image's main colours appear with the share of the image they cover.</li>
-				<li><strong>Pick exact colours.</strong> Click an image to see only its colours, then click anywhere on the picture to add that exact colour.</li>
-				<li><strong>Copy what you need.</strong> Click any value in the <strong>All colors</strong> table (HEX, RGB, RGBA, HSL, HSLA, HWB or CMYK) to copy it.</li>
-				<li><strong>Export the palette.</strong> Click <strong>Copy HEX list</strong> to copy every colour at once, or <strong>CSV</strong> to download the full palette as a spreadsheet file.</li>
-				<li><strong>Start over.</strong> Click <strong>Clear all</strong> to remove everything and start fresh.</li>
+				<li><b>Add your images:</b> Drag and drop images into the box above, or click it to browse. You can add as many as you like, and click <b>Add more</b> to bring in others later.</li>
+				<li><b>Choose how many colours:</b> Under <b>Colors per image</b>, pick 5, 8, 10, 12, 16 or 20. Each image's main colours appear with the share of the image they cover.</li>
+				<li><b>Pick exact colours:</b> Click an image to see only its colours, then click anywhere on the picture to add that exact colour.</li>
+				<li><b>Copy what you need:</b> Click any value in the <b>All colors</b> table (HEX, RGB, RGBA, HSL, HSLA, HWB or CMYK) to copy it.</li>
+				<li><b>Export the palette:</b> Click <b>Copy HEX list</b> to copy every colour at once, or <b>CSV</b> to download the full palette as a spreadsheet file.</li>
+				<li><b>Start over:</b> Click <b>Clear all</b> to remove everything and start fresh.</li>
 			</ol>
 
 			<h2 class="mt-5">Frequently Asked Questions</h2>
 			<div class="accordion" id="faqAccordion">
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading1">
-						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte Color Picker free? </button>
+					<h3 class="accordion-header" id="faq-heading-1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-1" aria-expanded="true" aria-controls="faq-collapse-1"> Is the Matte Color Picker free? </button>
 					</h3>
-					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. The color picker is completely free to use, with no sign-up and no account required. </div>
+					<div id="faq-collapse-1" class="accordion-collapse collapse show" aria-labelledby="faq-heading-1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. It is free to use, with no sign-up and no account required. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading2">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my images uploaded to a server? </button>
+					<h3 class="accordion-header" id="faq-heading-2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-2" aria-expanded="false" aria-controls="faq-collapse-2"> Are my images uploaded to a server? </button>
 					</h3>
-					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+					<div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2" data-bs-parent="#faqAccordion">
 						<div class="accordion-body"> No. Everything runs in your browser, so your images never leave your device. Nothing is uploaded, stored or shared. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading3">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I get the color code from an image? </button>
+					<h3 class="accordion-header" id="faq-heading-3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-3" aria-expanded="false" aria-controls="faq-collapse-3"> How do I get the color code from an image? </button>
 					</h3>
-					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Drop your image onto the page or click to browse. The tool finds the main olors automatically and lists each one with its HEX, RGB, RGBA, HSL, HSLA, HWB and CMYK values. <strong>Click any value to copy it.</strong>
-						</div>
+					<div id="faq-collapse-3" class="accordion-collapse collapse" aria-labelledby="faq-heading-3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Drop your image onto the page or click to browse. The tool finds the main colors and lists each with its HEX, RGB, RGBA, HSL, HSLA, HWB and CMYK values. Click any value to copy it. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading4">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> How do I pick an exact color from a specific spot? </button>
+					<h3 class="accordion-header" id="faq-heading-4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-4" aria-expanded="false" aria-controls="faq-collapse-4"> How do I pick an exact color from a specific spot? </button>
 					</h3>
-					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Use the <strong>eyedropper</strong> and click any point in your picture. The exact color at that spot is added to the color table. </div>
+					<div id="faq-collapse-4" class="accordion-collapse collapse" aria-labelledby="faq-heading-4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Use the eyedropper and click any point in your picture. The exact color at that spot is added to the color table. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading5">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> Which color formats are supported? </button>
+					<h3 class="accordion-header" id="faq-heading-5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-5" aria-expanded="false" aria-controls="faq-collapse-5"> How many colors can I extract from one image? </button>
 					</h3>
-					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Every color is shown in <strong>HEX, RGB, RGBA, HSL, HSLA, HWB and CMYK</strong>, so you can use it in CSS, design apps or print work. </div>
+					<div id="faq-collapse-5" class="accordion-collapse collapse" aria-labelledby="faq-heading-5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Use the Colors per image setting to extract 5, 8, 10, 12, 16 or 20 dominant colors. Each shows its share of the image. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading6">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> How many colors can I extract from one image? </button>
+					<h3 class="accordion-header" id="faq-heading-6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-6" aria-expanded="false" aria-controls="faq-collapse-6"> How do I save or export the palette? </button>
 					</h3>
-					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6"
-						data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Use the <strong>Colors per image</strong> setting to extract 5, 8, 10, 12, 16 or 20 dominant colors. Each color shows its share of the image, so you can see which colors stand out most. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading7">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> Can I extract colors from multiple images at once? </button>
-					</h3>
-					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. Add several images and their colors are combined into one table. Click an image to show only its colors, use <strong>Add more</strong> to include new images, or <strong>Clear all</strong> to start over. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading8">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> How do I save or export the color palette? </button>
-					</h3>
-					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Click <strong>Copy HEX list</strong> to copy all HEX codes at once, or download the full palette with every format as a <strong>CSV</strong> file that opens in Excel or Google Sheets. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading9">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> What can I use an image color picker for? </button>
-					</h3>
-					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> It is useful for matching brand colors from a logo, building website or app color schemes from a photo, creating design palettes, and finding exact codes for CSS, Canva, Figma or Photoshop. Want to change a photo's background to a matching color? Try our <a href="change-background.html">Change Background</a> tool. </div>
+					<div id="faq-collapse-6" class="accordion-collapse collapse" aria-labelledby="faq-heading-6" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Click Copy HEX list to copy all HEX codes at once, or download the full palette with every format as a CSV file. </div>
 					</div>
 				</div>
 			</div>
+
 			
 			<h2 class="mt-5">Related Tools</h2>
 			<div class="grid-container">
 				<div>
-					<a href="image-editor.html">
+					<a href="background-remover.html">
 						<div class="card card-style">
 							<div class="card-body">
-								<img src="assets/images/icons/image-editor.png" class="icon">
-								<h6 class="mb-0">Image Editor</h6>
-								<p class="mb-0">Add &amp; remove text and image</p>
+								<img src="assets/images/icons/background-remover.png" class="icon">
+								<h6 class="mb-0">Background Remover</h6>
+								<p class="mb-0">Remove the background from any photo in seconds and get a clean, transparent PNG.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="change-background.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/change-background.png" class="icon">
+								<h6 class="mb-0">Change Background</h6>
+								<p class="mb-0">Replace a photo's backdrop with a solid color, a gradient or your own image.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="resize-and-upscale.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<img src="assets/images/icons/resize-upscale.png" class="icon">
+								<h6 class="mb-0">Resize &amp; Upscale</h6>
+								<p class="mb-0">Change an image's size in pixels or by percentage, or make it larger without it looking pixelated.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -330,19 +346,7 @@
 							<div class="card-body">
 								<img src="assets/images/icons/image-compress.png" class="icon">
 								<h6 class="mb-0">Image Compress</h6>
-								<p class="mb-0">Reduce image file size</p>
-								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
-							</div>
-						</div>
-					</a>
-				</div>
-				<div>
-					<a href="background-remover.html">
-						<div class="card card-style">
-							<div class="card-body">
-								<img src="assets/images/icons/background-remover.png" class="icon">
-								<h6 class="mb-0">Background Remover</h6>
-								<p class="mb-0">Remove backgrounds instantly</p>
+								<p class="mb-0">Make JPG, PNG and WebP files much smaller while they still look sharp.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -357,7 +361,7 @@
 							<div class="card-body">
 								<img src="assets/images/icons/creator-tools.png" class="icon">
 								<h6 class="mb-0">Creator Tools</h6>
-								<p class="mb-0">Create images and documents</p>
+								<p class="mb-0">Start a new PDF or image from a blank canvas. Add text, shapes, pictures and more.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -369,7 +373,7 @@
 							<div class="card-body">
 								<img src="assets/images/icons/editor-tools.png" class="icon">
 								<h6 class="mb-0">Editor Tools</h6>
-								<p class="mb-0">Edit images, PDFs, and Word, Excel, and PowerPoint files in your browser</p>
+								<p class="mb-0">Edit images, PDFs, and Word, Excel and PowerPoint files right in your browser, with nothing to install.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -381,7 +385,7 @@
 							<div class="card-body">
 								<img src="assets/images/icons/converter-tools.png" class="icon">
 								<h6 class="mb-0">Converter Tools</h6>
-								<p class="mb-0">Convert images, videos, and documents between popular formats</p>
+								<p class="mb-0">Convert images, videos and documents between popular formats.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -393,7 +397,7 @@
 							<div class="card-body">
 								<img src="assets/images/icons/beautify-tools.png" class="icon">
 								<h6 class="mb-0">Beautifier Tools</h6>
-								<p class="mb-0">Clean up and indent HTML, CSS, JS, PHP, JSON, and XML code</p>
+								<p class="mb-0">Turn messy HTML, CSS, JS, PHP, JSON and XML into clean, indented, easy-to-read code.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -405,7 +409,7 @@
 							<div class="card-body">
 								<img src="assets/images/icons/minify-tools.png" class="icon">
 								<h6 class="mb-0">Minifier Tools</h6>
-								<p class="mb-0">Remove extra spaces and comments from HTML, CSS, JS, PHP, JSON, and XML</p>
+								<p class="mb-0">Make HTML, CSS, JS, PHP, JSON and XML smaller by removing extra spaces, line breaks and comments.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>

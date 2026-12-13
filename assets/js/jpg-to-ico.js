@@ -16,6 +16,7 @@
 	const errBox = $('jpErr');
 	const sizeInputs = Array.from(document.querySelectorAll('input[name="jpSize"]'));
 	const fitSelect = $('jpFit');
+	const modeSelect = $('jpMode');
 
 	let items = [];
 	let idCounter = 0;
@@ -35,8 +36,30 @@
 		return (n / 1024 / 1024).toFixed(2) + ' MB';
 	}
 
-	function icoName(name) {
-		return (name.replace(/\.[^/.]+$/, '') || 'icon') + '.ico';
+	function icoName(name, size) {
+		return (name.replace(/\.[^/.]+$/, '') || 'icon') + (size ? '-' + size + 'x' + size : '') + '.ico';
+	}
+
+	function totalBytes(outputs) {
+		return outputs.reduce((sum, o) => sum + o.blob.size, 0);
+	}
+
+	// One file downloads directly. Several files (one per size) come together in a zip.
+	async function downloadItem(item) {
+		if (!item.outputs || !item.outputs.length) return;
+		if (item.outputs.length === 1) {
+			triggerDownload(item.outputs[0].blob, item.outputs[0].name);
+			return;
+		}
+		try {
+			const zip = new JSZip();
+			item.outputs.forEach((o) => zip.file(o.name, o.blob));
+			const content = await zip.generateAsync({ type: 'blob' });
+			triggerDownload(content, (item.file.name.replace(/\.[^/.]+$/, '') || 'icon') + '-icons.zip');
+		} catch (e) {
+			console.error(e);
+			showError('Could not build the zip file: ' + (e && e.message ? e.message : String(e)));
+		}
 	}
 
 	function uniqueName(name, taken) {
@@ -54,7 +77,7 @@
 	}
 
 	function getSettings() {
-		return { sizes: getSizes(), fit: fitSelect.value };
+		return { sizes: getSizes(), fit: fitSelect.value, mode: modeSelect.value };
 	}
 
 	function loadImageEl(src) {
@@ -133,9 +156,7 @@
 		card.querySelector('[data-img]').src = item.originalURL;
 		card.querySelector('[data-name]').textContent = item.file.name;
 		card.querySelector('[data-size]').textContent = formatBytes(item.file.size) + ' JPG';
-		card.querySelector('[data-dl]').addEventListener('click', () => {
-			if (item.icoBlob) triggerDownload(item.icoBlob, icoName(item.file.name));
-		});
+		card.querySelector('[data-dl]').addEventListener('click', () => downloadItem(item));
 		grid.appendChild(card);
 		return card;
 	}
@@ -240,12 +261,16 @@
 			images.push({ size: size, bytes: new Uint8Array(await blob.arrayBuffer()) });
 			previewBlob = blob; // the largest size ends up as the preview
 		}
-		return { blob: buildIco(images), preview: previewBlob };
+		// Either one ICO holding every size, or one ICO per size.
+		const outputs = settings.mode === 'single'
+			? [{ blob: buildIco(images), name: icoName(item.file.name) }]
+			: images.map((im) => ({ blob: buildIco([im]), name: icoName(item.file.name, im.size) }));
+		return { outputs: outputs, preview: previewBlob };
 	}
 
 	function resetItem(item) {
 		item.status = 'pending';
-		item.icoBlob = null;
+		item.outputs = null;
 		const card = item.cardEl;
 		const statusEl = card.querySelector('[data-status]');
 		statusEl.textContent = 'Queued';
@@ -275,7 +300,7 @@
 				if (!items.includes(item)) continue; // cleared while converting
 				hideVeil(item.cardEl);
 				if (version !== settingsVersion) { resetItem(item); continue; } // options changed mid-way
-				item.icoBlob = out.blob;
+				item.outputs = out.outputs;
 				item.status = 'done';
 				if (item.previewURL) URL.revokeObjectURL(item.previewURL);
 				item.previewURL = URL.createObjectURL(out.preview);
@@ -286,10 +311,11 @@
 				item.cardEl.querySelector('[data-dl]').disabled = false;
 				const sizeEl = item.cardEl.querySelector('[data-size]');
 				sizeEl.textContent = '';
-				sizeEl.append(settings.sizes.join(', ') + ' px — ' + formatBytes(item.file.size) + ' → ');
+				const n = out.outputs.length;
+				sizeEl.append(settings.sizes.join(', ') + ' px · ' + (n > 1 ? n + ' files' : '1 file') + ' — ' + formatBytes(item.file.size) + ' → ');
 				const to = document.createElement('span');
 				to.className = 'jp-to';
-				to.textContent = formatBytes(out.blob.size);
+				to.textContent = formatBytes(totalBytes(out.outputs));
 				sizeEl.appendChild(to);
 			} catch (e) {
 				console.error(e);
@@ -324,6 +350,7 @@
 		onSettingsChange();
 	}));
 	fitSelect.addEventListener('change', onSettingsChange);
+	modeSelect.addEventListener('change', onSettingsChange);
 
 	function addFiles(fileList) {
 		const all = Array.from(fileList);
@@ -339,7 +366,7 @@
 		stage.classList.add('compact');
 		toolbar.classList.add('show');
 		jpgs.forEach((file) => {
-			const item = { id: ++idCounter, file: file, originalURL: URL.createObjectURL(file), previewURL: null, status: 'pending', icoBlob: null };
+			const item = { id: ++idCounter, file: file, originalURL: URL.createObjectURL(file), previewURL: null, status: 'pending', outputs: null };
 			item.cardEl = makeCard(item);
 			items.push(item);
 		});
@@ -369,16 +396,17 @@
 	});
 
 	downloadAllBtn.addEventListener('click', async () => {
-		const done = items.filter((i) => i.status === 'done');
-		if (!done.length) return;
-		if (done.length === 1) { triggerDownload(done[0].icoBlob, icoName(done[0].file.name)); return; }
+		const files = [];
+		items.filter((i) => i.status === 'done').forEach((i) => i.outputs.forEach((o) => files.push(o)));
+		if (!files.length) return;
+		if (files.length === 1) { triggerDownload(files[0].blob, files[0].name); return; }
 		downloadAllBtn.disabled = true;
 		const label = downloadAllBtn.innerHTML;
 		downloadAllBtn.textContent = 'Zipping…';
 		try {
 			const zip = new JSZip();
 			const taken = new Set();
-			done.forEach((i) => zip.file(uniqueName(icoName(i.file.name), taken), i.icoBlob));
+			files.forEach((o) => zip.file(uniqueName(o.name, taken), o.blob));
 			const content = await zip.generateAsync({ type: 'blob' });
 			triggerDownload(content, 'jpg-to-ico.zip');
 		} catch (e) {
