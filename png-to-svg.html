@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PNG to SVG Converter – Free, Online & Private | Matte</title>
-	<meta name="description" content="Convert PNG to SVG online in seconds. Trace images into scalable vector shapes or embed them in an SVG. Free, no sign-up, batch convert and download as ZIP. Files never leave your device.">
-	<meta name="keywords" content="PNG to SVG, PNG to SVG converter, convert PNG to SVG, PNG to SVG online, PNG to SVG free, PNG to vector, image to SVG, trace PNG to SVG, PNG to SVG transparent, batch PNG to SVG, bulk PNG to SVG converter, PNG to SVG offline">
-	<meta property="og:title" content="Free PNG to SVG Converter – Vector Trace & Private | Matte">
-	<meta property="og:description" content="Turn PNG images into SVG files right in your browser. Trace them into scalable vectors or embed the original, download as a ZIP, and your files never leave your device.">
+	<meta name="description" content="Convert PNG to SVG online in seconds. Trace to vector or embed your image. Free, no sign-up, and your files never leave your device.">
+	<meta name="keywords" content="PNG to SVG, PNG to SVG converter, convert PNG to SVG, PNG to SVG online, PNG to SVG free, batch PNG to SVG, change PNG to SVG, PNG to vector, image to SVG, trace PNG to vector, vectorize PNG, logo to SVG">
+	<meta property="og:title" content="Free PNG to SVG Converter – Trace or Embed | Matte">
+	<meta property="og:description" content="Turn PNG files into SVG right in your browser. Trace your PNG to vector or embed it as it is. Free, no sign-up, and your files never leave your device.">
     <link rel="icon" href="assets/images/logo/favicon.png">
     <link href="assets/vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 	<link href="assets/vendors/fontawesome/css/all.css" rel="stylesheet">
@@ -40,43 +40,53 @@
 						</a>
 						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
 					</div>
-					<div class="offcanvas-body justify-content-start">
+					<div class="offcanvas-body justify-content-center">
 						<ul class="navbar-nav">
 							<li class="nav-item">
-								<a class="nav-link active" href="image-tools.html" role="button">
+								<a class="nav-link active" href="index.html" role="button">
+									Home
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="image-tools.html">
 									Image
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="document-tools.html" role="button">
+								<a class="nav-link" href="document-tools.html">
 									Document
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="video-tools.html" role="button">
+								<a class="nav-link" href="video-tools.html">
 									Video
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="text-tools.html" role="button">
+								<a class="nav-link" href="text-tools.html">
 									Text
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="generate-tools.html" role="button">
-									Generate
+								<a class="nav-link" href="generator-tools.html">
+									Generator
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="developer-tools.html" role="button">
+								<a class="nav-link" href="developer-tools.html">
 									Developer
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="blogs.html" role="button">
+									Blogs
 								</a>
 							</li>
 						</ul>
 					</div>
 				</div>
 				<div class="d-flex align-items-center gap-2">
-					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="png-to-svg.html" selected>EN</option><option value="ru/png-to-svg.html">RU</option><option value="zh/png-to-svg.html">ZH</option><option value="fr/png-to-svg.html">FR</option></select>
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="index.html" selected>EN</option><option value="ru/index.html">RU</option><option value="zh/index.html">ZH</option><option value="fr/index.html">FR</option></select>
 					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
 						<i class="fa-solid fa-bars"></i>
 					</button>
@@ -96,6 +106,13 @@
 			</div>
 		</nav>
 	</header>
+
+	<div class="container mt-3 d-xl-none">
+		<form class="input-group " action="search.html" method="get" role="search">
+			<input type="search" name="q" id="search-mobile" class="form-control" placeholder="Find any tool" aria-label="Find any tool" autocomplete="off">
+			<button class="btn btn-secondary" type="submit" aria-label="Search"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+		</form>
+	</div>
 
 	<main>
 		<div class="container">
@@ -117,7 +134,7 @@
 			</nav>
 
 			<h2>PNG to SVG</h2>
-			<p>Convert PNG images to scalable SVG in seconds. Free, no sign-up, and your images never leave your device.</p>
+			<p>Turn PNG images into resizable SVG vector graphics. Free, no sign-up, and your images never leave your device</p>
 
 			<div id="jpStage" class="stage">
 				<div id="jpDropMsg" class="drop-msg">
@@ -160,96 +177,103 @@
 			<input type="file" id="jpFileInput" accept="image/png, .png" multiple>
 
 			<h2 class="mt-5">About</h2>
-			<p>Convert your PNG images to SVG in seconds. Add as many PNGs as you like and they're all converted at once. Choose <strong>Trace to vector</strong> to turn the picture into scalable shapes and colors you can resize without blur and edit in tools like Illustrator, Inkscape or Figma. Or choose <strong>Embed original image</strong> to wrap your PNG inside an SVG file with no change in quality. Tracing works best on logos, icons, flat illustrations and drawings. Detailed images become a stylized, poster-like version of the original, and you can raise the number of colors for more detail. Download each SVG on its own, or get them all together in a single .zip file. Everything runs in your browser, so your images never leave your device.</p>
+			<p>Convert your PNG images to SVG in your browser. In Trace to vector mode, the tool rebuilds your image from coloured shapes, so it stays sharp at any size and can be edited in tools like Illustrator, Inkscape or Figma. Choose 8, 16, 32 or 64 colours: more colours add detail but make the file bigger. Tracing works best on logos, icons, flat illustrations and line art, while photos turn into simplified, poster-like versions. Prefer to keep the picture exactly as it is? Embed original image wraps your PNG inside an SVG instead, but it will blur if enlarged. Everything runs in your browser, so your images never leave your device.</p>
 
 			<h2 class="mt-5">How to Use</h2>
 			<ol>
-				<li><strong>Pick a mode.</strong> Choose <strong>Trace to vector</strong> for a true vector result, or <strong>Embed original image</strong> to keep the PNG exactly as it is inside an SVG file.</li>
-				<li><strong>Choose the colors.</strong> In trace mode, select 8, 16, 32 or 64 colors. More colors mean more detail and a larger file.</li>
-				<li><strong>Add your images.</strong> Drag and drop PNG images into the box above, or click it to browse. You can add as many as you like.</li>
-				<li><strong>Download.</strong> Click the download icon on any image to save it by itself, or click <strong>Download all (.zip)</strong> to get every SVG in one file.</li>
-				<li><strong>Start over.</strong> Click <strong>Clear all</strong> to remove everything and convert a new batch.</li>
+				<li><b>Add your images:</b> Drag and drop PNG images into the box above, or click it to browse. You can add as many as you like.</li>
+				<li><b>Choose a mode:</b> Pick <b>Trace to vector</b> to rebuild the image from coloured shapes, or <b>Embed original image</b> to wrap the unchanged PNG inside an SVG.</li>
+				<li><b>Choose the colours:</b> In trace mode, pick 8, 16, 32 or 64 colours. More colours add detail but increase the file size. Your images are converted again each time you change a setting.</li>
+				<li><b>Download:</b> Click the download icon on any image to save it by itself, or click <b>Download all (.zip)</b> to get every SVG in one file.</li>
+				<li><b>Start over:</b> Click <b>Clear all</b> to remove everything and convert a new batch.</li>
 			</ol>
 
 			<h2 class="mt-5">Frequently Asked Questions</h2>
 			<div class="accordion" id="faqAccordion">
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading1">
-						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte PNG to SVG converter free? </button>
+					<h3 class="accordion-header" id="faq-heading-1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-1" aria-expanded="true" aria-controls="faq-collapse-1"> Is the Matte PNG to SVG converter free? </button>
 					</h3>
-					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. The converter is completely free to use, with no sign-up and no account required. </div>
+					<div id="faq-collapse-1" class="accordion-collapse collapse show" aria-labelledby="faq-heading-1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. It is free to use, with no sign-up and no account required. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading2">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my images uploaded to a server? </button>
+					<h3 class="accordion-header" id="faq-heading-2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-2" aria-expanded="false" aria-controls="faq-collapse-2"> Are my files uploaded to a server? </button>
 					</h3>
-					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> No. Everything runs in your browser, so your images never leave your device. Nothing is uploaded, stored or shared. </div>
+					<div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> No. Everything runs in your browser, so your files never leave your device. Nothing is uploaded, stored or shared. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading3">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I convert PNG to SVG? </button>
+					<h3 class="accordion-header" id="faq-heading-3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-3" aria-expanded="false" aria-controls="faq-collapse-3"> How do I convert PNG to SVG? </button>
 					</h3>
-					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Drop your PNG files onto the page or click to browse. Each image is converted to SVG automatically. Then download them one by one or all together with <strong>Download all (.zip)</strong>. </div>
+					<div id="faq-collapse-3" class="accordion-collapse collapse" aria-labelledby="faq-heading-3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Drop your PNG files onto the page or click to browse. Then download each SVG file on its own or all together with Download all (.zip). </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading4">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> Is the SVG a real vector image? </button>
+					<h3 class="accordion-header" id="faq-heading-4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-4" aria-expanded="false" aria-controls="faq-collapse-4"> What is the difference between Trace to vector and Embed original image? </button>
 					</h3>
-					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> In <strong>Trace to vector</strong> mode, yes. The picture is rebuilt from colored shapes that stay sharp at any size and can be edited in a vector editor. In <strong>Embed original image</strong> mode the SVG simply contains your PNG, so it opens as an SVG file but is still a photo inside and will blur if enlarged. </div>
+					<div id="faq-collapse-4" class="accordion-collapse collapse" aria-labelledby="faq-heading-4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Trace to vector rebuilds your image as colored shapes that stay sharp at any size. Embed original image wraps your picture in an SVG file without changing it. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading5">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> Why does the traced SVG look different from my photo? </button>
+					<h3 class="accordion-header" id="faq-heading-5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-5" aria-expanded="false" aria-controls="faq-collapse-5"> How many colors should I use? </button>
 					</h3>
-					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Tracing reduces the picture to a limited set of flat colors, so gradients and fine texture are simplified. Choose <strong>32</strong> or <strong>64</strong> colors to keep more detail. If you need the exact photo, use <strong>Embed original image</strong> instead. </div>
+					<div id="faq-collapse-5" class="accordion-collapse collapse" aria-labelledby="faq-heading-5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> In Trace mode you can choose 8, 16, 32 or 64 colors. More colors keep more detail but make a bigger file. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading6">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> What kind of images work best? </button>
+					<h3 class="accordion-header" id="faq-heading-6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-6" aria-expanded="false" aria-controls="faq-collapse-6"> Will my PNG become a true vector? </button>
 					</h3>
-					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Logos, icons, signatures, line art and flat illustrations trace cleanly with few colors. Photos can be traced too, but the result looks like a painted or poster version of the original. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading7">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> Why is the SVG file bigger than the PNG? </button>
-					</h3>
-					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Detailed images need a lot of shapes to describe them, and embedded images are stored as text. For a smaller file, use fewer colors in trace mode, or keep the picture as a PNG or try our <a href="png-to-webp.html">PNG to WebP</a> converter. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading8">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> Can I convert multiple PNG files at once? </button>
-					</h3>
-					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. Add as many images as you like and they are all converted together. Download them individually or as a single <strong>ZIP</strong> file, and click <strong>Clear all</strong> to start a new batch. If you change the mode or the number of colors, every image is converted again with the new settings. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading9">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> Does it keep transparent backgrounds? </button>
-					</h3>
-					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. In <strong>Embed original image</strong> mode the PNG is kept exactly as it is, including every level of transparency. In <strong>Trace to vector</strong> mode fully transparent areas stay transparent, but soft or semi-transparent edges become hard-edged shapes. </div>
+					<div id="faq-collapse-6" class="accordion-collapse collapse" aria-labelledby="faq-heading-6" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Trace to vector works best for logos and simple graphics. A photo with many colors will be simplified into a smaller set of colors. </div>
 					</div>
 				</div>
 			</div>
 
-			
 			<h2 class="mt-5">Related Tools</h2>
 			<div class="grid-container">
+				<div>
+					<a href="png-to-avif.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/png.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/avif.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG to AVIF</h6>
+								<p class="mb-0">Convert PNG images to AVIF. AVIF keeps quality at a very small file size, which is good for fast websites.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div>
+					<a href="png-to-ico.html">
+						<div class="card card-style">
+							<div class="card-body">
+								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/png.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
+									<img src="assets/images/icons/ico.png" class="icon">
+								</div>
+								<h6 class="mb-0">PNG to ICO</h6>
+								<p class="mb-0">Convert PNG images to ICO. The ICO file works as a favicon or Windows app icon.</p>
+								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
+							</div>
+						</div>
+					</a>
+				</div>
 				<div>
 					<a href="png-to-jpg.html">
 						<div class="card card-style">
@@ -259,8 +283,8 @@
 									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
 									<img src="assets/images/icons/jpg.png" class="icon">
 								</div>
-								<h6 class="mb-0">PNG to PNG</h6>
-								<p class="mb-0">Turn large PNG files into small PNGs that are easy to share, upload and email.</p>
+								<h6 class="mb-0">PNG to JPG</h6>
+								<p class="mb-0">Convert PNG images to JPG. JPG is small and opens on almost any device.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -276,23 +300,7 @@
 									<img src="assets/images/icons/webp.png" class="icon">
 								</div>
 								<h6 class="mb-0">PNG to WebP</h6>
-								<p class="mb-0">Convert PNGs to WebP to get much smaller files while keeping full transparency.</p>
-								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
-							</div>
-						</div>
-					</a>
-				</div>
-				<div>
-					<a href="jpg-to-png.html">
-						<div class="card card-style">
-							<div class="card-body">
-								<div class="d-flex align-items-center gap-2">
-									<img src="assets/images/icons/jpg.png" class="icon">
-									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/png.png" class="icon">
-								</div>
-								<h6 class="mb-0">PNG to PNG</h6>
-								<p class="mb-0">Convert PNG images to lossless PNG, ideal for editing, logos and screenshots.</p>
+								<p class="mb-0">Convert PNG images to WebP. WebP makes files smaller so pages load faster.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>

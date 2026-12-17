@@ -40,43 +40,53 @@
 						</a>
 						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
 					</div>
-					<div class="offcanvas-body justify-content-start">
+					<div class="offcanvas-body justify-content-center">
 						<ul class="navbar-nav">
 							<li class="nav-item">
-								<a class="nav-link active" href="image-tools.html" role="button">
+								<a class="nav-link" href="index.html" role="button">
+									Home
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" href="image-tools.html">
 									Image
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="document-tools.html" role="button">
+								<a class="nav-link" href="document-tools.html">
 									Document
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="video-tools.html" role="button">
+								<a class="nav-link" href="video-tools.html">
 									Video
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="text-tools.html" role="button">
+								<a class="nav-link" href="text-tools.html">
 									Text
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="generate-tools.html" role="button">
-									Generate
+								<a class="nav-link" href="generator-tools.html">
+									Generator
 								</a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="developer-tools.html" role="button">
+								<a class="nav-link" href="developer-tools.html">
 									Developer
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="blogs.html" role="button">
+									Blogs
 								</a>
 							</li>
 						</ul>
 					</div>
 				</div>
 				<div class="d-flex align-items-center gap-2">
-					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="png-to-ico.html" selected>EN</option><option value="ru/png-to-ico.html">RU</option><option value="zh/png-to-ico.html">ZH</option><option value="fr/png-to-ico.html">FR</option></select>
+					<select class="form-select" aria-label="Language" onchange="location.href=this.value"><option value="index.html" selected>EN</option><option value="ru/index.html">RU</option><option value="zh/index.html">ZH</option><option value="fr/index.html">FR</option></select>
 					<button class="btn offcanvas-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
 						<i class="fa-solid fa-bars"></i>
 					</button>
@@ -96,6 +106,13 @@
 			</div>
 		</nav>
 	</header>
+
+	<div class="container mt-3 d-xl-none">
+		<form class="input-group " action="search.html" method="get" role="search">
+			<input type="search" name="q" id="search-mobile" class="form-control" placeholder="Find any tool" aria-label="Find any tool" autocomplete="off">
+			<button class="btn btn-secondary" type="submit" aria-label="Search"><i class="fa-utility fa-semibold fa-magnifying-glass"></i></button>
+		</form>
+	</div>
 
 	<main>
 		<div class="container">
@@ -117,7 +134,7 @@
 			</nav>
 
 			<h1>PNG to ICO</h1>
-			<p>Turn PNG images into ICO icons for favicons and Windows in seconds, with transparency kept. Free, no sign-up, and your images never leave your device.</p>
+			<p>Make favicons and Windows icons from any PNG. Free, no sign-up, and your images never leave your device.</p>
 
 			<div id="jpOptions" class="d-flex flex-wrap align-items-center gap-3 mb-3">
 				<div class="d-flex flex-wrap align-items-center gap-2">
@@ -191,106 +208,82 @@
 			<input type="file" id="jpFileInput" accept="image/png, .png" multiple hidden>
 
 			<h2 class="mt-5">About</h2>
-			<p>Turn your PNG images into ICO icons in seconds. ICO is the icon format used for website favicons and Windows programs, shortcuts and folders. A single ICO file can hold several sizes of the same picture, so it looks sharp both in a small browser tab and on a large desktop. Transparent backgrounds are kept, so logos and graphics look clean on any tab or desktop. Choose which sizes to include, and decide whether non-square images are cropped or fitted with transparent edges. Add as many PNGs as you like, then download each icon on its own or get them all in one .zip file. Everything runs in your browser, so your images never leave your device.</p>
+			<p>Turn your PNG images into ICO icons for website favicons and for Windows programs, shortcuts and folders. Choose which sizes to include (16, 24, 32, 48, 64, 128 and 256 px), and one ICO file can hold several sizes at once. If your image isn't square, crop it to the middle or fit it inside the square with transparent edges. Transparent areas in your PNG are kept at every size. Changing a setting regenerates every icon. For a favicon, name the file favicon.ico, place it in the root folder of your site and link to it in the page head. Everything runs in your browser, and nothing is uploaded, stored or shared.</p>
 
 			<h2 class="mt-5">How to Use</h2>
 			<ol>
-				<li><strong>Pick your sizes.</strong> Tick the icon sizes you need. 16, 32, 48 and 256 px are selected by default and suit most uses.</li>
-				<li><strong>Add your images.</strong> Drag and drop PNG images into the box above, or click it to browse. You can add as many as you like.</li>
-				<li><strong>Wait a moment.</strong> Each image is converted to ICO automatically. If you change the sizes or crop setting, every icon is made again.</li>
-				<li><strong>Download.</strong> Click the download icon on any image to save it by itself, or click <strong>Download all (.zip)</strong> to get every ICO in one file.</li>
-				<li><strong>Start over.</strong> Click <strong>Clear all</strong> to remove everything and convert a new batch.</li>
+				<li><b>Add your PNG images:</b> Drag and drop PNG images into the box above, or click it to browse. You can add as many as you like.</li>
+				<li><b>Choose the icon sizes:</b> Tick the sizes you need: 16, 24, 32, 48, 64, 128 or 256 px. Sizes 16, 32, 48 and 256 are selected by default.</li>
+				<li><b>Handle non-square images:</b> Choose <b>Crop to square</b> to cut out the middle, or <b>Fit (transparent edges)</b> to keep the whole image and fill the empty edges with transparency.</li>
+				<li><b>Download:</b> Click the download icon on any image to save its ICO file, or click <b>Download all (.zip)</b> to get every ICO in one file.</li>
+				<li><b>Start over:</b> Click <b>Clear all</b> to remove everything and convert a new batch.</li>
 			</ol>
 
 			<h2 class="mt-5">Frequently Asked Questions</h2>
 			<div class="accordion" id="faqAccordion">
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading1">
-						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1"> Is the Matte PNG to ICO converter free? </button>
+					<h3 class="accordion-header" id="faq-heading-1">
+						<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-1" aria-expanded="true" aria-controls="faq-collapse-1"> Is the Matte PNG to ICO converter free? </button>
 					</h3>
-					<div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. The converter is completely free to use, with no sign-up and no account required. </div>
+					<div id="faq-collapse-1" class="accordion-collapse collapse show" aria-labelledby="faq-heading-1" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Yes. It is free to use, with no sign-up and no account required. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading2">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2"> Are my images uploaded to a server? </button>
+					<h3 class="accordion-header" id="faq-heading-2">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-2" aria-expanded="false" aria-controls="faq-collapse-2"> Are my files uploaded to a server? </button>
 					</h3>
-					<div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> No. Everything runs in your browser, so your images never leave your device. Nothing is uploaded, stored or shared. </div>
+					<div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> No. Everything runs in your browser, so your files never leave your device. Nothing is uploaded, stored or shared. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading3">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3"> How do I convert PNG to ICO? </button>
+					<h3 class="accordion-header" id="faq-heading-3">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-3" aria-expanded="false" aria-controls="faq-collapse-3"> How do I convert PNG to ICO? </button>
 					</h3>
-					<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Pick the icon sizes you want, then drop your PNG files onto the page or click to browse. Each image is turned into an ICO file automatically. Download them one by one or all together with <strong>Download all (.zip)</strong>. </div>
+					<div id="faq-collapse-3" class="accordion-collapse collapse" aria-labelledby="faq-heading-3" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Drop your PNG files onto the page or click to browse. Then download each ICO file on its own or all together with Download all (.zip). </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading4">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4"> Which icon sizes should I choose? </button>
+					<h3 class="accordion-header" id="faq-heading-4">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-4" aria-expanded="false" aria-controls="faq-collapse-4"> Which icon sizes can I make? </button>
 					</h3>
-					<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> For a website favicon, 16, 32 and 48 px are enough. For a Windows app or desktop icon, add 256 px as well. One ICO file holds every size you tick, and Windows or the browser picks the best one to show. </div>
+					<div id="faq-collapse-4" class="accordion-collapse collapse" aria-labelledby="faq-heading-4" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Choose from 16, 24, 32, 48, 64, 128 and 256 px. The defaults are 16, 32, 48 and 256, which cover most favicon and Windows icon needs. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading5">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5"> What happens if my image is not square? </button>
+					<h3 class="accordion-header" id="faq-heading-5">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-5" aria-expanded="false" aria-controls="faq-collapse-5"> What if my PNG is not square? </button>
 					</h3>
-					<div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Icons are always square. Choose <strong>Crop to square</strong> to cut the middle of the image, or <strong>Fit</strong> to keep the whole image and fill the empty edges with transparency. </div>
+					<div id="faq-collapse-5" class="accordion-collapse collapse" aria-labelledby="faq-heading-5" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> Icons are square. For a non-square image you can crop it to a square or fit it with transparent edges. Transparency is kept. </div>
 					</div>
 				</div>
 				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading6">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6"> Can I use the ICO file as a favicon? </button>
+					<h3 class="accordion-header" id="faq-heading-6">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-6" aria-expanded="false" aria-controls="faq-collapse-6"> What is an ICO file used for? </button>
 					</h3>
-					<div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. Name the file <strong>favicon.ico</strong>, put it in the root folder of your website, and add <code>&lt;link rel="icon" href="/favicon.ico"&gt;</code> to your page's <code>&lt;head&gt;</code>. </div>
+					<div id="faq-collapse-6" class="accordion-collapse collapse" aria-labelledby="faq-heading-6" data-bs-parent="#faqAccordion">
+						<div class="accordion-body"> ICO is the icon format used for website favicons and Windows apps, and one ICO file can hold several sizes. </div>
 					</div>
 				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading7">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse7" aria-expanded="false" aria-controls="faqCollapse7"> Will the icon have a transparent background? </button>
-					</h3>
-					<div id="faqCollapse7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes, if your PNG has one. Transparent areas stay transparent in every icon size. If your image has a solid background, remove it first with our <a href="background-remover.html">Background Remover</a>. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading8">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse8" aria-expanded="false" aria-controls="faqCollapse8"> Can I convert multiple PNG files at once? </button>
-					</h3>
-					<div id="faqCollapse8" class="accordion-collapse collapse" aria-labelledby="faqHeading8" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. Add as many images as you like and they are all converted together. Download them individually or as a single <strong>ZIP</strong> file, and click <strong>Clear all</strong> to start a new batch. </div>
-					</div>
-				</div>
-				<div class="accordion-item">
-					<h3 class="accordion-header" id="faqHeading9">
-						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse9" aria-expanded="false" aria-controls="faqCollapse9"> Can I convert a JPG instead? </button>
-					</h3>
-					<div id="faqCollapse9" class="accordion-collapse collapse" aria-labelledby="faqHeading9" data-bs-parent="#faqAccordion">
-						<div class="accordion-body"> Yes. Use our <a href="jpg-to-ico.html">JPG to ICO</a> converter, which works the same way for JPG and JPEG photos. </div>
-					</div>
-				</div>
-			</div>
+			</div>	
 
 			<h2 class="mt-5">Related Tools</h2>
 			<div class="grid-container">
 				<div>
-					<a href="jpg-to-webp.html">
+					<a href="png-to-avif.html">
 						<div class="card card-style">
 							<div class="card-body">
 								<div class="d-flex align-items-center gap-2">
-									<img src="assets/images/icons/jpg.png" class="icon">
+									<img src="assets/images/icons/png.png" class="icon">
 									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/webp.png" class="icon">
+									<img src="assets/images/icons/avif.png" class="icon">
 								</div>
-								<h6 class="mb-0">JPG to WebP</h6>
-								<p class="mb-0">Convert JPGs to WebP to make files smaller with no visible quality loss, so your web pages load faster.</p>
+								<h6 class="mb-0">PNG to AVIF</h6>
+								<p class="mb-0">Convert PNG images to AVIF. AVIF keeps quality at a very small file size, which is good for fast websites.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
@@ -306,39 +299,39 @@
 									<img src="assets/images/icons/jpg.png" class="icon">
 								</div>
 								<h6 class="mb-0">PNG to JPG</h6>
-								<p class="mb-0">Turn large PNG files into small JPGs that are easy to share, upload and email.</p>
+								<p class="mb-0">Convert PNG images to JPG. JPG is small and opens on almost any device.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
 					</a>
 				</div>
 				<div>
-					<a href="jpg-to-ico.html">
+					<a href="png-to-svg.html">
 						<div class="card card-style">
 							<div class="card-body">
 								<div class="d-flex align-items-center gap-2">
-									<img src="assets/images/icons/jpg.png" class="icon">
+									<img src="assets/images/icons/png.png" class="icon">
 									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/ico.png" class="icon">
+									<img src="assets/images/icons/svg.png" class="icon">
 								</div>
-								<h6 class="mb-0">JPG to ICO</h6>
-								<p class="mb-0">Turn JPG photos into ICO icons for favicons and Windows.</p>
+								<h6 class="mb-0">PNG to SVG</h6>
+								<p class="mb-0">Trace PNG images into SVG vector graphics. The result is a scalable vector that stays sharp at any size.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
 					</a>
 				</div>
 				<div>
-					<a href="webp-to-jpg.html">
+					<a href="png-to-webp.html">
 						<div class="card card-style">
 							<div class="card-body">
 								<div class="d-flex align-items-center gap-2">
+									<img src="assets/images/icons/png.png" class="icon">
+									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
 									<img src="assets/images/icons/webp.png" class="icon">
-									<img src="assets/images/icons/right-arrow.png" class="arrow-icon">
-									<img src="assets/images/icons/jpg.png" class="icon">
 								</div>
-								<h6 class="mb-0">WebP to JPG</h6>
-								<p class="mb-0">Convert WebP images to JPG so they open in any app, editor or device.</p>
+								<h6 class="mb-0">PNG to WebP</h6>
+								<p class="mb-0">Convert PNG images to WebP. WebP makes files smaller so pages load faster.</p>
 								<span class="text-end d-block">View <i class="fa-solid fa-arrow-right ps-2"></i></span>
 							</div>
 						</div>
